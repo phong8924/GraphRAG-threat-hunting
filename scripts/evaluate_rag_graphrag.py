@@ -81,8 +81,9 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         # Do not print provider payloads, environment values or exception bodies.
         from threat_hunting.evaluation.experimental_recovery import RecoveryPreflightError
+        safe_reason = str(exc) if isinstance(exc, (RecoveryPreflightError, ValueError)) else "see_offline_provenance_checks"
         print(json.dumps({"status": "failed", "error_type": type(exc).__name__,
-            "reason": str(exc) if isinstance(exc, RecoveryPreflightError) else "see_offline_provenance_checks",
+            "reason": safe_reason,
             "output": str(args.output)}))
         return 1
     except KeyboardInterrupt:

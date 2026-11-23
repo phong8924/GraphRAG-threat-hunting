@@ -314,8 +314,13 @@ def run_recovery(plan: RecoveryPlan, output: Path, *, live: bool = False,
                 attempts += row["llm_http_attempts"]
                 if stopped:
                     details = row.get("provider_error")
-            except KeyboardInterrupt:
-                row.update(outcome="not_run", not_run_reason="keyboard_interrupt")
+            except KeyboardInterrupt as exc:
+                generated = getattr(exc, "generation_row", None)
+                if generated is not None:
+                    row.update(generated)
+                    attempts += row["llm_http_attempts"]
+                else:
+                    row.update(outcome="not_run", not_run_reason="keyboard_interrupt")
                 stopped = "keyboard_interrupt"
         pipeline._write(directory / "result.json", row)
         rows.append(row)

@@ -8,6 +8,7 @@ from __future__ import annotations
 from copy import copy, deepcopy
 from datetime import datetime, timezone
 import hashlib
+import logging
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -15,7 +16,9 @@ from uuid import uuid4
 from threat_hunting.evaluation import experimental_comparison as p
 from threat_hunting.ground_truth import load_ground_truth_document
 from threat_hunting.retrieval.context_packing import unpack_context
-from threat_hunting.server.experimental import ExperimentalRequest, ExperimentalSession, response_payload
+from threat_hunting.server.experimental import ExperimentalRequest, ExperimentalSession, _historical_replay_available, response_payload
+
+logger = logging.getLogger(__name__)
 
 ROOT = p.ROOT
 MANIFEST_SCHEMA = "interactive-runtime-manifest/v1"
@@ -179,13 +182,15 @@ class InteractiveSession(ExperimentalSession):
         self.interactive_manifest = manifest
 
     def metadata(self) -> dict:
+        profiles = [{"id": self.config["profile_id"], "label": "Interactive RAG / GraphRAG · CTI · draft"}]
+        if _historical_replay_available():
+            profiles.append({"id": "historical-replay", "label": "Checkpoint 15×2 · saved replay only"})
         return {**super().metadata(), "runtime_mode": "interactive_per_question",
                 "offline_preflight_status": "not_required_for_interactive_not_benchmark_certified",
                 "benchmark_certified": False, "generation_preflight_certified": False,
                 "reserved_request_slots": self.reservations,
                 "release_limitation": "Interactive từng câu · chưa chứng nhận benchmark hoặc chất lượng generation. Saved replay dùng checkpoint riêng; không phải kết quả câu hỏi mới.",
-                "artifact_profiles": [{"id": self.config["profile_id"], "label": "Interactive RAG / GraphRAG · CTI · draft"},
-                                      {"id": "historical-replay", "label": "Checkpoint 15×2 · saved replay only"}]}
+                "artifact_profiles": profiles}
 
     def saved(self, case_id: str, branch: str) -> dict:
         # Retain hash-closed v20 replay without implying an interactive benchmark.
@@ -278,8 +283,13 @@ class InteractiveSession(ExperimentalSession):
                             self.llm_config, self.client_factory, emit)
                         row.update(generated)
                         self.attempts += row["llm_http_attempts"]
+                        if self.stopped == "keyboard_interrupt":
+                            save("result_receipt")
+                            raise KeyboardInterrupt
                 if p._source_manifest(self.paths) != self.sources:
                     raise ValueError("Interactive consumers changed during request")
+            except KeyboardInterrupt:
+                raise
             except PersistenceError as exc:
                 row.update(outcome="persistence_error", persistence_error=exc.details)
                 self.stopped = "persistence_error"
@@ -287,6 +297,7 @@ class InteractiveSession(ExperimentalSession):
                 row.update(outcome="persistence_error", persistence_error=io_details("runtime_io", exc))
                 self.stopped = "persistence_error"
             except Exception as exc:
+                logger.warning("Interactive runtime error (%s)", type(exc).__name__)
                 row.update(outcome="runtime_error", error_type=type(exc).__name__)
             computed = row["outcome"]
             try:

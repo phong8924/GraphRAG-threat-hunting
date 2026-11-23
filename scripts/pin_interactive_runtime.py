@@ -43,15 +43,20 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     # Validate before publishing, using an exclusive temporary file; never rewrite a manifest.
     from scripts.interactive_runtime import verify_manifest
+    from threat_hunting.atomic_fs import replace_with_retry
     temporary = args.output.with_suffix(".candidate.json")
     with temporary.open("x", encoding="utf-8") as stream:
         import json
         json.dump(manifest, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
-    verify_manifest(args.config, temporary)
-    if args.output.exists():
-        raise FileExistsError(args.output)
-    temporary.rename(args.output)
+    try:
+        verify_manifest(args.config, temporary)
+        if args.output.exists():
+            raise FileExistsError(args.output)
+        replace_with_retry(temporary, args.output)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
     print(f"Interactive manifest: {args.output}; benchmark_certified=false; LLM calls=0")
 
 

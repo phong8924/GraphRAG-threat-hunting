@@ -89,6 +89,10 @@ def test_analyst_comparison_is_not_a_publisher_gate_witness():
     from threat_hunting.evaluation.evidence_contract_v2 import assess_integrated_evidence_gate
     from threat_hunting.retrieval.context_packing import unpack_context
     root = Path(__file__).resolve().parents[1]
+    from historical_fixtures import require_files
+    require_files(root / "outputs/experiments/integrated-final-v19-live-01/AUTH-CTI_graphrag/context.json",
+                  root / "outputs/final/20261101_direct_v19/preflight/AUTH-CTI_graphrag/legacy_gate.json",
+                  label="v19 CTI publisher/analyst attribution regression")
     context = unpack_context(json.loads((root / "outputs/experiments/integrated-final-v19-live-01/AUTH-CTI_graphrag/context.json").read_text(encoding="utf-8")))
     legacy = json.loads((root / "outputs/final/20261101_direct_v19/preflight/AUTH-CTI_graphrag/legacy_gate.json").read_text(encoding="utf-8"))
     from threat_hunting.evaluation.evidence_contract import walk

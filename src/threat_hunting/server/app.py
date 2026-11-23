@@ -7,8 +7,9 @@ import hashlib
 import json
 import logging
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sys
+from threading import Lock
 from typing import Annotated, Any, AsyncGenerator
 
 # Auto-inject src directory into sys.path to guarantee robust imports
@@ -19,6 +20,7 @@ if str(SRC_DIR) not in sys.path:
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from pydantic import ValidationError as SchemaValidationError
 
 from threat_hunting.graph import load_knowledge_graph
 from threat_hunting.graphrag import build_graphrag_context
@@ -28,7 +30,7 @@ from threat_hunting.graphrag.query_scope import assess_query_scope
 from threat_hunting.retrieval import load_retrieval_corpus, load_vector_index
 from threat_hunting.retrieval.embedding_backend import SentenceTransformerEmbeddingBackend
 from threat_hunting.llm import LLMClient, ThreatHuntingPromptBuilder, HallucinationGuardrail
-from threat_hunting.llm import LLMProviderError, LLMConnectionError, LLMTimeoutError
+from threat_hunting.llm import LLMClientError, LLMProviderError, LLMConnectionError, LLMTimeoutError
 
 from .models import (
     CytoscapeElement, EvidenceItem, EvidenceResponse, GraphResponse,
@@ -71,6 +73,13 @@ SCENARIO_REGISTRY = {
 }
 
 GATE_POLICY_PATH = ROOT / "configs/gate/two_stage_production_policy.json"
+_REGISTRY_LOCK = Lock()
+_BACKEND_LOCK = Lock()
+_ALLOWED_LOCAL_ORIGINS = [
+    f"http://{host}:{port}"
+    for host in ("127.0.0.1", "localhost")
+    for port in (5173, *range(8000, 8036))
+]
 
 
 def digest(path: Path) -> str:
@@ -78,26 +87,43 @@ def digest(path: Path) -> str:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
+def _registry_config_path() -> Path:
+    configured = os.environ.get("TH_RUNTIME_ARTIFACTS", "").strip()
+    if not configured:
+        current = ROOT / "configs/runtime_artifacts_current.json"
+        return current if current.is_file() else ROOT / "configs/runtime_artifacts.json"
+    if PureWindowsPath(configured).drive or configured.startswith(("/", "\\")):
+        raise ValueError("TH_RUNTIME_ARTIFACTS must be a relative path inside repository root")
+    candidate = (ROOT / configured.replace("\\", "/")).resolve()
+    if not candidate.is_relative_to(ROOT.resolve()):
+        raise ValueError("TH_RUNTIME_ARTIFACTS escapes repository root")
+    return candidate
+
+
 def load_runtime_artifact_versions() -> None:
     """Verify the complete registry before publishing any corrected consumer paths."""
-    config = json.loads((ROOT / "configs/runtime_artifacts.json").read_text(encoding="utf-8-sig"))
-    updated = {sid: dict(info) for sid, info in SCENARIO_REGISTRY.items()}
-    for scenario_id, entry in config["scenarios"].items():
-        if scenario_id not in SCENARIO_REGISTRY:
-            raise ValueError("Unknown scenario in runtime artifact configuration")
-        for field, relative in entry["paths"].items():
-            if field not in ("gt_path", "corpus_path", "graph_path", "index_path"):
-                raise ValueError("Unexpected runtime artifact field")
-            path = (ROOT / relative).resolve()
-            if not path.is_relative_to(ROOT) or digest(path) != entry["sha256"][path.name]:
-                raise ValueError(f"Runtime artifact path/hash mismatch: {scenario_id}/{field}")
-            updated[scenario_id][field] = path
-    if set(config["scenarios"]) != set(SCENARIO_REGISTRY):
-        raise ValueError("Runtime artifact configuration must contain all scenarios")
-    for scenario_id, entry in config["scenarios"].items():
-        if set(entry["paths"]) != {"gt_path", "corpus_path", "graph_path", "index_path"}:
-            raise ValueError(f"Incomplete runtime artifacts: {scenario_id}")
-    SCENARIO_REGISTRY.update(updated)
+    with _REGISTRY_LOCK:
+        config_path = _registry_config_path()
+        config = json.loads(config_path.read_text(encoding="utf-8-sig"))
+        updated = {sid: dict(info) for sid, info in SCENARIO_REGISTRY.items()}
+        for scenario_id, entry in config["scenarios"].items():
+            if scenario_id not in SCENARIO_REGISTRY:
+                raise ValueError("Unknown scenario in runtime artifact configuration")
+            for field, relative in entry["paths"].items():
+                if field not in ("gt_path", "corpus_path", "graph_path", "index_path"):
+                    raise ValueError("Unexpected runtime artifact field")
+                if PureWindowsPath(relative).drive or str(relative).startswith(("/", "\\")):
+                    raise ValueError(f"Unsafe runtime artifact path: {scenario_id}/{field}")
+                path = (ROOT / str(relative).replace("\\", "/")).resolve()
+                if not path.is_relative_to(ROOT.resolve()) or digest(path) != entry["sha256"][path.name]:
+                    raise ValueError(f"Runtime artifact path/hash mismatch: {scenario_id}/{field}")
+                updated[scenario_id][field] = path
+        if set(config["scenarios"]) != set(SCENARIO_REGISTRY):
+            raise ValueError("Runtime artifact configuration must contain all scenarios")
+        for scenario_id, entry in config["scenarios"].items():
+            if set(entry["paths"]) != {"gt_path", "corpus_path", "graph_path", "index_path"}:
+                raise ValueError(f"Incomplete runtime artifacts: {scenario_id}")
+        SCENARIO_REGISTRY.update(updated)
 
 
 def require_runtime_artifacts() -> None:
@@ -124,9 +150,10 @@ def convert_graph_to_cytoscape(graph: dict[str, Any]) -> list[CytoscapeElement]:
             continue
         valid_node_ids.add(node_id)
         label = str(node.get("label", node_id))
-        node_type = str(node.get("node_type", "entity"))
-        status = str(node.get("status", "observed"))
         attrs = node.get("attributes", {})
+        resolved_attrs = attrs if isinstance(attrs, dict) else {}
+        node_type = str(resolved_attrs.get("entity_type") or node.get("node_type", "entity"))
+        status = str(node.get("status", "observed"))
 
         elements.append(
             CytoscapeElement(
@@ -135,7 +162,7 @@ def convert_graph_to_cytoscape(graph: dict[str, Any]) -> list[CytoscapeElement]:
                     "label": label,
                     "type": node_type,
                     "status": status,
-                    "properties": attrs if isinstance(attrs, dict) else {},
+                    "properties": resolved_attrs,
                 },
                 classes=f"type-{node_type} status-{status}",
             )
@@ -176,50 +203,73 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_ALLOWED_LOCAL_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
 )
 
 _embedding_backend: SentenceTransformerEmbeddingBackend | None = None
 
 
+def _resolve_e5_snapshot(model_id: str, revision: str) -> str | None:
+    rel_snapshot = Path("models--" + model_id.replace("/", "--")) / "snapshots" / revision
+    cache_roots: list[Path] = []
+    for env_key in ("HF_HUB_CACHE", "HUGGINGFACE_HUB_CACHE"):
+        raw = os.environ.get(env_key, "").strip()
+        if raw:
+            cache_roots.append((ROOT / raw) if not Path(raw).is_absolute() else Path(raw))
+    hf_home = os.environ.get("HF_HOME", "").strip()
+    if hf_home:
+        base = (ROOT / hf_home) if not Path(hf_home).is_absolute() else Path(hf_home)
+        cache_roots.append(base / "hub")
+    cache_roots.append(Path.home() / ".cache/huggingface/hub")
+    for cache_root in cache_roots:
+        candidate = cache_root / rel_snapshot
+        if (candidate / "modules.json").is_file():
+            return str(candidate)
+    return None
+
+
 def get_embedding_backend() -> SentenceTransformerEmbeddingBackend:
     global _embedding_backend
-    if _embedding_backend is None:
-        model_id = "intfloat/multilingual-e5-small"
-        revision = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
-        snapshot = (
-            Path.home()
-            / ".cache/huggingface/hub"
-            / ("models--" + model_id.replace("/", "--"))
-            / "snapshots"
-            / revision
-        )
-        snapshot_path = str(snapshot) if (snapshot / "modules.json").is_file() else model_id
+    if _embedding_backend is not None:
+        return _embedding_backend
+    with _BACKEND_LOCK:
+        if _embedding_backend is None:
+            model_id = "intfloat/multilingual-e5-small"
+            revision = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+            snapshot_dir = _resolve_e5_snapshot(model_id, revision)
 
-        def factory(m_id: str, *, revision: str, device: str) -> Any:
-            for setting in (
-                "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE",
-                "HF_HUB_DISABLE_TELEMETRY", "HF_HUB_DISABLE_IMPLICIT_TOKEN", "DO_NOT_TRACK",
-            ):
-                os.environ[setting] = "1"
-            from sentence_transformers import SentenceTransformer
-            return SentenceTransformer(
-                snapshot_path, device=device, local_files_only=True,
-                token=False, trust_remote_code=False,
+            def factory(m_id: str, *, revision: str, device: str) -> Any:
+                for setting in (
+                    "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE",
+                    "HF_HUB_DISABLE_TELEMETRY", "HF_HUB_DISABLE_IMPLICIT_TOKEN", "DO_NOT_TRACK",
+                ):
+                    os.environ[setting] = "1"
+                configured_cache = os.environ.get("HF_HUB_CACHE", "").strip()
+                if configured_cache and not Path(configured_cache).exists() and not (ROOT / configured_cache).exists():
+                    os.environ.pop("HF_HUB_CACHE", None)
+                from sentence_transformers import SentenceTransformer
+                if snapshot_dir is not None:
+                    return SentenceTransformer(
+                        snapshot_dir, revision=revision, device=device, local_files_only=True,
+                        token=False, trust_remote_code=False,
+                    )
+                return SentenceTransformer(
+                    m_id, revision=revision, device=device, local_files_only=True,
+                    token=False, trust_remote_code=False,
+                )
+
+            _embedding_backend = SentenceTransformerEmbeddingBackend(
+                model_id=model_id,
+                model_revision=revision,
+                dimension=384,
+                device="cpu",
+                batch_size=32,
+                show_progress_bar=False,
+                model_factory=factory,
             )
-
-        _embedding_backend = SentenceTransformerEmbeddingBackend(
-            model_id=model_id,
-            model_revision=revision,
-            dimension=384,
-            device="cpu",
-            batch_size=32,
-            show_progress_bar=False,
-            model_factory=factory,
-        )
     return _embedding_backend
 
 
@@ -303,8 +353,9 @@ def get_evidence(scenario_id: str = Query("mshta-powershell")) -> EvidenceRespon
 
 def synthesize_rule_guided_report(context: dict[str, Any], query: str, gate_decision: dict[str, Any] | None) -> dict[str, Any]:
     """Return transparent offline context references, without a security verdict."""
+    traversal = context.get("traversal") or {}
     evidence_refs = sorted({node.get("source", {}).get("object_id")
-        for node in context.get("traversal", {}).get("nodes", [])
+        for node in (traversal.get("nodes") or [])
         if node.get("node_type") == "evidence" and node.get("source", {}).get("object_id")})
     return {
         "schema_version": "threat-hunting-report/v1", "verdict": None,
@@ -385,9 +436,10 @@ def hunt_threat(req: HuntRequest) -> HuntResponse:
         )
 
     # 4. Convert Traversed Subgraph to Cytoscape elements
+    raw_traversal = context.get("traversal") or {}
     traversed_graph = {
-        "nodes": context.get("traversal", {}).get("nodes", []),
-        "edges": context.get("traversal", {}).get("edges", []),
+        "nodes": raw_traversal.get("nodes") or [],
+        "edges": raw_traversal.get("edges") or [],
     }
     subgraph_elements = convert_graph_to_cytoscape(traversed_graph)
     subgraph_response = GraphResponse(
@@ -439,10 +491,30 @@ def hunt_threat(req: HuntRequest) -> HuntResponse:
                 "http_status": None, "retry_after_seconds": None, "automatic_retry": False}
             error_message = "Không tạo được câu trả lời do lỗi kết nối provider."
             logger.warning("LLM transport failed: %s", type(exc).__name__)
+        except LLMClientError as exc:
+            response_status = "provider_error"
+            provider_error = {"kind": "protocol_error", "http_status": None,
+                "retry_after_seconds": None, "automatic_retry": False}
+            error_message = "Phản hồi từ provider không đúng định dạng JSON/SSE hoàn chỉnh."
+            logger.warning("LLM protocol failed: %s", type(exc).__name__)
+        except SchemaValidationError as exc:
+            response_status = "validation_failed"
+            error_message = "Dữ liệu đầu ra LLM không khớp schema báo cáo."
+            validation = {"status": "validation_failed", "scope": "report_schema",
+                "issues": [{"code": type(exc).__name__, "reason": "Output schema validation failed"}],
+                "human_review_required": True}
+        except ValueError as exc:
+            response_status = "provider_error"
+            provider_error = {"kind": "configuration_error", "http_status": None,
+                "retry_after_seconds": None, "automatic_retry": False}
+            error_message = "Cấu hình LLM không hợp lệ; chưa có kết quả kiểm tra guardrail."
+            logger.warning("LLM configuration failed: %s", type(exc).__name__)
         except Exception as exc:
             response_status = "validation_failed"
             error_message = "Không tạo hoặc kiểm tra được báo cáo LLM; xem trạng thái validation."
-            validation = {"status": "validation_failed", "scope": "generation_or_schema", "issues": [{"code": type(exc).__name__}], "human_review_required": True}
+            validation = {"status": "validation_failed", "scope": "generation_or_schema",
+                "issues": [{"code": type(exc).__name__, "reason": "Lỗi khởi tạo cấu hình LLM hoặc dữ liệu đầu ra không khớp schema."}],
+                "human_review_required": True}
             logger.warning("LLM generation/validation failed: %s", type(exc).__name__)
         finally:
             attempts = getattr(llm_client, "last_attempt_count", None)
@@ -499,14 +571,45 @@ async def hunt_stream(
     """
     if scenario_id not in SCENARIO_REGISTRY:
         raise HTTPException(status_code=404, detail=f"Scenario '{scenario_id}' not found")
-    require_runtime_artifacts()
+    await asyncio.to_thread(require_runtime_artifacts)
     info = SCENARIO_REGISTRY[scenario_id]
 
+    def _compute_scope() -> dict[str, Any]:
+        corpus_doc = load_retrieval_corpus(info["corpus_path"])
+        graph_doc = load_knowledge_graph(info["graph_path"])
+        decision = assess_query_scope(query, corpus=corpus_doc, graph=graph_doc)
+        return {"corpus": corpus_doc, "graph": graph_doc, "scope_decision": decision}
+
+    def _compute_retrieval_and_gate(corpus_doc: dict[str, Any], graph_doc: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None]:
+        index_doc = load_vector_index(info["index_path"])
+        backend = get_embedding_backend()
+        corpus_hash = digest(info["corpus_path"])
+        ctx = build_graphrag_context(
+            corpus_doc, index_doc, graph_doc, query,
+            corpus_sha256=corpus_hash,
+            embed_query=backend.embed_documents,
+            top_k=5, candidate_k=20,
+            direction="both", max_depth=2, max_nodes=100, max_edges=200,
+        )
+        gate_dec = None
+        if GATE_POLICY_PATH.is_file():
+            policy_doc = json.loads(GATE_POLICY_PATH.read_text(encoding="utf-8"))
+            policy = {
+                "schema_version": policy_doc.get("schema_version", "graphrag-two-stage-gate-policy/v1"),
+                "policy_id": policy_doc.get("policy_id", "prod-policy"),
+                "topical_relevance": policy_doc["topical_relevance"],
+                "evidence_answerability": policy_doc["evidence_answerability"],
+            }
+            signals = extract_graphrag_gate_signals(ctx)
+            gate_dec = assess_graphrag_two_stage_gate(signals, policy=policy)
+        return ctx, gate_dec
+
     async def sse_generator() -> AsyncGenerator[str, None]:
-        # 1. Load artifacts and evaluate query scope exactly as the synchronous route does.
-        corpus = load_retrieval_corpus(info["corpus_path"])
-        graph = load_knowledge_graph(info["graph_path"])
-        scope_decision = assess_query_scope(query, corpus=corpus, graph=graph)
+        # 1. Load artifacts and evaluate query scope off the main event loop.
+        scope_bundle = await asyncio.to_thread(_compute_scope)
+        corpus = scope_bundle["corpus"]
+        graph = scope_bundle["graph"]
+        scope_decision = scope_bundle["scope_decision"]
         execution = {"source": "none", "llm_called": False, "generation_succeeded": False,
                      "llm_http_attempts": 0, "fallback_used": False, "gate_enforced": enforce_gate}
 
@@ -525,33 +628,8 @@ async def hunt_stream(
             yield f"event: error\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
             return
 
-        index = load_vector_index(info["index_path"])
-        backend = get_embedding_backend()
-
-        def embed_query(texts: list[str]) -> object:
-            return backend.embed_documents(texts)
-
-        corpus_hash = digest(info["corpus_path"])
-        context = build_graphrag_context(
-            corpus, index, graph, query,
-            corpus_sha256=corpus_hash,
-            embed_query=embed_query,
-            top_k=5, candidate_k=20,
-            direction="both", max_depth=2, max_nodes=100, max_edges=200,
-        )
-
-        # 2. Two-stage gate, same policy loader as the synchronous route.
-        gate_decision = None
-        if GATE_POLICY_PATH.is_file():
-            policy_doc = json.loads(GATE_POLICY_PATH.read_text(encoding="utf-8"))
-            policy = {
-                "schema_version": policy_doc.get("schema_version", "graphrag-two-stage-gate-policy/v1"),
-                "policy_id": policy_doc.get("policy_id", "prod-policy"),
-                "topical_relevance": policy_doc["topical_relevance"],
-                "evidence_answerability": policy_doc["evidence_answerability"],
-            }
-            signals = extract_graphrag_gate_signals(context)
-            gate_decision = assess_graphrag_two_stage_gate(signals, policy=policy)
+        # 2. Compute E5 retrieval, graph traversal and two-stage gate in worker thread.
+        context, gate_decision = await asyncio.to_thread(_compute_retrieval_and_gate, corpus, graph)
 
         yield f"event: gate\ndata: {json.dumps(gate_decision, ensure_ascii=False)}\n\n"
         await asyncio.sleep(0.05)
@@ -571,9 +649,10 @@ async def hunt_stream(
             return
 
         # 3. Retrieval subgraph for the current response only.
+        raw_traversal = context.get("traversal") or {}
         traversed_graph = {
-            "nodes": context.get("traversal", {}).get("nodes", []),
-            "edges": context.get("traversal", {}).get("edges", []),
+            "nodes": raw_traversal.get("nodes") or [],
+            "edges": raw_traversal.get("edges") or [],
         }
         subgraph_elements = convert_graph_to_cytoscape(traversed_graph)
         graph_payload = {

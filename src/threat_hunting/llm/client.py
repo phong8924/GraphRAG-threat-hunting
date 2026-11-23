@@ -54,7 +54,7 @@ def retry_after_delay(value: str) -> float | None:
         return None
 
 
-_JSON_CODE_BLOCK_PATTERN = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL)
+_JSON_CODE_BLOCK_PATTERN = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
 
 
 def extract_json_text(raw_text: str) -> str:
@@ -216,7 +216,7 @@ class LLMClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "claude-cli/0.2.29 (external, cli)",
+            "User-Agent": "threat-hunting-rag-graphrag/0.1.0",
         }
         if self.config.api_key:
             headers["Authorization"] = f"Bearer {self.config.api_key}"

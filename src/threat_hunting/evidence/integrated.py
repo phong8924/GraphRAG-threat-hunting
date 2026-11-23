@@ -6,6 +6,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import re
 from typing import Any
 
 from .authentication import stable_id
@@ -25,7 +26,7 @@ def source_observation(row: dict) -> dict:
     # One compact field projection; full raw/canonical records remain hash-pinned
     # in the upstream survey. Avoid copying encoded commands twice per object.
     keep = {"EventID","SourceName","Hostname","@timestamp","TimeCreated","EventTime","UtcTime","Status","SubStatus","TargetUserName","TargetDomainName",
-            "WorkstationName","Workstation","LogonType","ServiceName","TicketOptions","TicketEncryptionType","OriginalFileName"}
+            "WorkstationName","Workstation","IpAddress","LogonType","ServiceName","TicketOptions","TicketEncryptionType","OriginalFileName"}
     return {"source_file": row["source_file"], "raw_record_ref": row["raw_record_ref"],
             "field_projection": "canonical non-null scalars plus unmapped authentication/source clock fields; originals remain upstream",
             "canonical_fields": {k:deepcopy(v) for k,v in row["canonical_fields"].items() if v is not None},
@@ -271,7 +272,9 @@ def enrich_consumers(doc: dict, corpus: dict, graph: dict) -> None:
             unique = {(r["source_file"],r["raw_record_ref"]):r for r in obs}
             chunk["metadata"]["source_observations"] = [unique[k] for k in sorted(unique)]
         if chunk["chunk_type"] == "mitre_assessment":
-            chunk["metadata"].update({**deepcopy(obj), "model_confidence": "supported_by_observed_behavior" if obj["evidence_support"] == "supported_by_observed_behavior" and obj["stix_id"] else "candidate"})
+            stix_id = str(obj.get("stix_id") or "")
+            resolved_stix = bool(re.fullmatch(r"attack-pattern--[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", stix_id, re.I)) and not stix_id.startswith("attack-pattern--00000000-")
+            chunk["metadata"].update({**deepcopy(obj), "model_confidence": "supported_by_observed_behavior" if obj["evidence_support"] == "supported_by_observed_behavior" and resolved_stix else "candidate"})
         if chunk["chunk_type"] == "sigma_finding": chunk["metadata"].update(deepcopy(obj))
     for node in graph["nodes"]:
         obj = objects.get(node["source"]["object_id"])

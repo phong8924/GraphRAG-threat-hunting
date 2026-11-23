@@ -33,11 +33,13 @@ def assess_integrated_evidence_gate(query: str, context: dict, legacy: dict) -> 
     for unit in projection["units"]: unit["evidence_layer"] = layer(unit)
     units = projection["units"]
     telemetry = [u for u in units if u["evidence_layer"] != "cti_context"]
-    query_tasks = re.split(r"[;,.]\s*(?:không|do not)\b",query,flags=re.I)[0]
-    request = fold(query_tasks)
+    # Fold before segmentation so precomposed/decomposed Vietnamese and text
+    # without diacritics give the same requested task and negative constraints.
+    query_tasks = re.split(r"[;,.]\s*(?:khong|do not)\b", fold(query), flags=re.I)[0]
+    request = query_tasks
     auth = any(word in request for word in ("4625", "4776", "password spray", "dang nhap", "authentication"))
     cti = bool(re.search(r"\b(cti|red canary|redcanary|uptycs|microsoft)\b", request))
-    correlation = any(word in request for word in ("tuong quan", "correlation", "parent/child")) or "→" in query
+    correlation = any(word in request for word in ("tuong quan", "correlation", "parent/child")) or "→" in request
     limits = any(word in request for word in ("chung minh", "completion", "hoan tat", "exfiltration", "output", "service state", "trang thai dich vu"))
     checks = []
     def add(kind, witnesses, reason):
@@ -78,7 +80,7 @@ def assess_integrated_evidence_gate(query: str, context: dict, legacy: dict) -> 
         if wants_success:
             candidates=[trace(u,p+"/logon_investigation",v["logon_investigation"]) for u in telemetry if u["source_bound"] for v,p in walk(u["properties"]) if isinstance(v.get("logon_investigation"),dict)]
             add("success_failure_context",candidates,"logon_temporal_context_missing")
-    elif correlation and ("parent/child" in request or "→" in query):
+    elif correlation and ("parent/child" in request or "→" in request):
         creation=[o for o in obs if str(o['fields'].get('event_id')) in {'1','4688'} and o['fields'].get('parent_process_name') and o['fields'].get('process_name')]
         process_pairs={(str(o['fields']['parent_process_name']).casefold(),str(o['fields']['process_name']).casefold()) for o in creation}
         add("process_chain",[trace(o['unit'],'properties',safe_fields(o['fields'])) for o in creation] if len(process_pairs)>=2 else [],"two_process_relationships_missing")

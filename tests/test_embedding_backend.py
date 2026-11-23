@@ -289,6 +289,8 @@ def test_default_factory_disables_hugging_face_telemetry_and_progress(
                 "revision": REVISION,
                 "device": "cpu",
                 "trust_remote_code": False,
+                "local_files_only": True,
+                "token": False,
             },
         )
     ]

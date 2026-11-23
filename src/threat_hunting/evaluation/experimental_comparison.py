@@ -369,10 +369,12 @@ def generate_branch(messages: list[dict[str, str]], context_for_model: dict[str,
             emit("provider_diagnostic", exc.diagnostic)
         if exc.status_code in STOP_HTTP:
             stopped = f"provider_http_{exc.status_code}"
-    except KeyboardInterrupt:
+    except KeyboardInterrupt as exc:
         row.update(outcome="interrupted" if client.last_attempt_count else "not_run",
                    validation_status="not_run", interruption_stage="generation_or_validation" if client.last_attempt_count else "before_http_attempt")
         stopped = "keyboard_interrupt"
+        exc.generation_row = row
+        raise
     except (LLMConnectionError, LLMTimeoutError) as exc:
         row.update(outcome="provider_error", provider_error={"kind": type(exc).__name__, "automatic_retry": False})
     except LLMClientError as exc:
@@ -443,7 +445,10 @@ def run_comparison(config_path: Path, output: Path, *, live: bool = False, max_r
     sources_before = _source_manifest(paths)
     policy_doc = _read(ROOT / config["gate_policy"])
     policy = {key: policy_doc[key] for key in ("schema_version", "policy_id", "topical_relevance", "evidence_answerability")}
-    llm_config = LLMConfig.from_env()
+    try:
+        llm_config = LLMConfig.from_env(require_credentials=live)
+    except TypeError:
+        llm_config = LLMConfig.from_env()
     effective_llm = replace(llm_config, max_retries=1)
     reporting = run_reporting_metadata(live=live, max_requests=max_requests,
         harness_ceiling=config["maximum_llm_requests"], interpretation=config["interpretation"])
@@ -536,14 +541,24 @@ def run_comparison(config_path: Path, output: Path, *, live: bool = False, max_r
                                 paced_factory, lambda name, value: _write(directory / f"{name}.json", value))
                             row.update(generated)
                             attempts += row["llm_http_attempts"]
-                except KeyboardInterrupt:
-                    row.update(outcome="not_run", not_run_reason="keyboard_interrupt")
+                except KeyboardInterrupt as exc:
+                    row.update(getattr(exc, "generation_row", {}))
+                    row.setdefault("not_run_reason", "keyboard_interrupt")
+                    if row["outcome"] == "runtime_error":
+                        row["outcome"] = "not_run"
+                    attempts += row["llm_http_attempts"]
                     stopped = "keyboard_interrupt"
                 except Exception as exc:
                     row.update(outcome="runtime_error", error_type=type(exc).__name__)
             row["end_to_end_seconds"] = time.perf_counter() - started
             _write(directory / "result.json", row)
             rows.append(row)
+            if stopped == "keyboard_interrupt":
+                _write(output / "results.json", {"mode": manifest["mode"],
+                    "planned_branch_count": planned_count, "completed_branch_count": len(rows),
+                    "llm_http_attempts": attempts, "stopped_reason": stopped, "rows": rows,
+                    "human_review_required": True})
+                raise KeyboardInterrupt
     if _source_manifest(paths) != sources_before:
         raise ValueError("Runtime artifacts changed during comparison")
     pair_audit = []

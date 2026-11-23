@@ -24,3 +24,19 @@ Thumbs.db
 # New Live sessions / repeat studies remain local unless deliberately reviewed.
 /outputs/demo/current-interactive-*/
 /outputs/experiments/deepseek-paired-*/
+
+# Internal packaging reports and superseded wrappers retained locally.
+/packaging/copy_inventory.json
+/packaging/distribution_changes.json
+/packaging/http_verification.json
+/packaging/repository_manifest.json
+/packaging/secret_scan.json
+/packaging/startup_verification.json
+/packaging/verification.json
+/scripts/portable_saved_runtime.py
+/scripts/serve_saved_results.py
+/scripts/rerun_paired.py
+# Local verification files
+/qa-results-*.json
+/.tmp/
+*.tmp

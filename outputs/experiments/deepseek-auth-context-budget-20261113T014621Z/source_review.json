@@ -1,0 +1,71 @@
+{
+  "scope": "Focused source review after generation; not a changed validator and not human label approval",
+  "case_id": "AUTH-DIRECT",
+  "branch": "graphrag",
+  "generation_validation_status_preserved": "passed",
+  "generation_outcome_preserved": "accepted_draft",
+  "separate_review_status": "needs_revision",
+  "finding": "The model states that the supplied context lacks per-record account/Status/SubStatus mapping. The exact supplied context contains seven source_observations with these bindings. This caveat is inaccurate; aggregate account/code findings remain distinct from this issue.",
+  "context_sha256": "aa655f3a344b8386b336ff762bbbb26c76ec1ecb97bd807a754a064ec8d07481",
+  "observed_per_record_mappings": [
+    {
+      "raw_record_ref": "jsonl:line:788",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "target_account": "lrodriguez",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "WorkstationName": "WORKSTATION5"
+    },
+    {
+      "raw_record_ref": "jsonl:line:790",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "target_account": "pgustavo",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "WorkstationName": "WORKSTATION5"
+    },
+    {
+      "raw_record_ref": "jsonl:line:792",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "target_account": "sysmonsvc",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "WorkstationName": "WORKSTATION5"
+    },
+    {
+      "raw_record_ref": "jsonl:line:794",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "target_account": "sbeavers",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "WorkstationName": "WORKSTATION5"
+    },
+    {
+      "raw_record_ref": "jsonl:line:796",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "target_account": "mscott",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "WorkstationName": "WORKSTATION5"
+    },
+    {
+      "raw_record_ref": "jsonl:line:798",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "target_account": "pbeesly",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "WorkstationName": "WORKSTATION5"
+    },
+    {
+      "raw_record_ref": "jsonl:line:803",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "target_account": "nxlogsvc",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "WorkstationName": "WORKSTATION5"
+    }
+  ],
+  "action": "Keep original response and validation unchanged; flag the caveat for semantic review. No regeneration, no automatic promotion to accuracy.",
+  "other_case": "AUTH-CORRELATE not given full semantic approval by this focused finding",
+  "new_LLM_calls": 0
+}

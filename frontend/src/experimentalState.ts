@@ -18,6 +18,8 @@ export interface ExperimentalResponse {
   display_origin?: 'fresh' | 'current_session' | 'saved';
   display_compact?: boolean;
   revalidation?: Record<string, any> | null;
+  source_review?: Record<string, any> | null;
+  graph_availability?: { status: 'available' | 'unavailable'; message: string };
   presentation?: SourcePresentation;
   generation_evidence?: { created_utc: string; model_output_sha256: string | null; new_llm_response: boolean; benchmark_result: false };
 }

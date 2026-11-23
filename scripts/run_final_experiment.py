@@ -32,7 +32,8 @@ def main() -> int:
                            review_interval_seconds=args.review_interval_seconds,
                            review_max_attempts=args.review_max_attempts)
     except Exception as exc:
-        print(json.dumps({"status": "failed", "error_type": type(exc).__name__}), flush=True)
+        reason = str(exc) if isinstance(exc, ValueError) else "inspect_runtime_diagnostics"
+        print(json.dumps({"status": "failed", "error_type": type(exc).__name__, "reason": reason}), flush=True)
         return 1
     except KeyboardInterrupt:
         print(json.dumps({"status": "interrupted"}), flush=True)

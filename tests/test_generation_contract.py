@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from historical_fixtures import require_files
 
 from threat_hunting.evaluation import experimental_comparison as pipeline
 from threat_hunting.llm import generation_contract as meaning
@@ -14,6 +15,7 @@ RECOVERY = ROOT / "outputs/experiments/integrated-12x2-v5-provider-recovery-01"
 
 
 def load(root, key, name):
+    require_files(root / key / (name + ".json"), label=f"{root.name} source-meaning regression")
     return pipeline._read(root / key / (name + ".json"))
 
 

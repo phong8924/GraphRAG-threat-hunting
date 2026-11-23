@@ -2,7 +2,7 @@ export const DIVIDER_SIZE = 8;
 export const COLUMN_MINIMUMS = [220, 280, 320];
 export const DEFAULT_COLUMNS = [3 / 12, 5 / 12, 4 / 12];
 export const DEFAULT_SETTINGS_RATIO = 0.4;
-export const MIN_SETTINGS_HEIGHT = 88;
+export const MIN_SETTINGS_HEIGHT = 108;
 export const MIN_ANSWER_HEIGHT = 120;
 export const MIN_LAYOUT_WIDTH = COLUMN_MINIMUMS.reduce((a, b) => a + b, 0) + 2 * DIVIDER_SIZE;
 
@@ -69,7 +69,9 @@ export function startPaneDrag(handle: HTMLElement, event: PointerEvent, orientat
     view.removeEventListener('blur', finish);
     view.removeEventListener('keydown', key);
     handle.removeEventListener('lostpointercapture', cancel);
-    if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+    try {
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+    } catch {}
     root.classList.remove('resizing-panes');
     root.style.cursor = previousCursor;
     root.style.userSelect = previousSelection;
@@ -78,7 +80,9 @@ export function startPaneDrag(handle: HTMLElement, event: PointerEvent, orientat
   const up = (e: PointerEvent) => { if (e.pointerId === event.pointerId) { move(e); finish(); } };
   const cancel = (e: PointerEvent) => { if (e.pointerId === event.pointerId) finish(); };
   const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); finish(); } };
-  handle.setPointerCapture(event.pointerId);
+  try {
+    handle.setPointerCapture(event.pointerId);
+  } catch {}
   root.classList.add('resizing-panes');
   root.style.cursor = orientation === 'vertical' ? 'col-resize' : 'row-resize';
   root.style.userSelect = 'none';

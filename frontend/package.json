@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "test": "node regression-checks.mjs && node split-layout-checks.mjs && node demo-checks.mjs && node live-checks.mjs",
+    "test": "node regression-checks.mjs && node split-layout-checks.mjs && node demo-checks.mjs && node live-checks.mjs && node live-cards-checks.mjs && node implementation-checks.mjs && node dashboard-checks.mjs && node qa-checks.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

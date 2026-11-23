@@ -1,0 +1,7 @@
+# Saved viewer only: no Torch, Sentence Transformers, model download or API key.
+PyYAML==6.0.3
+python-dotenv==1.2.1
+fastapi==0.141.1
+uvicorn==0.49.0
+pydantic==2.12.5
+httpx==0.28.1

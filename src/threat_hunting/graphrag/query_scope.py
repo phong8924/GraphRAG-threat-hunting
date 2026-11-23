@@ -32,11 +32,11 @@ _INTENTS = {
     "network": r"\b(network|connection|connect\w*|endpoint|port|ip|http|tcp|dns|ket noi|dia chi|giao thuc|cong mang|exfiltration|danh cap|dung luong)\b",
     "authentication": r"\b(authenticat\w*|kerberos|kerberoast\w*|spray\w*|password|crack\w*|mat khau|tai khoan|dang nhap|ticket)\b",
     "limits": r"\b(evidence|completion|output|service state|hoan tat|thanh cong|trang thai dich vu|gioi han|chung minh|du bang chung)\b",
-    "knowledge": r"\b(mitre|att&ck|sigma|technique|ky thuat|quy tac|phat hien)\b",
+    "knowledge": r"\b(mitre|att&ck|sigma|technique|ky thuat|quy tac|phat hien|cti|threat intelligence|red canary|redcanary|uptycs|publisher)\b",
     "summary": r"\b(evidence summary|summarize.*evidence|tom tat.*bang chung|phan tich.*(?:log|bang chung|tien trinh)|limitations|gioi han bang chung)\b",
 }
 _REQUEST = r"\b(what|which|who|how|when|where|why|can|does|did|is|are|show|list|identify|describe|summarize|analy[sz]e|explain|count|confirm|prove|nao|gi|ai|bao nhieu|hay|co|vi sao|doi chieu|co the|co du|co chung minh|co nen|trinh bay|tom tat|phan tich|liet ke|neu|dung)\b"
-_ANCHOR_KEYS = {"process_name", "parent_process_name", "host", "user", "target_user", "subject_user", "destination_ip", "source_ip", "ip", "external_id", "Image", "ParentImage", "NewProcessName", "Hostname", "SourceName"}
+_ANCHOR_KEYS = {"process_name", "parent_process_name", "host", "user", "target_user", "subject_user", "destination_ip", "source_ip", "ip", "external_id", "Image", "ParentImage", "NewProcessName", "Hostname", "SourceName", "TargetUserName", "ServiceName", "WorkstationName", "IpAddress"}
 
 
 def assess_query_scope(query: str, *, corpus: dict[str, Any], graph: dict[str, Any]) -> dict[str, Any]:
@@ -63,7 +63,7 @@ def assess_query_scope(query: str, *, corpus: dict[str, Any], graph: dict[str, A
         r"command line|cmdlet|dong lenh|tham so|lenh khoi|(?:get|set|start|stop|invoke|new|remove)-[a-z]+|"
         r"event id|provider|raw_record_ref|telemetry|su kien|ban ghi|quan sat|"
         r"network|connection|ket noi|giao thuc|kerberos|kerberoast\w*|spray\w*|"
-        r"crack\w*|mat khau|dang nhap|mitre|att&ck|sigma|evidence|bang chung|limitations)\b", text))
+        r"crack\w*|mat khau|dang nhap|mitre|att&ck|sigma|cti|threat intelligence|red canary|redcanary|uptycs|evidence|bang chung|limitations)\b", text))
     has_request = bool(re.search(_REQUEST, text))
     # A bare named entity plus a generic imperative is not an investigation.
     proceed = bool(text and has_request and intents and (matches or domain_task))

@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from typing import Any, Iterator
 
-from .guardrail import context_catalog
+from .guardrail import context_catalog, _first_present
 from threat_hunting.retrieval.context_packing import unpack_context
 
 AUTH_EVENTS = {"4625", "4776"}
@@ -38,10 +38,16 @@ def observations(context: dict) -> list[dict]:
         canonical = record.get("canonical_fields", {})
         if not isinstance(original, dict) or not isinstance(canonical, dict):
             continue
-        event = str(canonical.get("event_id", original.get("EventID", "")))
+        raw_event = _first_present(canonical, "event_id")
+        if raw_event is None:
+            raw_event = _first_present(original, "EventID")
+        event = str(raw_event)
         if event not in AUTH_EVENTS or not record.get("raw_record_ref"):
             continue
-        item = {"event_id": event, "provider": str(canonical.get("provider", original.get("SourceName", ""))).casefold(),
+        raw_provider = _first_present(canonical, "provider")
+        if raw_provider is None:
+            raw_provider = _first_present(original, "SourceName")
+        item = {"event_id": event, "provider": str(raw_provider).casefold(),
                 "source_file": record.get("source_file"), "raw_record_ref": record["raw_record_ref"],
                 "status": original.get("Status"), "substatus": original.get("SubStatus")}
         found[(item["source_file"], item["raw_record_ref"], item["provider"])] = item

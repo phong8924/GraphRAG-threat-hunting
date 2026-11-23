@@ -130,8 +130,16 @@ def _timestamps_conflict(values: list[tuple[str, datetime]]) -> bool:
     for index, (_, left) in enumerate(values):
         for _, right in values[index + 1 :]:
             if (left.tzinfo is None) != (right.tzinfo is None):
-                left_value = left.replace(tzinfo=None)
-                right_value = right.replace(tzinfo=None)
+                left_value = (
+                    left.astimezone(timezone.utc).replace(tzinfo=None)
+                    if left.tzinfo is not None
+                    else left
+                )
+                right_value = (
+                    right.astimezone(timezone.utc).replace(tzinfo=None)
+                    if right.tzinfo is not None
+                    else right
+                )
             elif left.tzinfo is None:
                 left_value = left
                 right_value = right

@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 import math
 import os
+from pathlib import Path
 import re
+from threading import Lock
 from typing import Any
 
 
@@ -27,6 +29,20 @@ def _default_model_factory(
     os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
     os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
     os.environ["DO_NOT_TRACK"] = "1"
+    root = Path(__file__).resolve().parents[3]
+    cache_roots: list[Path] = []
+    for key in ("HF_HUB_CACHE", "HUGGINGFACE_HUB_CACHE"):
+        configured = os.environ.get(key, "").strip()
+        if configured:
+            candidate = Path(configured)
+            cache_roots.append(candidate if candidate.is_absolute() else root / candidate)
+    hf_home = os.environ.get("HF_HOME", "").strip()
+    if hf_home:
+        candidate = Path(hf_home)
+        cache_roots.append((candidate if candidate.is_absolute() else root / candidate) / "hub")
+    cache_roots.append(Path.home() / ".cache/huggingface/hub")
+    snapshot = Path("models--" + model_id.replace("/", "--")) / "snapshots" / revision
+    local_model = next((cache / snapshot for cache in cache_roots if (cache / snapshot / "modules.json").is_file()), None)
     try:
         from sentence_transformers import SentenceTransformer
     except (ImportError, OSError) as exc:
@@ -34,10 +50,12 @@ def _default_model_factory(
             "sentence-transformers is unavailable; install the pinned project dependency"
         ) from exc
     return SentenceTransformer(
-        model_id,
+        str(local_model) if local_model else model_id,
         revision=revision,
         device=device,
         trust_remote_code=False,
+        local_files_only=True,
+        token=False,
     )
 
 
@@ -102,53 +120,57 @@ class SentenceTransformerEmbeddingBackend:
             raise EmbeddingBackendError("model_factory must be callable")
         self._model_factory = model_factory or _default_model_factory
         self._model: object | None = None
+        self._lock = Lock()
 
     def load(self) -> None:
         """Load the pinned model lazily and verify its output dimension."""
 
         if self._model is not None:
             return
-        try:
-            model = self._model_factory(
-                self.model_id,
-                revision=self.model_revision,
-                device=self.device,
-            )
-            eval_method = getattr(model, "eval", None)
-            if not callable(eval_method):
+        with self._lock:
+            if self._model is not None:
+                return
+            try:
+                model = self._model_factory(
+                    self.model_id,
+                    revision=self.model_revision,
+                    device=self.device,
+                )
+                eval_method = getattr(model, "eval", None)
+                if not callable(eval_method):
+                    raise EmbeddingBackendError(
+                        "loaded model does not provide eval()"
+                    )
+                eval_method()
+                dimension_method = getattr(model, "get_embedding_dimension", None)
+                if not callable(dimension_method):
+                    dimension_method = getattr(
+                        model, "get_sentence_embedding_dimension", None
+                    )
+                if not callable(dimension_method):
+                    raise EmbeddingBackendError(
+                        "loaded model does not expose its embedding dimension"
+                    )
+                actual_dimension = dimension_method()
+                if (
+                    isinstance(actual_dimension, bool)
+                    or not isinstance(actual_dimension, int)
+                ):
+                    raise EmbeddingBackendError(
+                        "loaded model returned an invalid embedding dimension"
+                    )
+                if actual_dimension != self.dimension:
+                    raise EmbeddingBackendError(
+                        "model embedding dimension mismatch: "
+                        f"expected {self.dimension}, got {actual_dimension}"
+                    )
+            except EmbeddingBackendError:
+                raise
+            except Exception as exc:
                 raise EmbeddingBackendError(
-                    "loaded model does not provide eval()"
-                )
-            eval_method()
-            dimension_method = getattr(model, "get_embedding_dimension", None)
-            if not callable(dimension_method):
-                dimension_method = getattr(
-                    model, "get_sentence_embedding_dimension", None
-                )
-            if not callable(dimension_method):
-                raise EmbeddingBackendError(
-                    "loaded model does not expose its embedding dimension"
-                )
-            actual_dimension = dimension_method()
-            if (
-                isinstance(actual_dimension, bool)
-                or not isinstance(actual_dimension, int)
-            ):
-                raise EmbeddingBackendError(
-                    "loaded model returned an invalid embedding dimension"
-                )
-            if actual_dimension != self.dimension:
-                raise EmbeddingBackendError(
-                    "model embedding dimension mismatch: "
-                    f"expected {self.dimension}, got {actual_dimension}"
-                )
-        except EmbeddingBackendError:
-            raise
-        except Exception as exc:
-            raise EmbeddingBackendError(
-                f"cannot load local embedding model {self.model_id!r}: {exc}"
-            ) from exc
-        self._model = model
+                    f"cannot load local embedding model {self.model_id!r}: {exc}"
+                ) from exc
+            self._model = model
 
     @property
     def embedding_dimension(self) -> int:

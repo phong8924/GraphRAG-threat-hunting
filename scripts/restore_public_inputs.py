@@ -22,7 +22,7 @@ def digest(path: Path) -> str:
 
 
 def safe_target(root: Path, relative: str) -> Path:
-    if PureWindowsPath(relative).drive:
+    if PureWindowsPath(relative).drive or relative.startswith(("/", "\\")):
         raise ValueError("Input target must be relative")
     target = (root / relative.replace("\\", "/")).resolve()
     if not target.is_relative_to(root.resolve()) or not target.is_relative_to((root / "data").resolve()):

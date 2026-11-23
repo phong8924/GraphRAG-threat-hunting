@@ -10,8 +10,6 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    from dotenv import load_dotenv
-    load_dotenv(ROOT/'.env',override=True)
     manifest=json.loads((ROOT/'packaging/embedding_download.json').read_text(encoding='utf-8'))
     os.environ['HF_HUB_DISABLE_TELEMETRY']='1';os.environ['HF_HUB_DISABLE_IMPLICIT_TOKEN']='1'
     from huggingface_hub import hf_hub_download

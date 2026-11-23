@@ -185,7 +185,7 @@ def verify_execution_pin(config_path: Path, pin_path: Path, pin: dict[str, Any],
 
 
 def validate_preflight(config_path: Path, pin_path: Path, preflight: Path,
-                       execution_pin: Path | None = None) -> tuple[dict, dict, dict, Any]:
+                       execution_pin: Path | None = None, live: bool = False) -> tuple[dict, dict, dict, Any]:
     config, pin = p._read(config_path), p._read(pin_path)
     if pin.get('generation_disabled'):
         raise ValueError('Replay-only release: generation preflight is not verified; ' + pin.get('offline_preflight_status', 'unverified'))
@@ -204,7 +204,14 @@ def validate_preflight(config_path: Path, pin_path: Path, preflight: Path,
         raise ValueError("Questions or gate policy changed")
     if p.sha256(p.ROOT / config["runtime_artifacts"]) != pin["runtime_artifacts_config_sha256"] or p._source_manifest(p._runtime_sources(p.ROOT / config["runtime_artifacts"])) != pin["artifacts"]:
         raise ValueError("Consumers/provenance changed")
-    model = replace(p.LLMConfig.from_env(), max_retries=1)
+    if live:
+        model = replace(p.LLMConfig.from_env(), max_retries=1)
+    else:
+        safe_model = pin["model"]
+        thinking = safe_model.get("thinking")
+        model = p.LLMConfig(**{key: safe_model[key] for key in
+            ("provider", "model_name", "base_url", "temperature", "max_tokens", "timeout_seconds")},
+            thinking=thinking.get("type") if isinstance(thinking, dict) else None, max_retries=1)
     if p._safe_config(model) != pin["model"]:
         raise ValueError("Final model/provider/config changed")
     for row in results["rows"]:
@@ -355,10 +362,7 @@ def run_final(config_path: Path, pin_path: Path, preflight: Path, output: Path, 
               sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
     if review_selection and (resume_from is not None or continue_task or execution_pin is not None):
         raise ValueError('A review subset is an independent run; it cannot resume or reuse a delta pin')
-    if execution_pin is None:
-        config, pin, prepared, model = validate_preflight(config_path, pin_path, preflight)
-    else:
-        config, pin, prepared, model = validate_preflight(config_path, pin_path, preflight, execution_pin)
+    config, pin, prepared, model = validate_preflight(config_path, pin_path, preflight, execution_pin, live)
     review_pairs = parse_review_selection(review_selection)
     if review_pairs:
         if resume_from is not None or continue_task or execution_pin is not None:
@@ -422,7 +426,7 @@ def run_final(config_path: Path, pin_path: Path, preflight: Path, output: Path, 
         "ledger_before_sha256": ledger_before_sha,
         "balance_confirmation_sha256": p.sha256(balance_confirmation) if balance_confirmation and balance_confirmation.is_file() else None,
         "balance_confirmation_required_before_live": bool(ledger_before and any((a.get("provider_error") or {}).get("http_status") == 402 for a in ledger_before["attempts"])),
-        "budget_assignments": [{"case_id":r["case_id"],"branch":r["branch"],"phase":r.get("request_budget_phase",phase)} for r in selected],
+        "budget_assignments": [{"case_id":r["case_id"],"branch":r["branch"],"phase":r.get("request_budget_phase",phase) if continue_task else phase} for r in selected],
         "execution_scope": "review_subset" if review_pairs else "frozen_study",
         "review_declaration": {
             "selection": [f"{c}:{b}" for c, b in review_pairs],
@@ -441,7 +445,10 @@ def run_final(config_path: Path, pin_path: Path, preflight: Path, output: Path, 
     if live:
         lock.parent.mkdir(parents=True, exist_ok=True)
         handle = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        os.close(handle)
+        try:
+            os.write(handle, json.dumps({"pid": os.getpid(), "created_utc": datetime.now(timezone.utc).isoformat()}).encode("utf-8"))
+        finally:
+            os.close(handle)
         try:
             if ledger_before_sha and p.sha256(ledger_path) != ledger_before_sha:
                 raise ValueError("Task ledger changed while preparing continuation")
@@ -467,10 +474,10 @@ def run_final(config_path: Path, pin_path: Path, preflight: Path, output: Path, 
         snapshot(output / "progress.json", {k: v for k,v in value.items() if k != "rows"})
         return value
 
-    checkpoint()
     try:
+        checkpoint()
         for before in selected:
-            charge_phase = before.get("request_budget_phase", phase)
+            charge_phase = before.get("request_budget_phase", phase) if continue_task else phase
             row = deepcopy(before)
             row.update(outcome="not_run", llm_http_attempts=0, human_review_required=True)
             for key in ("provider_error", "generation_validation_seconds", "end_to_end_seconds", "validation_status"):
@@ -509,8 +516,14 @@ def run_final(config_path: Path, pin_path: Path, preflight: Path, output: Path, 
                             return self.client.generate(supplied)
                         finally:
                             budget.finish(ordinal, self.client.last_attempt_count)
-                generated, stopped = p.generate_branch(messages, context, model, BudgetedClient,
-                    lambda name, value: p._write(directory / (name + ".json"), value))
+                try:
+                    generated, stopped = p.generate_branch(messages, context, model, BudgetedClient,
+                        lambda name, value: p._write(directory / (name + ".json"), value))
+                except KeyboardInterrupt as exc:
+                    # The final CLI records the interruption and closes its persistent
+                    # ledger; the shared server adapter still propagates Ctrl+C.
+                    generated = getattr(exc, "generation_row", {"outcome": "not_run", "llm_http_attempts": 0})
+                    stopped = "keyboard_interrupt"
                 row.update(generated)
                 attempts += row["llm_http_attempts"]
                 if row.get("provider_error"):

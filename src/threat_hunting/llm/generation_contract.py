@@ -12,7 +12,7 @@ import json
 import re
 from typing import Any
 
-from .guardrail import context_catalog, _walk, _step_supported
+from .guardrail import context_catalog, _walk, _step_supported, _first_present, _sigma_rule_bindings
 from .schema import AttackStep
 from threat_hunting.retrieval.context_packing import unpack_context
 
@@ -52,20 +52,20 @@ def _span(values: list[str]) -> dict[str, Any]:
 def project_meaning(context: dict[str, Any]) -> dict[str, Any]:
     """Derive meaning from returned sources only, without duplicating them in context."""
     expanded = unpack_context(context)
+    traversal = expanded.get("traversal") or {}
     items = [h.get("chunk", {}) for h in expanded.get("retrieval", {}).get("hits", [])]
-    items += expanded.get("traversal", {}).get("nodes", [])
+    items += traversal.get("nodes") or []
     rules, observations, attempts = {}, {}, {}
     for item in items:
         attributes = item.get("attributes", item.get("metadata", {}))
+        for identifier, digest in _sigma_rule_bindings(item):
+            entry = rules.setdefault(identifier, {"rule_id": identifier, "rule_sha256": digest,
+                "finding_ids": [], "graph_node_ids": [], "chunk_ids": []})
+            for key, source_id in (("finding_ids", (item.get("source") or {}).get("object_id")),
+                                   ("graph_node_ids", item.get("node_id")), ("chunk_ids", item.get("chunk_id"))):
+                if source_id and source_id not in entry[key]:
+                    entry[key].append(source_id)
         for value in _walk(attributes):
-            digest = value.get("rule_sha256")
-            if item.get("node_type", item.get("chunk_type")) == "sigma_finding" and value.get("rule_id") and isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) and digest != "0" * 64:
-                entry = rules.setdefault(value["rule_id"], {"rule_id": value["rule_id"], "rule_sha256": digest,
-                    "finding_ids": [], "graph_node_ids": [], "chunk_ids": []})
-                for key, identifier in (("finding_ids", item.get("source", {}).get("object_id")),
-                                        ("graph_node_ids", item.get("node_id")), ("chunk_ids", item.get("chunk_id"))):
-                    if identifier and identifier not in entry[key]:
-                        entry[key].append(identifier)
             if value.get("source_file") and value.get("raw_record_ref") and (value.get("original_fields") or value.get("canonical_fields")):
                 observations[(value["source_file"], value["raw_record_ref"])] = value
             if value.get("attempt_id") and value.get("correlation_basis"):
@@ -75,17 +75,18 @@ def project_meaning(context: dict[str, Any]) -> dict[str, Any]:
     for (source, ref), observation in sorted(observations.items()):
         raw, canonical = observation.get("original_fields", {}), observation.get("canonical_fields", {})
         fields = {**raw, **canonical}
-        event_id = str(fields.get("event_id", fields.get("EventID", "")))
+        raw_eid = _first_present(fields, "event_id", "EventID")
+        event_id = str(raw_eid) if raw_eid is not None else ""
         if event_id in {"1", "4688"}:
-            parent = fields.get("parent_process_name") or fields.get("ParentImage") or fields.get("ParentProcessName")
-            child = fields.get("process_name") or fields.get("Image") or fields.get("NewProcessName")
+            parent = _first_present(fields, "parent_process_name", "ParentImage", "ParentProcessName")
+            child = _first_present(fields, "process_name", "Image", "NewProcessName")
             if parent and child:
                 creations.append({"source_file": source, "raw_record_ref": ref, "event_id": event_id,
                     "parent_process": parent, "created_process": child,
-                    "observed_command_line": fields.get("command_line", fields.get("CommandLine")),
+                    "observed_command_line": _first_present(fields, "command_line", "CommandLine"),
                     "meaning": "observed_parent_creates_child; command text does not prove another child or completion"})
         if event_id in {"4625", "4776", "4624", "4769"}:
-            host = fields.get("host", fields.get("Hostname"))
+            host = _first_present(fields, "host", "Hostname")
             group = auth_clocks.setdefault((source, event_id, host), [])
             group.append({"raw_record_ref": ref, "canonical_timestamp": canonical.get("timestamp"),
                           "raw_clock_fields": {k: raw[k] for k in ("@timestamp", "TimeCreated", "EventTime", "UtcTime", "EventReceivedTime") if k in raw}})
@@ -128,7 +129,11 @@ def build_messages(query: str, context: dict[str, Any]) -> list[dict[str, str]]:
 
 
 PROCESS_CLAIM = re.compile(r"(?P<parent>[\w.-]+\.exe)(?:\s*\([^)]*\))?\s+(?:khởi chạy|tạo|spawns?|spawned|launches?|launched|starts?|started)\s+(?P<child>[\w.-]+\.exe)", re.I)
-NEGATION = re.compile(r"\b(?:không|chưa|not|never|no evidence)\b", re.I)
+NEGATION = re.compile(r"\b(?:không|khong|chưa|chua|not|never|no evidence)\b", re.I)
+# A boundary requires whitespace after punctuation, so dots inside .exe names
+# and IPv4 addresses stay intact. Lowercase and Unicode sentence starts count.
+_SENTENCE_SPLIT = re.compile(r"\n+|;+\s*|(?<=[.!?])\s+")
+_CLAUSE_BOUNDARY = re.compile(r"(?:[,:]|\b(?:nhưng|tuy nhiên|song|mà|but|however|yet|although|though|while|whereas)\b)", re.I)
 
 
 def check_narrative(raw: dict[str, Any], context: dict[str, Any]) -> dict[str, Any]:
@@ -140,9 +145,10 @@ def check_narrative(raw: dict[str, Any], context: dict[str, Any]) -> dict[str, A
     catalog = context_catalog(context)
     issues, checks = [], []
     for field in ("direct_answer", "executive_summary", "technical_analysis"):
-        for sentence in re.split(r"\n|(?<=[.!?])\s+(?=[A-ZÀ-Ỹ])", raw.get(field, "")):
+        for sentence in _SENTENCE_SPLIT.split(raw.get(field, "")):
             for match in PROCESS_CLAIM.finditer(sentence):
-                if NEGATION.search(sentence[:match.start()]):
+                local_prefix = _CLAUSE_BOUNDARY.split(sentence[:match.start()])[-1]
+                if NEGATION.search(local_prefix):
                     continue
                 refs = list(dict.fromkeys(re.findall(r"jsonl:line:\d+", sentence) +
                     [ref for ref in catalog if not ref.startswith("jsonl:") and ref in sentence]))

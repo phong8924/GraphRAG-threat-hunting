@@ -8,7 +8,7 @@ import hashlib
 import math
 from typing import Any, cast
 
-from .schema import CHUNK_SOURCE_OBJECT_TYPES, validate_retrieval_corpus
+from .schema import ALL_CHUNK_SOURCE_OBJECT_TYPES as CHUNK_SOURCE_OBJECT_TYPES, validate_retrieval_corpus
 from .vector_schema import SHA256_PATTERN, validate_vector_index
 
 SCORE_PRECISION = 8

@@ -8,6 +8,7 @@ import { canExportAcceptedDraft, exportFilename, isRejected, responseMessage } f
 import { ExperimentalResponse } from '../experimentalState';
 import { ExperimentalBranch, ExperimentalConfiguration, ExperimentalPreset } from '../experimentalDashboard';
 import { ExperimentalDetails, ExperimentalResult } from './ExperimentalResult';
+import { triggerBlobDownload } from './SourcePresentation';
 
 export interface ExperimentalChat {
   configuration: ExperimentalConfiguration | null;
@@ -26,6 +27,7 @@ export interface ExperimentalChat {
   onProfileChange?: (profile: string) => Promise<void>;
   savedView?: boolean;
   onSavedView?: () => Promise<void>;
+  onExitSavedView?: () => void;
 }
 
 interface Props {
@@ -49,8 +51,12 @@ interface ChatMessage {
   sender: 'user' | 'assistant';
   text: string;
   response?: HuntResponse;
+  isError?: boolean;
   timestamp: string;
 }
+
+const escapeTableCell = (value: unknown): string =>
+  String(value ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/`/g, "'").replace(/\r?\n/g, ' ');
 
 export const ChatPanel: React.FC<Props> = ({
   scenarios,
@@ -58,7 +64,6 @@ export const ChatPanel: React.FC<Props> = ({
   onSelectScenario,
   onHunt,
   isLoading,
-  theme,
   initialResponse,
   initialQuery = '',
   mode = 'legacy',
@@ -79,6 +84,7 @@ export const ChatPanel: React.FC<Props> = ({
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showDetailsMap, setShowDetailsMap] = useState<Record<string, boolean>>({});
   const sourceReview = experimental?.configuration?.runtime_mode === 'offline_source_review';
+  const savedStudyViewer = experimental?.configuration?.saved_study_viewer === true;
   const [messages, setMessages] = useState<ChatMessage[]>(initialResponse ? [
     { id: 'replay-user', sender: 'user', text: initialResponse.query, timestamp: 'REPLAY' },
     { id: 'replay-response', sender: 'assistant', text: responseMessage(initialResponse), response: initialResponse, timestamp: 'REPLAY' },
@@ -133,17 +139,26 @@ export const ChatPanel: React.FC<Props> = ({
         timestamp: new Date().toLocaleTimeString(),
       };
       setMessages((prev) => [...prev, botMsg]);
+    } else {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `err-${Date.now()}`,
+          sender: 'assistant',
+          text: 'Không nhận được phản hồi hợp lệ từ backend cho truy vấn vừa gửi. Kiểm tra thông báo lỗi trên thanh tiêu đề hoặc chạy scripts/check_installation.py.',
+          isError: true,
+          timestamp: new Date().toLocaleTimeString(),
+        },
+      ]);
+      if (!textToSend) setQuery(q);
     }
   };
 
   const downloadJsonReport = (response: HuntResponse) => {
-    const blob = new Blob([JSON.stringify(response, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = exportFilename(response, 'json');
-    a.click();
-    URL.revokeObjectURL(url);
+    triggerBlobDownload(
+      new Blob([JSON.stringify(response, null, 2)], { type: 'application/json;charset=utf-8' }),
+      exportFilename(response, 'json'),
+    );
   };
 
   const downloadMarkdownReport = (res: HuntResponse) => {
@@ -165,89 +180,106 @@ export const ChatPanel: React.FC<Props> = ({
       `---`,
       `## 1. KẾT LUẬN ĐIỀU HÀNH (EXECUTIVE VERDICT)`,
       `**Đánh giá dự thảo:** ${report?.verdict || 'CHƯA ĐÁNH GIÁ'}  `,
+      ...(report?.direct_answer ? [`**Câu trả lời trực tiếp:** ${report.direct_answer}  `] : []),
       `**Tóm tắt:** ${report?.executive_summary || 'Chưa có phân tích.'}`,
-      ``,
-      `## 2. CHUỖI TẤN CÔNG (ATTACK CHAIN)`,
     ];
 
+    if (report?.technical_analysis) {
+      lines.push(``, `## 2. PHÂN TÍCH KỸ THUẬT`, report.technical_analysis);
+    }
+
+    lines.push(``, `## 3. CHUỖI TẤN CÔNG (ATTACK CHAIN)`);
     if (report?.attack_chain && report.attack_chain.length > 0) {
       lines.push(`| Bước | Thực thể nguồn | Hành vi | Thực thể đích | Mã bằng chứng (Evidence Ref) |`);
       lines.push(`| :---: | :--- | :--- | :--- | :--- |`);
       report.attack_chain.forEach((s) => {
-        lines.push(`| ${s.step_number} | \`${s.source_entity}\` | ${s.action} | \`${s.target_entity}\` | \`${s.evidence_ref}\` |`);
+        lines.push(`| ${escapeTableCell(s.step_number)} | \`${escapeTableCell(s.source_entity)}\` | ${escapeTableCell(s.action)} | \`${escapeTableCell(s.target_entity)}\` | \`${escapeTableCell(s.evidence_ref)}\` |`);
       });
     } else {
       lines.push(`*Không có chuỗi bước tấn công nào được xác nhận thêm.*`);
     }
 
-    lines.push(``);
-    lines.push(`## 3. ÁNH XẠ KỸ THUẬT MITRE ATT&CK`);
     if (report?.mitre_mappings && report.mitre_mappings.length > 0) {
+      lines.push(``, `## 4. ÁNH XẠ KỸ THUẬT MITRE ATT&CK`);
       report.mitre_mappings.forEach((m) => {
         lines.push(`- **${m.technique_id} - ${m.technique_name}** (${m.confidence}; ${m.evidence_support || 'unverified'}; ${m.assessment_status || 'chưa duyệt'})`);
         lines.push(`  * Căn cứ: ${m.rationale}`);
       });
     }
 
+    if (report?.sigma_matches && report.sigma_matches.length > 0) {
+      lines.push(``, `## 5. SIGMA RULES`, ...report.sigma_matches.map((r) => `- \`${r}\``));
+    }
+
+    if (report?.containment_recommendations && report.containment_recommendations.length > 0) {
+      lines.push(``, `## 6. KHUYẾN NGHỊ ĐIỀU TRA / XỬ LÝ TIẾP`, ...report.containment_recommendations.map((c) => `- ${c}`));
+    }
+
     if (report?.unverified_claims && report.unverified_claims.length > 0) {
-      lines.push(``);
-      lines.push(`## 4. CÁC ĐIỂM NGHI VẤN CHƯA THỂ XÁC MINH (UNVERIFIED CLAIMS)`);
+      lines.push(``, `## 7. CÁC ĐIỂM NGHI VẤN CHƯA THỂ XÁC MINH (UNVERIFIED CLAIMS)`);
       report.unverified_claims.forEach((c) => {
         lines.push(`- ⚠️ ${c}`);
       });
     }
 
-    lines.push(``);
-    lines.push(`## KIỂM TRA REFERENCE (không xác minh toàn bộ narrative)`);
-    res.validation?.reference_checks?.forEach((c) => lines.push(`- ${c.reference}: ${c.status}`));
-    lines.push(`---`);
-    lines.push(`*Báo cáo được trích xuất tự động từ Hệ thống SOC Threat Hunting Workbench (RAG + GraphRAG + LLM).*`);
+    if (report?.evidence_refs && report.evidence_refs.length > 0) {
+      lines.push(``, `## 8. DANH SÁCH CITATIONS`, ...report.evidence_refs.map((r) => `- \`${r}\``));
+    }
 
-    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = exportFilename(res, 'md');
-    a.click();
-    URL.revokeObjectURL(url);
+    if (res.validation?.reference_checks && res.validation.reference_checks.length > 0) {
+      lines.push(``, `## KIỂM TRA REFERENCE (không xác minh toàn bộ narrative)`);
+      res.validation.reference_checks.forEach((c) => lines.push(`- ${c.reference}: ${c.status}`));
+    }
+    lines.push(``, `---`, `*Báo cáo được trích xuất tự động từ Hệ thống SOC Threat Hunting Workbench (RAG + GraphRAG + LLM).*`);
+
+    triggerBlobDownload(new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }), exportFilename(res, 'md'));
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 min-w-0 glass-panel border-l overflow-hidden transition-colors duration-200">
+    <div className="flex flex-col h-full min-h-0 min-w-0 glass-panel border-l overflow-hidden transition-colors duration-200 text-soc-text">
       <div ref={splitRef} className="flex-1 min-w-0 grid overflow-hidden" style={{ minHeight: MIN_SETTINGS_HEIGHT + MIN_ANSWER_HEIGHT + DIVIDER_SIZE,
         gridTemplateRows: `${settingsHeight}px ${DIVIDER_SIZE}px minmax(${MIN_ANSWER_HEIGHT}px, 1fr)` }}>
-      {/* Header */}
-      <div id="chat-settings" className="pane-scroll min-h-0 min-w-0 overflow-y-auto p-3.5 border-b space-y-2.5" data-testid="chat-settings" role="region" aria-label="Chế độ, kịch bản và cấu hình" tabIndex={0} style={{ borderColor: 'var(--border-glass)' }}>
+      {/* Header / Settings */}
+      <div id="chat-settings" className="pane-scroll min-h-0 min-w-0 overflow-y-auto p-3.5 border-b space-y-2.5 select-text" data-testid="chat-settings" role="region" aria-label="Chế độ, kịch bản và cấu hình" tabIndex={0} style={{ borderColor: 'var(--border-glass)' }}>
         <div className="flex flex-wrap items-center justify-between gap-1">
           <div className="flex items-center gap-2">
-            <TerminalIcon className="w-4 h-4 text-cyan-400" />
-            <h1 className="font-bold text-xs tracking-wider uppercase font-mono">SOC THREAT HUNTING CHAT</h1>
+            <TerminalIcon className="w-4 h-4 text-soc-accent" />
+            <h1 className="font-bold text-xs tracking-wider uppercase font-mono text-soc-text">SOC THREAT HUNTING CHAT</h1>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 font-semibold">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-soc-success border border-emerald-500/35 flex items-center gap-1 font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             {experimental ? experimental.branch === 'rag' ? 'RAG' : 'GraphRAG' : 'GraphRAG'}
           </span>
         </div>
-        {experimental?.configuration?.current_source_profile && <button type="button" disabled={isLoading}
-          onClick={() => experimental.onSavedView?.()} aria-label="Xem bản MSHTA accepted đã lưu"
-          className="rounded-lg border border-cyan-500/30 px-2 py-1 text-[10px] text-cyan-400">
-          {experimental.savedView ? 'Đang xem bản MSHTA đã lưu · 0 API calls' : 'Xem bản MSHTA accepted đã lưu'}
-        </button>}
+        {savedStudyViewer && <div className="flex flex-wrap items-center gap-2">
+          <a href="/results" className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-semibold text-soc-accent hover:opacity-85 transition">
+            Bảng tổng hợp 24 kết quả (/results)
+          </a>
+        </div>}
+        {experimental?.configuration?.current_source_profile && !savedStudyViewer && <div className="flex flex-wrap items-center gap-2">
+          <button type="button" disabled={isLoading}
+            onClick={() => experimental.savedView ? experimental.onExitSavedView?.() : experimental.onSavedView?.()}
+            aria-label="Xem bản MSHTA accepted đã lưu"
+            className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2 py-1 text-[10px] text-soc-accent font-medium hover:opacity-85 transition">
+            {experimental.savedView ? 'Đang xem bản MSHTA đã lưu · 0 API calls (Nhấp để thoát)' : 'Xem bản MSHTA accepted đã lưu'}
+          </button>
+        </div>}
         <details open={!experimental?.savedView} data-testid="settings-fold">
-        <summary className="cursor-pointer text-[10px] text-soc-muted">Cấu hình và metadata</summary>
+        <summary className="cursor-pointer text-[10px] text-soc-muted font-medium">Cấu hình và metadata</summary>
+        <div className="pt-2 space-y-2">
         {onModeChange && !sourceReview && <div className="flex gap-2">
           {experimental?.configuration?.legacy_available !== false && <label className="flex-1 min-w-0 text-[10px] text-soc-muted">Chế độ
             <select aria-label="Chế độ" value={mode} disabled={isLoading || experimental?.configuration?.runtime_mode === 'offline_source_review'}
               title={experimental?.configuration?.runtime_mode === 'offline_source_review' ? 'Workspace này chỉ hỗ trợ xem nguồn offline' : undefined}
               onChange={e => onModeChange(e.target.value as 'legacy' | 'experimental')}
-              className="w-full bg-black/30 border rounded-lg px-2 py-1.5 text-xs text-soc-text">
+              className="w-full soc-field border rounded-lg px-2 py-1.5 text-xs mt-0.5">
               <option value="experimental">Experimental</option><option value="legacy">Dashboard legacy</option>
             </select>
           </label>}
           {experimental && <label className="text-[10px] text-soc-muted">Nhánh
             <select aria-label="Nhánh" value={experimental.branch} disabled={isLoading}
               onChange={e => experimental.onBranchChange(e.target.value as ExperimentalBranch)}
-              className="w-full bg-black/30 border rounded-lg px-2 py-1.5 text-xs text-soc-text">
+              className="w-full soc-field border rounded-lg px-2 py-1.5 text-xs mt-0.5">
               <option value="rag">RAG</option><option value="graphrag">GraphRAG</option>
             </select>
           </label>}
@@ -256,7 +288,7 @@ export const ChatPanel: React.FC<Props> = ({
           <span className="text-soc-muted">Khám phá nguồn</span>
           <div className="flex gap-1">{(['rag', 'graphrag'] as const).map(value => <button key={value} type="button" disabled={isLoading}
             aria-pressed={experimental.branch === value} onClick={() => experimental.onBranchChange(value)}
-            className={`rounded-lg border px-3 py-1.5 ${experimental.branch === value ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-400' : 'text-soc-muted'}`}>{value === 'rag' ? 'RAG' : 'GraphRAG'}</button>)}</div>
+            className={`rounded-lg border px-3 py-1.5 font-medium transition ${experimental.branch === value ? 'bg-cyan-500/15 border-cyan-500/45 text-soc-accent' : 'soc-subtle text-soc-muted hover:text-soc-text'}`}>{value === 'rag' ? 'RAG' : 'GraphRAG'}</button>)}</div>
         </div>}
         {/* Scenario Selector */}
         <div>
@@ -266,16 +298,15 @@ export const ChatPanel: React.FC<Props> = ({
             disabled={isLoading}
             value={selectedScenario}
             onChange={(e) => onSelectScenario(e.target.value)}
-            className="w-full bg-black/30 border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400 font-medium"
-            style={{ borderColor: 'var(--border-glass)' }}
+            className="w-full soc-field border rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-cyan-500 font-medium"
           >
             {experimental ? Object.entries({
               'purplesharp-ad': '3.3.1 Kịch bản brute force và đăng nhập bất thường',
               'mshta-powershell': '3.3.2 Kịch bản thực thi PowerShell nghi vấn',
               'regsvr32-c2': '3.3.3 Kịch bản kết nối mạng bất thường hoặc nghi vấn C2'
             }).map(([id, name]) =>
-              <option key={id} value={id} className="bg-gray-900 text-white">{name}</option>) : scenarios.map((s) => (
-              <option key={s.scenario_id} value={s.scenario_id} className="bg-gray-900 text-white">
+              <option key={id} value={id}>{name}</option>) : scenarios.map((s) => (
+              <option key={s.scenario_id} value={s.scenario_id}>
                 {s.name} ({s.node_count} nodes, {s.chunk_count} chunks)
               </option>
             ))}
@@ -285,62 +316,70 @@ export const ChatPanel: React.FC<Props> = ({
         {sourceReview && experimental ? <div className="space-y-2" data-testid="demo-controls">
           <div className="grid grid-cols-3 gap-1.5">{(experimental.configuration?.presets || []).map((preset, index) => <button key={preset.case_id} type="button"
             disabled={isLoading} onClick={() => experimental.onDemo?.(preset)} aria-label={`Demo ${preset.scenario_id}`}
-            className={`rounded-xl border p-2 text-left transition ${preset.scenario_id === selectedScenario ? 'border-cyan-500/40 bg-cyan-500/10' : 'glass-card hover:border-cyan-500/40'}`}>
+            className={`rounded-xl border p-2 text-left transition ${preset.scenario_id === selectedScenario ? 'border-cyan-500/45 bg-cyan-500/10' : 'glass-card hover:border-cyan-500/40'}`}>
             <span className="block text-[9px] text-soc-muted">DEMO {String(index + 1).padStart(2, '0')}</span>
-            <span className="block mt-1 text-[11px] text-cyan-400 font-semibold">{preset.scenario_id === 'purplesharp-ad' ? 'Xác thực AD' : preset.scenario_id === 'mshta-powershell' ? 'MSHTA' : 'Regsvr32'}</span>
+            <span className="block mt-1 text-[11px] text-soc-accent font-semibold">{preset.scenario_id === 'purplesharp-ad' ? 'Xác thực AD' : preset.scenario_id === 'mshta-powershell' ? 'MSHTA' : 'Regsvr32'}</span>
           </button>)}</div>
           <p className="text-[10px] text-soc-muted">Dữ liệu thật · phân tích offline · chưa gọi LLM</p>
           <ExperimentalDetails title="Thông tin nghiên cứu và cấu hình kỹ thuật" value={experimental.configuration} />
-        </div> : experimental ? <div className="space-y-1 text-[10px]" data-testid="experimental-controls">
-          <label className="block">Cấu hình artifacts
+        </div> : experimental ? <div className="space-y-1.5 text-[10px]" data-testid="experimental-controls">
+          {(experimental.configuration?.artifact_profiles?.length ?? 0) > 0 && <label className="block text-soc-muted">Cấu hình artifacts
             <select aria-label="Cấu hình artifacts" disabled={isLoading} value={experimental.configuration?.profile_id || ''}
-              onChange={e => experimental.onProfileChange?.(e.target.value)} className="w-full bg-gray-900 text-white rounded p-1">
-              {(experimental.configuration?.artifact_profiles || []).map((p: any) => <option key={p.id} value={p.id}>{p.label}</option>)}
+              onChange={e => experimental.onProfileChange?.(e.target.value)} className="w-full soc-field border rounded p-1.5 mt-0.5 text-xs">
+              {(experimental.configuration?.artifact_profiles || []).map((p: any, idx: number) => {
+                const pid = p.id || p.profile_id || `profile-${idx}`;
+                return <option key={pid} value={pid}>{p.label || pid}</option>;
+              })}
             </select>
-          </label>
-          <p>{experimental.configuration?.mode === 'historical_replay_only' ? 'Checkpoint lịch sử · saved replay only' : 'Integrated research draft · human review pending'}</p>
-          {experimental.configuration?.current_source_profile && <p className="text-cyan-400" data-testid="current-live-model">
-            LLM: {experimental.configuration.model?.model_name || 'chưa cấu hình'} · E5 + CTI · RAG / GraphRAG
+          </label>}
+          <p className="text-soc-muted">{experimental.configuration?.mode === 'historical_replay_only' ? 'Checkpoint lịch sử · saved replay only' : 'Integrated research draft · human review pending'}</p>
+          {(experimental.configuration?.current_source_profile || savedStudyViewer) && <p className="text-soc-accent font-medium" data-testid="current-live-model">
+            LLM: {experimental.configuration?.model?.model_name || 'chưa cấu hình'} · E5 + CTI · RAG / GraphRAG
           </p>}
-          {experimental.configuration?.release_limitation && <p role="status">{experimental.configuration.release_limitation}</p>}
-          <p className="text-cyan-400" data-testid="execution-mode">{experimental.configuration?.mode === 'experimental_live_demo'
+          {experimental.configuration?.release_limitation && <p role="status" className="text-soc-muted leading-relaxed">{experimental.configuration.release_limitation}</p>}
+          <p className="text-soc-accent font-medium" data-testid="execution-mode">{!experimental.configuration
+            ? 'Offline · 0 request LLM'
+            : experimental.configuration.mode === 'experimental_live_demo'
             ? experimental.liveEnabled ? 'LIVE đã bật rõ ràng' : 'Live chưa bật tại dashboard — chưa gửi hunt'
             : 'Offline · 0 request LLM'}</p>
-          <label className="flex items-center gap-2">
+          <label className="flex items-center gap-2 text-soc-text">
             <input aria-label="Bật Live" type="checkbox" checked={experimental.liveEnabled}
               disabled={isLoading || experimental.savedView || experimental.configuration?.mode !== 'experimental_live_demo'}
               onChange={e => experimental.onLiveChange(e.target.checked)} />
             Bật Live (cần service khởi động --live với request cap)
           </label>
-          <p>Requests session: {experimental.configuration?.llm_http_attempts ?? 0}/{experimental.configuration?.maximum_llm_requests ?? 0} · không tự retry/fallback</p>
-          {experimental.configuration?.stopped_reason && <p role="alert" className="text-amber-400">Session đã dừng: {experimental.configuration.stopped_reason}</p>}
+          <p className="text-soc-muted">Requests session: {experimental.configuration?.llm_http_attempts ?? 0}/{experimental.configuration?.maximum_llm_requests ?? 0} · không tự retry/fallback</p>
+          {experimental.configuration?.stopped_reason && <p role="alert" className="text-soc-warning font-medium">Session đã dừng: {experimental.configuration.stopped_reason}</p>}
           <ExperimentalDetails title="Cấu hình kỹ thuật" value={experimental.configuration} />
         </div> : <details className="text-[10px]">
         <summary className="cursor-pointer text-soc-muted">Cấu hình kỹ thuật</summary>
         <div className="flex items-center justify-between text-xs pt-2">
-          <label className="flex items-center gap-1.5 cursor-pointer text-gray-300 hover:text-white">
+          <label className="flex items-center gap-1.5 cursor-pointer text-soc-muted hover:text-soc-text">
             <input
               type="checkbox"
+              disabled={isLoading}
               checked={enforceGate}
               onChange={(e) => setEnforceGate(e.target.checked)}
-              className="rounded bg-black/40 border-gray-700 text-cyan-400 focus:ring-0"
+              className="rounded soc-field text-cyan-500 focus:ring-0"
             />
             <span className="text-[11px] font-mono">Two-Stage Gate</span>
           </label>
 
-          <label className="flex items-center gap-1.5 cursor-pointer text-gray-300 hover:text-white">
+          <label className="flex items-center gap-1.5 cursor-pointer text-soc-muted hover:text-soc-text">
             <input
               type="checkbox"
+              disabled={isLoading}
               checked={useLLM}
               onChange={(e) => setUseLLM(e.target.checked)}
-              className="rounded bg-black/40 border-gray-700 text-cyan-400 focus:ring-0"
+              className="rounded soc-field text-cyan-500 focus:ring-0"
             />
             <span className="text-[11px] font-mono flex items-center gap-1">
-              <SparklesIcon className="w-3 h-3 text-cyan-400" /> Grounded LLM
+              <SparklesIcon className="w-3 h-3 text-soc-accent" /> Grounded LLM
             </span>
           </label>
         </div>
         </details>}
+        </div>
         </details>
       </div>
 
@@ -352,7 +391,7 @@ export const ChatPanel: React.FC<Props> = ({
       {/* Messages Feed */}
       <div id="chat-feed" className="pane-scroll min-h-0 min-w-0 overflow-y-auto p-3.5 space-y-3.5 text-xs select-text" data-testid="chat-feed" role="region" aria-label="Câu hỏi, câu trả lời và citations" tabIndex={0}>
         {experimental && <>
-          {experimental.error && <p role="alert" className="text-rose-400 break-words">{experimental.error}</p>}
+          {experimental.error && <p role="alert" className="text-soc-danger break-words font-medium">{experimental.error}</p>}
           {experimental.response ? <ExperimentalResult response={experimental.response} /> : !isLoading &&
             <p className="text-soc-muted">Nhập câu hỏi tự do. Presets chỉ là gợi ý; bản nháp vẫn cần human review.</p>}
         </>}
@@ -370,14 +409,16 @@ export const ChatPanel: React.FC<Props> = ({
             <div
               className={`max-w-[92%] rounded-xl p-3 border leading-relaxed ${
                 m.sender === 'user'
-                  ? 'bg-cyan-950/60 border-cyan-500/40 text-cyan-100 shadow-sm'
-                  : 'glass-card text-gray-200 shadow-sm'
+                  ? 'bg-cyan-500/15 border-cyan-500/40 text-soc-text shadow-sm'
+                  : m.isError
+                  ? 'bg-rose-500/10 border-rose-500/40 text-soc-danger shadow-sm'
+                  : 'glass-card text-soc-text shadow-sm'
               }`}
-              style={{ borderColor: m.sender === 'user' ? undefined : 'var(--border-glass)' }}
+              style={{ borderColor: m.sender === 'user' || m.isError ? undefined : 'var(--border-glass)' }}
             >
               <div>{m.text}</div>
               {m.response?.replay && (
-                <div className="mt-2 text-[10px] text-amber-300 break-all">REPLAY/MOCK · {m.response.replay.mode} · {m.response.replay.source_file} · Không gọi API LLM.</div>
+                <div className="mt-2 text-[10px] text-soc-warning break-all">REPLAY/MOCK · {m.response.replay.mode} · {m.response.replay.source_file} · Không gọi API LLM.</div>
               )}
 
               {/* Forensic Report Card */}
@@ -385,7 +426,7 @@ export const ChatPanel: React.FC<Props> = ({
                 <div className="mt-3 pt-2.5 border-t space-y-2.5" style={{ borderColor: 'var(--border-glass)' }}>
                   {/* Gate Badge */}
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="flex items-center gap-1 text-emerald-400 font-mono font-medium">
+                    <span className="flex items-center gap-1 text-soc-success font-mono font-medium">
                       <CheckCircleIcon className="w-3.5 h-3.5" /> Gate: {m.response.execution?.gate_enforced === false ? 'DISABLED' : m.response.gate_decision?.decision === 'proceed' ? 'PROCEED' : 'CHƯA ĐÁNH GIÁ'}
                     </span>
                     {m.response.subgraph && (
@@ -396,37 +437,39 @@ export const ChatPanel: React.FC<Props> = ({
                   </div>
 
                   {m.response.provider_error && (
-                    <div className="p-2 rounded border border-rose-800 text-rose-300 text-[11px]">
+                    <div className="p-2 rounded border border-rose-500/40 bg-rose-500/10 text-soc-danger text-[11px]">
                       Provider: {m.response.provider_error.kind} (HTTP {m.response.provider_error.http_status ?? 'unknown'}) · {m.response.execution?.fallback_used ? 'Offline Fallback' : 'Chưa có câu trả lời LLM'} · Không phải kết luận thiếu bằng chứng.
                       {m.response.provider_error.retry_after_seconds != null && <div>Retry-After: {m.response.provider_error.retry_after_seconds}s · Không tự retry tại giao diện.</div>}
                     </div>
                   )}
                   {m.response.validation && (
-                    <div className="p-2 rounded border border-amber-800 text-amber-300 text-[11px]">
+                    <div className="p-2 rounded border border-amber-500/35 bg-amber-500/10 text-soc-warning text-[11px]">
                       Validation: {m.response.validation.status}. Phạm vi: {m.response.validation.scope}. Narrative và verdict là bản nháp chưa được người dùng duyệt.
                     </div>
                   )}
                   {/* LLM or explicitly identified offline draft */}
                   {isRejected(m.response) ? (
-                    <div role="alert" className="p-2 rounded border border-rose-800 text-rose-300 text-[11px] space-y-1">
+                    <div role="alert" className="p-2 rounded border border-rose-500/40 bg-rose-500/10 text-soc-danger text-[11px] space-y-1">
                       <div>Output bị từ chối. Chưa có câu trả lời được chấp nhận cho request này.</div>
                       {m.response.validation?.issues?.map((issue, index) => (
                         <div key={index}>{issue.code}: {issue.reason || 'Xem diagnostic JSON để biết chi tiết.'}</div>
                       ))}
-                      <button onClick={() => downloadJsonReport(m.response!)} className="text-cyan-400 underline">
+                      <button type="button" onClick={() => downloadJsonReport(m.response!)} className="text-soc-accent underline">
                         Tải diagnostic JSON (rejected output)
                       </button>
                     </div>
                   ) : m.response.report ? (
-                    <div className="bg-black/40 border rounded-lg p-2.5 space-y-2" style={{ borderColor: 'var(--border-glass)' }}>
-                      <div className="flex items-center justify-between">
+                    <div className="soc-subtle border rounded-lg p-2.5 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase ${
+                          className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border ${
                             m.response.report.verdict === 'MALICIOUS'
-                              ? 'bg-rose-950 text-rose-400 border border-rose-800'
+                              ? 'bg-rose-500/15 text-soc-danger border-rose-500/40'
                               : m.response.report.verdict === 'SUSPICIOUS'
-                              ? 'bg-amber-950 text-amber-400 border border-amber-800'
-                              : 'bg-gray-800 text-gray-300'
+                              ? 'bg-amber-500/15 text-soc-warning border-amber-500/40'
+                              : m.response.report.verdict === 'BENIGN'
+                              ? 'bg-emerald-500/15 text-soc-success border-emerald-500/40'
+                              : 'soc-subtle text-soc-muted'
                           }`}
                         >
                           {m.response.report.verdict ?? 'CHƯA ĐÁNH GIÁ'}
@@ -434,15 +477,17 @@ export const ChatPanel: React.FC<Props> = ({
 
                         <div className="flex gap-2">
                           {canExportAcceptedDraft(m.response) && <button
+                            type="button"
                             onClick={() => downloadMarkdownReport(m.response!)}
-                            className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 text-[10px] font-mono transition"
+                            className="text-soc-accent hover:opacity-80 flex items-center gap-1 text-[10px] font-mono transition"
                             title="Tải báo cáo điều tra Markdown"
                           >
                             <DownloadIcon className="w-3 h-3" /> Xuất MD (draft)
                           </button>}
                           <button
+                            type="button"
                             onClick={() => downloadJsonReport(m.response!)}
-                            className="text-gray-400 hover:text-white flex items-center gap-1 text-[10px] font-mono transition"
+                            className="text-soc-muted hover:text-soc-text flex items-center gap-1 text-[10px] font-mono transition"
                             title="Tải dữ liệu JSON"
                           >
                             <DownloadIcon className="w-3 h-3" /> {canExportAcceptedDraft(m.response) ? 'JSON (draft)' : 'Diagnostic JSON'}
@@ -450,16 +495,17 @@ export const ChatPanel: React.FC<Props> = ({
                         </div>
                       </div>
 
-                      {/* Direct Short Answer from AI */}
-                      {m.response.report.direct_answer ? (
-                        <div className="bg-cyan-950/40 border border-cyan-500/30 rounded-lg p-2 text-cyan-200 text-[11px] leading-relaxed">
-                          <div className="flex items-center gap-1.5 font-semibold text-cyan-400 text-[10px] font-mono mb-1">
+                      {/* Direct Short Answer + Summary */}
+                      {m.response.report.direct_answer && (
+                        <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-2 text-[11px] leading-relaxed">
+                          <div className="flex items-center gap-1.5 font-semibold text-soc-accent text-[10px] font-mono mb-1">
                             <SparklesIcon className="w-3.5 h-3.5" /> Bản nháp từ nguồn ({m.response.report.ai_engine || 'chưa xác định'}):
                           </div>
-                          <div className="font-medium text-white">{m.response.report.direct_answer}</div>
+                          <div className="font-medium text-soc-text whitespace-pre-wrap">{m.response.report.direct_answer}</div>
                         </div>
-                      ) : (
-                        <div className="text-[11px] font-medium text-white leading-normal">
+                      )}
+                      {m.response.report.executive_summary && (
+                        <div className="text-[11px] text-soc-text leading-normal whitespace-pre-wrap">
                           {m.response.report.executive_summary}
                         </div>
                       )}
@@ -469,20 +515,25 @@ export const ChatPanel: React.FC<Props> = ({
                         <button
                           type="button"
                           onClick={() => setShowDetailsMap(prev => ({ ...prev, [m.id]: !prev[m.id] }))}
-                          className="text-[10px] font-mono text-cyan-400 hover:underline flex items-center gap-1"
+                          className="text-[10px] font-mono text-soc-accent hover:underline flex items-center gap-1"
                         >
-                          {showDetailsMap[m.id] ? "▲ Thu gọn chi tiết kỹ thuật" : "▼ Xem chi tiết chuỗi tấn công & MITRE"}
+                          {showDetailsMap[m.id] ? '▲ Thu gọn chi tiết kỹ thuật' : '▼ Xem chi tiết phân tích, chuỗi tấn công & MITRE'}
                         </button>
                       </div>
 
                       {/* Collapsible Details */}
                       {showDetailsMap[m.id] && (
                         <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--border-glass)' }}>
+                          {m.response.report.technical_analysis && (
+                            <div className="text-[11px] text-soc-text whitespace-pre-wrap leading-relaxed">
+                              {m.response.report.technical_analysis}
+                            </div>
+                          )}
                           {m.response.report.evidence_refs?.map((reference) => (
-                            <div key={reference} className="text-[10px] text-cyan-300 break-all">Citation: {reference}</div>
+                            <div key={reference} className="text-[10px] text-soc-accent font-mono break-all">Citation: {reference}</div>
                           ))}
                           {m.response.validation?.reference_checks?.map((check) => (
-                            <div key={check.reference} className="text-[10px] text-amber-300 break-all">
+                            <div key={check.reference} className="text-[10px] text-soc-warning font-mono break-all">
                               Reference: {check.reference} · {check.status}
                             </div>
                           ))}
@@ -495,14 +546,13 @@ export const ChatPanel: React.FC<Props> = ({
                               {m.response.report.attack_chain?.map((step) => (
                                 <div
                                   key={step.step_number}
-                                  className="text-[10px] font-mono bg-black/40 p-2 rounded-md flex flex-col gap-0.5 border"
-                                  style={{ borderColor: 'var(--border-glass)' }}
+                                  className="text-[10px] font-mono soc-subtle p-2 rounded-md flex flex-col gap-0.5 border"
                                 >
-                                  <div className="text-cyan-400 font-semibold">
+                                  <div className="text-soc-accent font-semibold">
                                     #{step.step_number}. {step.source_entity} ➔ {step.target_entity}
                                   </div>
-                                  <div className="text-gray-400">Action: {step.action}</div>
-                                  <div className="text-[9px] text-emerald-400">Ref: {step.evidence_ref}</div>
+                                  <div className="text-soc-muted">Action: {step.action}</div>
+                                  <div className="text-[9px] text-soc-success">Ref: {step.evidence_ref}</div>
                                 </div>
                               ))}
                             </div>
@@ -514,7 +564,7 @@ export const ChatPanel: React.FC<Props> = ({
                               {m.response.report.mitre_mappings?.map((mitre) => (
                                 <span
                                   key={mitre.technique_id}
-                                  className="px-1.5 py-0.5 rounded text-[10px] bg-rose-950/80 text-rose-300 border border-rose-900 font-mono"
+                                  className="px-1.5 py-0.5 rounded text-[10px] bg-rose-500/15 text-soc-danger border border-rose-500/35 font-mono"
                                   title={mitre.rationale}
                                 >
                                   {mitre.technique_id} ({mitre.technique_name}) · {mitre.evidence_support || mitre.confidence} · {mitre.assessment_status || 'chưa duyệt'}
@@ -523,13 +573,35 @@ export const ChatPanel: React.FC<Props> = ({
                             </div>
                           )}
 
+                          {/* Sigma Matches */}
+                          {(m.response.report.sigma_matches?.length ?? 0) > 0 && (
+                            <div className="space-y-1">
+                              <span className="text-[10px] text-soc-muted uppercase font-mono font-semibold block">Sigma Rules:</span>
+                              {m.response.report.sigma_matches.map((rule, idx) => (
+                                <div key={idx} className="text-[10px] font-mono text-soc-text break-all">• {rule}</div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Containment Recommendations */}
+                          {(m.response.report.containment_recommendations?.length ?? 0) > 0 && (
+                            <div className="space-y-1">
+                              <span className="text-[10px] text-soc-muted uppercase font-mono font-semibold block">Khuyến nghị điều tra / xử lý tiếp:</span>
+                              <ul className="list-disc list-inside text-[10px] text-soc-text">
+                                {m.response.report.containment_recommendations.map((rec, idx) => (
+                                  <li key={idx}>{rec}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
                           {/* Unverified Claims */}
                           {(m.response.report.unverified_claims?.length ?? 0) > 0 && (
-                            <div className="p-2 rounded bg-amber-950/30 border border-amber-900/60 text-[10px] text-amber-300 space-y-0.5">
+                            <div className="p-2 rounded bg-amber-500/10 border border-amber-500/35 text-[10px] text-soc-warning space-y-0.5">
                               <span className="font-semibold flex items-center gap-1 font-mono">
                                 <AlertTriangleIcon className="w-3 h-3" /> Giới hạn bằng chứng (Unverified):
                               </span>
-                              <ul className="list-disc list-inside">
+                              <ul className="list-disc list-inside text-soc-muted">
                                 {m.response.report.unverified_claims?.map((claim, idx) => (
                                   <li key={idx}>{claim}</li>
                                 ))}
@@ -544,8 +616,8 @@ export const ChatPanel: React.FC<Props> = ({
                     <div className="space-y-1.5">
                       <span className="text-[10px] text-soc-muted font-mono block">Các đoạn tri thức truy xuất:</span>
                       {(m.response.retrieval_hits || []).slice(0, 3).map((h, i) => (
-                        <div key={i} className="p-2 bg-black/40 rounded-md text-[10px] text-gray-300 font-mono border" style={{ borderColor: 'var(--border-glass)' }}>
-                          <span className="text-cyan-400 font-semibold">[{h.chunk_type}]</span> {h.content?.slice(0, 160)}...
+                        <div key={i} className="p-2 soc-subtle rounded-md text-[10px] text-soc-text font-mono border">
+                          <span className="text-soc-accent font-semibold">[{h.chunk_type}]</span> {h.content?.slice(0, 160)}...
                         </div>
                       ))}
                     </div>
@@ -555,11 +627,11 @@ export const ChatPanel: React.FC<Props> = ({
 
               {/* Gate Rejection Alert */}
               {m.response && m.response.status === 'abstained' && (
-                <div className="mt-2.5 p-2.5 bg-rose-950/40 border border-rose-900 rounded-lg text-rose-300 text-[11px] flex items-start gap-2">
-                  <ShieldIcon className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <div className="mt-2.5 p-2.5 bg-rose-500/10 border border-rose-500/35 rounded-lg text-soc-danger text-[11px] flex items-start gap-2">
+                  <ShieldIcon className="w-4 h-4 shrink-0 mt-0.5" />
                   <div>
                     <div className="font-semibold font-mono">Truy vấn bị từ chối bởi gate ({m.response.gate_decision?.abstention_stage || 'chưa rõ'})</div>
-                    <div className="text-[10px] text-rose-200/80 mt-0.5">
+                    <div className="text-[10px] text-soc-muted mt-0.5">
                       {m.response.reason || 'Câu hỏi thiếu bằng chứng log hoặc nằm ngoài phạm vi.'}
                     </div>
                   </div>
@@ -570,7 +642,7 @@ export const ChatPanel: React.FC<Props> = ({
         ))}
         {isLoading && (
           <div role="status" className="flex items-center gap-2 text-soc-muted text-xs p-2 font-mono">
-            <span className="animate-spin text-cyan-400">⏳</span>
+            <span className="animate-spin text-soc-accent">⏳</span>
             <span>Đang truy xuất đồ thị và phân tích bằng chứng...</span>
           </div>
         )}
@@ -578,31 +650,31 @@ export const ChatPanel: React.FC<Props> = ({
 
       </div>
       {/* Quick Prompts (Collapsible with Toggle button) */}
-      {experimental?.savedView ? null : sourceReview ? <div className="shrink-0 border-t px-3.5 py-2 text-[10px] text-soc-muted">Chọn Demo để trình diễn ngay, hoặc đặt câu hỏi có tên tiến trình / PurpleSharp.</div> : <div className="chat-suggestions pane-scroll min-h-0 min-w-0 overflow-y-auto border-t bg-black/20" style={{ borderColor: 'var(--border-glass)' }}>
+      {experimental?.savedView ? null : sourceReview ? <div className="shrink-0 border-t px-3.5 py-2 text-[10px] text-soc-muted" style={{ borderColor: 'var(--border-glass)' }}>Chọn Demo để trình diễn ngay, hoặc đặt câu hỏi có tên tiến trình / PurpleSharp.</div> : <div className="chat-suggestions pane-scroll min-h-0 min-w-0 overflow-y-auto border-t soc-subtle">
         <div className="px-3.5 py-1.5 flex items-center justify-between">
           <span className="text-[10px] text-soc-muted font-mono uppercase tracking-wider font-semibold">Gợi ý truy vấn nhanh</span>
           <button
             type="button"
             onClick={() => setShowSuggestions((prev) => !prev)}
-            className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/30 hover:bg-black/50 text-cyan-400 border transition flex items-center gap-1"
-            style={{ borderColor: 'var(--border-glass)' }}
+            className="text-[10px] font-mono px-2 py-0.5 rounded soc-field text-soc-accent border transition flex items-center gap-1 hover:opacity-85"
           >
-            {showSuggestions ? "▲ Ẩn gợi ý" : "▼ Hiện gợi ý"}
+            {showSuggestions ? '▲ Ẩn gợi ý' : '▼ Hiện gợi ý'}
           </button>
         </div>
 
         {showSuggestions && (
           <div className="px-3.5 pb-2.5 flex flex-wrap gap-1">
             {experimental ? (experimental.configuration?.presets || []).map(preset => <button key={preset.case_id}
-              disabled={isLoading} onClick={() => experimental.onPreset(preset)}
-              className="text-[10px] bg-black/30 px-2 py-1 rounded-md border text-left break-words">
+              type="button" disabled={isLoading} onClick={() => experimental.onPreset(preset)}
+              className="text-[10px] soc-field px-2 py-1 rounded-md border text-left break-words hover:border-cyan-500/40 transition">
               Gợi ý {preset.case_id}: {preset.query}
             </button>) : (quickQueries[selectedScenario] || []).map((q, idx) => (
               <button
                 key={idx}
+                type="button"
+                disabled={isLoading}
                 onClick={() => handleSend(q)}
-                className="text-[10px] bg-black/30 hover:bg-black/50 text-gray-300 hover:text-white px-2 py-1 rounded-md transition border font-mono truncate max-w-full text-left"
-                style={{ borderColor: 'var(--border-glass)' }}
+                className="text-[10px] soc-field hover:border-cyan-500/40 px-2 py-1 rounded-md transition border font-mono truncate max-w-full text-left disabled:opacity-50"
               >
                 {q}
               </button>
@@ -612,10 +684,10 @@ export const ChatPanel: React.FC<Props> = ({
       </div>}
 
       {/* Input Area */}
-      <div hidden={experimental?.savedView} className="shrink-0 min-w-0 p-3 border-t bg-black/30" data-testid="chat-composer" style={{ borderColor: 'var(--border-glass)' }}>
+      <div hidden={experimental?.savedView} className="shrink-0 min-w-0 p-3 border-t soc-subtle" data-testid="chat-composer">
         {experimental && experimental.configuration?.saved_replay_available !== false && experimental.configuration?.presets.filter(preset => preset.query === experimental.query.trim() && preset.scenario_id === selectedScenario).map(preset =>
-          <button key={preset.case_id} disabled={isLoading} onClick={() => experimental.onReplay(preset)}
-            className="text-[10px] text-amber-400 underline mb-2">Xem bản lưu {preset.case_id} · replay · 0 LLM mới</button>)}
+          <button type="button" key={preset.case_id} disabled={isLoading} onClick={() => experimental.onReplay(preset)}
+            className="text-[10px] text-soc-warning underline mb-2 font-medium block">Xem bản lưu {preset.case_id} · replay · 0 LLM mới</button>)}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -631,13 +703,12 @@ export const ChatPanel: React.FC<Props> = ({
             maxLength={experimental ? 12000 : undefined}
             onChange={(e) => experimental ? experimental.onQueryChange(e.target.value) : setQuery(e.target.value)}
             placeholder="Nhập câu hỏi điều tra an toàn thông tin..."
-            className="flex-1 min-w-0 bg-black/40 border rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 font-medium"
-            style={{ borderColor: 'var(--border-glass)' }}
+            className="flex-1 min-w-0 soc-field border rounded-xl px-3 py-2 text-xs placeholder-gray-500 focus:outline-none focus:border-cyan-500 font-medium"
           />
           <button
             type="submit"
             disabled={isLoading || !(experimental ? experimental.query : query).trim() || !!experimental && (!experimental.configuration || (experimental.configuration.generation_disabled && experimental.configuration.runtime_mode !== 'offline_source_review'))}
-            className="shrink-0 whitespace-nowrap bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-black font-semibold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition font-mono shadow-sm"
+            className="shrink-0 whitespace-nowrap bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition font-mono shadow-sm"
           >
             <SendIcon className="w-3.5 h-3.5" />
             <span>{experimental ? experimental.liveEnabled ? 'Gửi Live' : 'Gửi offline' : 'Gửi'}</span>

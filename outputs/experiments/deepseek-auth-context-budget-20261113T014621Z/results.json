@@ -1,0 +1,317 @@
+{
+  "schema_version": "current-paired-results/v2",
+  "run_id": "deepseek-auth-context-budget-20261113T014621Z",
+  "updated_utc": "2026-11-13T01:56:18.998895+00:00",
+  "planned_branches": 2,
+  "prepared_branches": 2,
+  "completed_branches": 2,
+  "eligible_branches": 2,
+  "http_attempts": 2,
+  "maximum_authorized_http_attempts": 2,
+  "request_interval_seconds": 60.0,
+  "stopped_reason": null,
+  "model": {
+    "provider": "generic_openai",
+    "model_name": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "timeout_seconds": 180.0,
+    "maximum_http_attempts_per_generation": 1,
+    "automatic_retry": false,
+    "validator_policy": {
+      "policy_id": "source-meaning-validator/v3.2",
+      "network_lookbehind": 120,
+      "network_lookahead": 80,
+      "lookbehind_bounds": [
+        1,
+        400
+      ],
+      "lookahead_bounds": [
+        1,
+        400
+      ],
+      "negation_scope": "clause-local",
+      "clause_split": "sentence|contrast|subject-comma|independent-and-va",
+      "negation_binding": "topic-specific evidential/use predicate; unrelated negators do not govern the topic",
+      "authentication_binding": "supplied event/provider/field/value/reference; no dataset value whitelist",
+      "unverified_scope": "all prose outside the finite EN/VI predicate and Status/SubStatus grammar",
+      "checks": [
+        "numeric_duration_expression",
+        "unrequested_network_topic",
+        "auth_status_event_binding",
+        "auth_status_views_merged"
+      ],
+      "source_contract": "source-meaning/v2/v3"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "by_branch": {
+    "rag": {
+      "rows": 0,
+      "outcomes": {
+        "accepted_draft": 0,
+        "validation_failed": 0,
+        "abstain": 0,
+        "truncated_response": 0,
+        "provider_error": 0,
+        "rate_limited": 0,
+        "not_run": 0,
+        "not_run_after_stop": 0
+      },
+      "HTTP_attempts": 0,
+      "token_usage": {}
+    },
+    "graphrag": {
+      "rows": 2,
+      "outcomes": {
+        "accepted_draft": 2,
+        "validation_failed": 0,
+        "abstain": 0,
+        "truncated_response": 0,
+        "provider_error": 0,
+        "rate_limited": 0,
+        "not_run": 0,
+        "not_run_after_stop": 0
+      },
+      "HTTP_attempts": 2,
+      "token_usage": {
+        "prompt_tokens": 190820,
+        "completion_tokens": 2240,
+        "total_tokens": 193060,
+        "prompt_cache_hit_tokens": 21504,
+        "prompt_cache_miss_tokens": 169316
+      }
+    }
+  },
+  "confirmed_monetary_cost": null,
+  "cost_status": "Unknown unless provider returns monetary fields; tokens are actual provider usage, not cost zero.",
+  "semantic_accuracy": "Not assessed. accepted_draft means existing structured/meaning validation passed; human review remains required.",
+  "rows": [
+    {
+      "question_id": "AUTH-DIRECT",
+      "case_id": "AUTH-DIRECT",
+      "scenario_id": "purplesharp-ad",
+      "branch": "graphrag",
+      "query": "Trong PurpleSharp, các sự kiện đăng nhập thất bại 4625 nhắm những tài khoản nào, nguồn workstation nào và Status/SubStatus nào? Dẫn nguồn log; không tự điền IP còn thiếu.",
+      "outcome": "accepted_draft",
+      "gate_decision": "proceed",
+      "eligibility_decision": "proceed",
+      "context_utf8_bytes": 264043,
+      "messages_utf8_bytes": 278904,
+      "llm_http_attempts": 1,
+      "fallback_used": false,
+      "human_review_required": true,
+      "prepared_utc": "2026-11-13T01:50:52.138344+00:00",
+      "provider_usage": {
+        "prompt_tokens": 95003,
+        "completion_tokens": 847,
+        "total_tokens": 95850,
+        "prompt_tokens_details": {
+          "cached_tokens": 10368
+        },
+        "prompt_cache_hit_tokens": 10368,
+        "prompt_cache_miss_tokens": 84635
+      },
+      "provider_reported_cost": null,
+      "retrieval_context_seconds": 0.8532708999991883,
+      "policy_gate_decision": "proceed",
+      "abstention_stage": null,
+      "context_sha256": "aa655f3a344b8386b336ff762bbbb26c76ec1ecb97bd807a754a064ec8d07481",
+      "messages_sha256": "684838623c6af4ee94b9679e3c734a781ab891bc505b70d4b6a7c99ebe9ddba3",
+      "retrieval_sha256": "47c6dd0db96710675685463123cfa3f705a72e04ca3d0a646ec8fd538393ba02",
+      "retrieval_hit_ids": [
+        "retrieval-chunk--0bbca650694671ec179ef9b97d45cc40969a30d7bc97752d23217b208beaf348",
+        "retrieval-chunk--91ef444192d109b423f4b0402f098672ea5143a1c14c7d15566c0872ec1016f8",
+        "retrieval-chunk--efa3dd505c4002dc1fe2633a80626ac8959f43d5d82956c6e309fa6beae6c6fa",
+        "retrieval-chunk--2be064393d6f687a0a837ecae9bc7c3ed41a0dc7dc585b09aeabb2301bad7f94",
+        "retrieval-chunk--9c756e73c3caa6809f36b5ffb4299896d62f0b69ff1fa739f0146130e59c1f2d"
+      ],
+      "returned_graph_nodes": 25,
+      "returned_graph_edges": 46,
+      "available_reference_count": 261,
+      "validation_status": "passed",
+      "token_estimate": {
+        "method": "Approximate: ceil(0.3*ASCII characters + 1.0*non-ASCII characters) + 1024 framing reserve. DeepSeek documents ~0.3 token/English character; Vietnamese/JSON tokenization is not exact. Actual provider usage is authoritative.",
+        "ASCII_characters": 257508,
+        "non_ASCII_characters": 663,
+        "approximate_prompt_tokens": 78940,
+        "conservative_planning_method": "one token per canonical UTF-8 messages byte plus 1024 framing reserve; planning estimate, not an exact model tokenizer count",
+        "conservative_prompt_estimate": 279928,
+        "output_budget_tokens": 16384,
+        "conservative_input_plus_output": 296312,
+        "provider_context_limit_conservative_tokens": 1000000
+      },
+      "abstention_reason_codes": [],
+      "preparation_seconds": 39.16467499999271,
+      "generation_validation_seconds": 8.524078700007522,
+      "provider_http_seconds": 7.275472200009972,
+      "generation_started_utc": "2026-11-13T01:54:59.862047+00:00",
+      "generation_finished_utc": "2026-11-13T01:55:07.143127+00:00",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "config_run_id": "deepseek-auth-context-budget-20261113T014621Z",
+      "attempt_diagnostics": [
+        {
+          "ordinal": 1,
+          "question_id": "AUTH-DIRECT",
+          "branch": "graphrag",
+          "pair_attempt": 1,
+          "reserved_utc": "2026-11-13T01:54:59.762647+00:00",
+          "actual_http_attempts": 1,
+          "finished_utc": "2026-11-13T01:55:07.147523+00:00",
+          "actual_payload": {
+            "model": "deepseek-flash",
+            "temperature": 0.0,
+            "max_tokens": 16384,
+            "thinking": {
+              "type": "disabled"
+            },
+            "stream": false,
+            "messages_sha256": "684838623c6af4ee94b9679e3c734a781ab891bc505b70d4b6a7c99ebe9ddba3",
+            "serialized_http_payload_bytes": 281334,
+            "endpoint": "https://api.deepseek.com/chat/completions"
+          },
+          "http_started_utc": "2026-11-13T01:54:59.862047+00:00",
+          "http_status": 200,
+          "usage": {
+            "prompt_tokens": 95003,
+            "completion_tokens": 847,
+            "total_tokens": 95850,
+            "prompt_tokens_details": {
+              "cached_tokens": 10368
+            },
+            "prompt_cache_hit_tokens": 10368,
+            "prompt_cache_miss_tokens": 84635
+          },
+          "cost": null,
+          "finish_reason": "stop",
+          "http_seconds": 7.275472200009972,
+          "http_finished_utc": "2026-11-13T01:55:07.143127+00:00"
+        }
+      ],
+      "response_path": "outputs/experiments/deepseek-auth-context-budget-20261113T014621Z/AUTH-DIRECT_graphrag/response.json",
+      "citations_path": "outputs/experiments/deepseek-auth-context-budget-20261113T014621Z/AUTH-DIRECT_graphrag/citations_resolved.json",
+      "context_budget_adjusted": true,
+      "source_generation_config": "configs/interactive/dashboard_live_v11.json",
+      "maximum_context_utf8_bytes": 278528,
+      "maximum_messages_utf8_bytes": 294912,
+      "actual_prompt_plus_reserved_output_tokens": 111387
+    },
+    {
+      "question_id": "AUTH-CORRELATE",
+      "case_id": "AUTH-CORRELATE",
+      "scenario_id": "purplesharp-ad",
+      "branch": "graphrag",
+      "query": "Tương quan 4625 với 4776 trong PurpleSharp: có bao nhiêu lần thử và tài khoản khác nhau trong cụm nghi vấn password spraying, trong khoảng thời gian nào? Giải thích khử trùng và giới hạn của phép ghép.",
+      "outcome": "accepted_draft",
+      "gate_decision": "proceed",
+      "eligibility_decision": "proceed",
+      "context_utf8_bytes": 267872,
+      "messages_utf8_bytes": 280962,
+      "llm_http_attempts": 1,
+      "fallback_used": false,
+      "human_review_required": true,
+      "prepared_utc": "2026-11-13T01:51:31.337359+00:00",
+      "provider_usage": {
+        "prompt_tokens": 95817,
+        "completion_tokens": 1393,
+        "total_tokens": 97210,
+        "prompt_tokens_details": {
+          "cached_tokens": 11136
+        },
+        "prompt_cache_hit_tokens": 11136,
+        "prompt_cache_miss_tokens": 84681
+      },
+      "provider_reported_cost": null,
+      "retrieval_context_seconds": 0.6491292999999132,
+      "policy_gate_decision": "proceed",
+      "abstention_stage": null,
+      "context_sha256": "f4f60f30a816c2670a2dfb1687c3e51dad7f7237f00cb350129deaf6623a5129",
+      "messages_sha256": "3144af122329c38336c606ed7102edd6aecaa0cc7f9fb0fd97d4963e343a8c60",
+      "retrieval_sha256": "6c392845165098144ebb32d00318c1476154edf914553bea8d4c768a3c106423",
+      "retrieval_hit_ids": [
+        "retrieval-chunk--0bbca650694671ec179ef9b97d45cc40969a30d7bc97752d23217b208beaf348",
+        "retrieval-chunk--91ef444192d109b423f4b0402f098672ea5143a1c14c7d15566c0872ec1016f8",
+        "retrieval-chunk--55fd82e45a343b8e932202f57fbf060278048047dd8c925ec7821b7196db06fc",
+        "retrieval-chunk--eb2b6e6508b7b978eaa1436483c42fd13d146a05454bd73c8bb6c6b51af49afd",
+        "retrieval-chunk--8f302f092ff819f01804a1f314eed537c47bfe109e7c9e495e29e828bfa98f88"
+      ],
+      "returned_graph_nodes": 25,
+      "returned_graph_edges": 46,
+      "available_reference_count": 261,
+      "validation_status": "passed",
+      "token_estimate": {
+        "method": "Approximate: ceil(0.3*ASCII characters + 1.0*non-ASCII characters) + 1024 framing reserve. DeepSeek documents ~0.3 token/English character; Vietnamese/JSON tokenization is not exact. Actual provider usage is authoritative.",
+        "ASCII_characters": 259607,
+        "non_ASCII_characters": 664,
+        "approximate_prompt_tokens": 79571,
+        "conservative_planning_method": "one token per canonical UTF-8 messages byte plus 1024 framing reserve; planning estimate, not an exact model tokenizer count",
+        "conservative_prompt_estimate": 281986,
+        "output_budget_tokens": 16384,
+        "conservative_input_plus_output": 298370,
+        "provider_context_limit_conservative_tokens": 1000000
+      },
+      "abstention_reason_codes": [],
+      "preparation_seconds": 2.180856200007838,
+      "generation_validation_seconds": 67.34965560000273,
+      "provider_http_seconds": 9.427661299996544,
+      "generation_started_utc": "2026-11-13T01:56:07.685820+00:00",
+      "generation_finished_utc": "2026-11-13T01:56:17.103387+00:00",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "config_run_id": "deepseek-auth-context-budget-20261113T014621Z",
+      "attempt_diagnostics": [
+        {
+          "ordinal": 2,
+          "question_id": "AUTH-CORRELATE",
+          "branch": "graphrag",
+          "pair_attempt": 1,
+          "reserved_utc": "2026-11-13T01:56:07.570258+00:00",
+          "actual_http_attempts": 1,
+          "finished_utc": "2026-11-13T01:56:17.103387+00:00",
+          "actual_payload": {
+            "model": "deepseek-flash",
+            "temperature": 0.0,
+            "max_tokens": 16384,
+            "thinking": {
+              "type": "disabled"
+            },
+            "stream": false,
+            "messages_sha256": "3144af122329c38336c606ed7102edd6aecaa0cc7f9fb0fd97d4963e343a8c60",
+            "serialized_http_payload_bytes": 283397,
+            "endpoint": "https://api.deepseek.com/chat/completions"
+          },
+          "http_started_utc": "2026-11-13T01:56:07.685820+00:00",
+          "http_status": 200,
+          "usage": {
+            "prompt_tokens": 95817,
+            "completion_tokens": 1393,
+            "total_tokens": 97210,
+            "prompt_tokens_details": {
+              "cached_tokens": 11136
+            },
+            "prompt_cache_hit_tokens": 11136,
+            "prompt_cache_miss_tokens": 84681
+          },
+          "cost": null,
+          "finish_reason": "stop",
+          "http_seconds": 9.427661299996544,
+          "http_finished_utc": "2026-11-13T01:56:17.103387+00:00"
+        }
+      ],
+      "response_path": "outputs/experiments/deepseek-auth-context-budget-20261113T014621Z/AUTH-CORRELATE_graphrag/response.json",
+      "citations_path": "outputs/experiments/deepseek-auth-context-budget-20261113T014621Z/AUTH-CORRELATE_graphrag/citations_resolved.json",
+      "context_budget_adjusted": true,
+      "source_generation_config": "configs/interactive/dashboard_live_v11.json",
+      "maximum_context_utf8_bytes": 278528,
+      "maximum_messages_utf8_bytes": 294912,
+      "actual_prompt_plus_reserved_output_tokens": 112201
+    }
+  ],
+  "study_type": "two-case context-budget sensitivity supplement",
+  "original_run": "deepseek-final-nothinking-20261112T143858Z",
+  "original_results_unchanged": true
+}

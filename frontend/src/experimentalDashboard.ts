@@ -27,7 +27,26 @@ export function initialExperimentalPreset(presets: ExperimentalPreset[] | undefi
 }
 
 let artifactProfile: string | undefined;
-export function selectArtifactProfile(profile: string): void { artifactProfile = profile; }
+export function selectArtifactProfile(profile: string | undefined): void { artifactProfile = profile || undefined; }
+export function getArtifactProfile(): string | undefined { return artifactProfile; }
+
+export function formatFailureDetail(failure: any): string {
+  const detail = failure?.detail;
+  if (typeof detail === 'string' && detail.trim()) return ` ${detail.trim()}`;
+  if (Array.isArray(detail) && detail.length > 0) {
+    const summary = detail.map((item: any) => {
+      const loc = Array.isArray(item?.loc) ? item.loc.slice(1).join('.') : '';
+      const msg = typeof item?.msg === 'string' ? item.msg : JSON.stringify(item);
+      return loc ? `${loc}: ${msg}` : msg;
+    }).join('; ');
+    return summary ? ` ${summary}` : '';
+  }
+  if (detail && typeof detail === 'object') {
+    const msg = typeof detail.message === 'string' ? detail.message : typeof detail.code === 'string' ? detail.code : '';
+    return ` ${msg || JSON.stringify(detail)}`;
+  }
+  return '';
+}
 
 export class ExperimentalApiError extends Error {
   constructor(public readonly status: number, public readonly payload: unknown, detail: string) {
@@ -38,11 +57,12 @@ export class ExperimentalApiError extends Error {
 export async function experimentalApi<T>(path: string, init?: RequestInit, selection?: { profile?: string }): Promise<T> {
   const profile = selection ? selection.profile : artifactProfile;
   const suffix = profile ? `${path.includes('?') ? '&' : '?'}profile=${encodeURIComponent(profile)}` : '';
-  const response = await fetch(`/experimental-api/${path}${suffix}`, init);
+  const response = init !== undefined
+    ? await fetch(`/experimental-api/${path}${suffix}`, init)
+    : await fetch(`/experimental-api/${path}${suffix}`);
   if (!response.ok) {
     const failure = await response.json().catch(() => null);
-    const detail = typeof failure?.detail === 'string' ? ` ${failure.detail}` : '';
-    throw new ExperimentalApiError(response.status, failure, detail);
+    throw new ExperimentalApiError(response.status, failure, formatFailureDetail(failure));
   }
   return response.json();
 }
@@ -52,9 +72,11 @@ export async function experimentalApi<T>(path: string, init?: RequestInit, selec
 export async function runExperimental(
   request: ExperimentalQuery, liveEnabled: boolean,
   onConfiguration: (config: ExperimentalConfiguration) => void,
+  signal?: AbortSignal,
 ): Promise<ExperimentalResponse> {
   const selection = { profile: artifactProfile };
-  const config = await experimentalApi<ExperimentalConfiguration>('config', undefined, selection);
+  const reqInit = signal ? { signal } : undefined;
+  const config = await experimentalApi<ExperimentalConfiguration>('config', reqInit, selection);
   if (selection.profile !== artifactProfile) throw new Error('Cấu hình artifacts đã đổi; chưa gửi hunt.');
   onConfiguration(config);
   if (config.mode === 'historical_replay_only') throw new Error(`Profile chỉ cho phép saved replay/fixtures. ${config.release_limitation || ''}`);
@@ -63,9 +85,11 @@ export async function runExperimental(
   }
   let response: ExperimentalResponse;
   try {
-    response = await experimentalApi<ExperimentalResponse>('hunt', {
+    const postInit: RequestInit = {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request),
-    }, selection);
+    };
+    if (signal) postInit.signal = signal;
+    response = await experimentalApi<ExperimentalResponse>('hunt', postInit, selection);
   } catch (error) {
     // 507 carries accounting/validation that must remain reviewable and downloadable.
     // It can never be displayed as an accepted answer, even if computed_outcome passed.

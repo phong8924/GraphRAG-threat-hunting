@@ -16,7 +16,11 @@ from threat_hunting.server.experimental import ExperimentalRequest
 ROOT = p.ROOT
 SCHEMA = "interactive-runtime-manifest/v2"
 ADAPTERS = (*base.ADAPTER_FILES, "scripts/current_interactive_runtime.py",
-            "scripts/pin_current_interactive.py", "scripts/serve_current_interactive_ui.py", "scripts/build_current_live_consumers.py", "START_DASHBOARD_LIVE.cmd")
+            "scripts/pin_current_interactive.py", "scripts/serve_current_interactive_ui.py",
+            "scripts/build_current_live_consumers.py", "START_DASHBOARD_LIVE.cmd",
+            "scripts/serve_saved_study_results.py", "scripts/pin_saved_study_viewer.py",
+            "configs/saved_study_viewer_v1.json", "START_RESULTS_DEEPSEEK.cmd",
+            "scripts/prepare_embedding.py", "scripts/verify_portable.py")
 PACKAGES = ("PyYAML", "sentence-transformers", "python-dotenv", "fastapi", "uvicorn", "pydantic", "httpx",
             "numpy", "torch", "transformers", "huggingface-hub", "scikit-learn", "scipy")
 
@@ -29,7 +33,7 @@ def adapter_hashes() -> dict[str, str]:
     return {name: p.sha256(ROOT / name) for name in ADAPTERS}
 
 
-def verify_current_manifest(config_path: Path, manifest_path: Path, *, validate_schema: bool = True) -> dict:
+def verify_current_manifest(config_path: Path, manifest_path: Path, *, validate_schema: bool = True, live: bool = False) -> dict:
     """Every binding belongs to this new profile, not an amended historical pin."""
     config, manifest = p._read(config_path), p._read(manifest_path)
     if (manifest.get("schema_version") != SCHEMA or manifest.get("purpose") != "interactive_current_source"
@@ -59,7 +63,23 @@ def verify_current_manifest(config_path: Path, manifest_path: Path, *, validate_
     if validate_schema:
         base.validate_consumers(paths)
     from dataclasses import replace
-    if p._safe_config(replace(p.LLMConfig.from_env(), max_retries=1)) != manifest["model"]:
+    try:
+        raw_llm = p.LLMConfig.from_env(require_credentials=live)
+    except TypeError:
+        raw_llm = p.LLMConfig.from_env()
+    if not live and not raw_llm.model_name:
+        pin_model = manifest["model"]
+        pin_thinking = pin_model.get("thinking")
+        raw_llm = p.LLMConfig(
+            provider=pin_model["provider"],
+            model_name=pin_model["model_name"],
+            base_url=pin_model["base_url"],
+            temperature=pin_model["temperature"],
+            max_tokens=pin_model["max_tokens"],
+            timeout_seconds=pin_model["timeout_seconds"],
+            thinking=pin_thinking.get("type") if isinstance(pin_thinking, dict) else None,
+        )
+    if p._safe_config(replace(raw_llm, max_retries=1)) != manifest["model"]:
         raise ValueError("Current interactive model/provider/settings/validator binding changed")
     if manifest.get("generation_contract") != config["generation_contract"]:
         raise ValueError("Current interactive generation contract mismatch")

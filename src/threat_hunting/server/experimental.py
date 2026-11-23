@@ -9,6 +9,7 @@ from copy import deepcopy
 from dataclasses import replace
 from datetime import datetime, timezone
 import json
+import logging
 import os
 from pathlib import Path
 from threading import Lock
@@ -30,6 +31,11 @@ REMAINING = ROOT / "outputs/experiments/rag-graphrag-remaining-source-contract-0
 DEMO_IDS = ("PS02", "RG04", "RG05")
 FIXTURE_IDS = ("accepted_draft", "validation_failed", "provider_error", "rate_limited", "abstain",
                "dry_run_no_generation", "runtime_error", "not_run_request_limit", "not_run_after_stop")
+logger = logging.getLogger(__name__)
+
+
+def _historical_replay_available() -> bool:
+    return (PILOT / "manifest.json").is_file() and REMAINING.is_dir()
 
 
 class ExperimentalRequest(BaseModel):
@@ -105,7 +111,24 @@ class ExperimentalSession:
             self.evaluated_sources[relative] = expected
         policy_doc = read(ROOT / self.config["gate_policy"])
         self.policy = {key: policy_doc[key] for key in ("schema_version", "policy_id", "topical_relevance", "evidence_answerability")}
-        self.llm_config = replace(LLMConfig.from_env(), max_retries=1)
+        need_creds = bool(live and not self.pin.get("generation_disabled"))
+        try:
+            raw_llm = LLMConfig.from_env(require_credentials=need_creds)
+        except TypeError:
+            raw_llm = LLMConfig.from_env()
+        if not need_creds and not raw_llm.model_name:
+            pin_model = self.pin["model"]
+            pin_thinking = pin_model.get("thinking")
+            raw_llm = LLMConfig(
+                provider=pin_model["provider"],
+                model_name=pin_model["model_name"],
+                base_url=pin_model["base_url"],
+                temperature=pin_model["temperature"],
+                max_tokens=pin_model["max_tokens"],
+                timeout_seconds=pin_model["timeout_seconds"],
+                thinking=pin_thinking.get("type") if isinstance(pin_thinking, dict) else None,
+            )
+        self.llm_config = replace(raw_llm, max_retries=1)
         if pipeline._safe_config(self.llm_config) != self.pin["model"]:
             raise ValueError("LLM configuration differs from the evaluated model/provider/settings")
         # Never allow a demo directory to overwrite benchmark or review artifacts.
@@ -125,14 +148,16 @@ class ExperimentalSession:
         write(self.output / "manifest.json", self.metadata())
 
     def metadata(self) -> dict[str, Any]:
+        profiles = [{"id":self.config.get("profile_id", "historical-15x2"),"label":"Integrated CTI + ba kịch bản · draft" if self.integrated else "Historical 15×2"}]
+        if _historical_replay_available():
+            profiles.append({"id":"historical-replay","label":"Checkpoint 15×2 · saved replay only"})
         return {"mode": "historical_replay_only" if self.pin.get('generation_disabled') else "experimental_live_demo" if self.live else "experimental_offline_demo",
                 "generation_disabled": bool(self.pin.get('generation_disabled')),
                 "offline_preflight_status": self.pin.get('offline_preflight_status', 'verified'),
                 "release_limitation": self.pin.get('release_limitation'),
                 "profile_id": self.config.get("profile_id", "historical-15x2"),
                 "generation_contract": self.config.get("generation_contract", "v5_original"),
-                "artifact_profiles": [{"id":self.config.get("profile_id", "historical-15x2"),"label":"Integrated CTI + ba kịch bản · draft" if self.integrated else "Historical 15×2"},
-                                      {"id":"historical-replay","label":"Checkpoint 15×2 · saved replay only"}],
+                "artifact_profiles": profiles,
                 "gate_contract": self.config["gate_contract"], "config": self.config,
                 "config_sha256": pipeline.sha256(self.config_path), "model": pipeline._safe_config(self.llm_config),
                 "gate_policy_sha256": self.pin["gate_policy_sha256"], "gate_policy": self.policy,
@@ -205,10 +230,15 @@ class ExperimentalSession:
                             self.llm_config, self.client_factory, emit)
                         row.update(generated)
                         self.attempts += row["llm_http_attempts"]
+                        if self.stopped == "keyboard_interrupt":
+                            raise KeyboardInterrupt
                 if pipeline._source_manifest(self.paths) != self.sources:
                     raise ValueError("Pinned artifacts changed during demo request")
+            except KeyboardInterrupt:
+                raise
             except Exception as exc:
                 # Do not expose provider payloads, credentials, local paths or exception text.
+                logger.warning("Experimental session request failed (%s)", type(exc).__name__)
                 row.update(outcome="runtime_error", error_type=type(exc).__name__)
             response = response_payload(request, row, artifacts, self.metadata(),
                 {"mode": "new_demo_run", "directory": directory.relative_to(ROOT).as_posix(), "benchmark_result": False})

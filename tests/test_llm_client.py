@@ -74,8 +74,8 @@ def client() -> LLMClient:
 
 @pytest.fixture
 def clean_config_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Config imports .env at module import. Remove every input from_env reads so
-    # assertions cannot depend on a developer's private configuration.
+    # Never read the developer's private configuration, even without offline_guard.
+    monkeypatch.setattr("threat_hunting.llm.config.load_dotenv", lambda *a, **kw: False)
     for name in (
         "LLM_PROVIDER", "LLM_MODEL", "LLM_BASE_URL", "LLM_API_KEY",
         "LLM_TEMPERATURE", "LLM_MAX_TOKENS", "LLM_TIMEOUT_SECONDS",
