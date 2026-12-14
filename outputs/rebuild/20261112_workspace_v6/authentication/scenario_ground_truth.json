@@ -1,0 +1,823 @@
+{
+  "analysis_status": "draft_reviewable",
+  "evidence": [
+    {
+      "evidence_id": "auth-828c9b3fd2b7209e",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.210Z",
+        "AuthenticationPackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "Channel": "Security",
+        "EventID": 4625,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "FailureReason": "%%2313",
+        "Hostname": "WORKSTATION5.theshire.local",
+        "IpAddress": "-",
+        "IpPort": "-",
+        "LogonProcessName": "Advapi  ",
+        "LogonType": "2",
+        "ProcessId": "0x1d60",
+        "ProcessName": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006d",
+        "SubStatus": "0xc000006a",
+        "SubjectDomainName": "THESHIRE",
+        "SubjectLogonId": "0x9cc0b6",
+        "SubjectUserName": "pgustavo",
+        "SubjectUserSid": "S-1-5-21-2323213074-4052461197-1785501644-1104",
+        "TargetDomainName": "theshire.local",
+        "TargetUserName": "lrodriguez",
+        "TargetUserSid": "S-1-0-0",
+        "WorkstationName": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:788",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.210000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-f2f0f62b5b95e5a6",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.211Z",
+        "AuthenticationPackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "Channel": "Security",
+        "EventID": 4625,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "FailureReason": "%%2313",
+        "Hostname": "WORKSTATION5.theshire.local",
+        "IpAddress": "-",
+        "IpPort": "-",
+        "LogonProcessName": "Advapi  ",
+        "LogonType": "2",
+        "ProcessId": "0x1d60",
+        "ProcessName": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006d",
+        "SubStatus": "0xc000006a",
+        "SubjectDomainName": "THESHIRE",
+        "SubjectLogonId": "0x9cc0b6",
+        "SubjectUserName": "pgustavo",
+        "SubjectUserSid": "S-1-5-21-2323213074-4052461197-1785501644-1104",
+        "TargetDomainName": "theshire.local",
+        "TargetUserName": "pgustavo",
+        "TargetUserSid": "S-1-0-0",
+        "WorkstationName": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:790",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.211000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-8a9fdccd3c675cbe",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.214Z",
+        "AuthenticationPackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "Channel": "Security",
+        "EventID": 4625,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "FailureReason": "%%2313",
+        "Hostname": "WORKSTATION5.theshire.local",
+        "IpAddress": "-",
+        "IpPort": "-",
+        "LogonProcessName": "Advapi  ",
+        "LogonType": "2",
+        "ProcessId": "0x1d60",
+        "ProcessName": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006d",
+        "SubStatus": "0xc000006a",
+        "SubjectDomainName": "THESHIRE",
+        "SubjectLogonId": "0x9cc0b6",
+        "SubjectUserName": "pgustavo",
+        "SubjectUserSid": "S-1-5-21-2323213074-4052461197-1785501644-1104",
+        "TargetDomainName": "theshire.local",
+        "TargetUserName": "sysmonsvc",
+        "TargetUserSid": "S-1-0-0",
+        "WorkstationName": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:792",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.214000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-cc44c45f8f4d1384",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.215Z",
+        "AuthenticationPackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "Channel": "Security",
+        "EventID": 4625,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "FailureReason": "%%2313",
+        "Hostname": "WORKSTATION5.theshire.local",
+        "IpAddress": "-",
+        "IpPort": "-",
+        "LogonProcessName": "Advapi  ",
+        "LogonType": "2",
+        "ProcessId": "0x1d60",
+        "ProcessName": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006d",
+        "SubStatus": "0xc000006a",
+        "SubjectDomainName": "THESHIRE",
+        "SubjectLogonId": "0x9cc0b6",
+        "SubjectUserName": "pgustavo",
+        "SubjectUserSid": "S-1-5-21-2323213074-4052461197-1785501644-1104",
+        "TargetDomainName": "theshire.local",
+        "TargetUserName": "sbeavers",
+        "TargetUserSid": "S-1-0-0",
+        "WorkstationName": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:794",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.215000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-17640e1136ac66de",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.217Z",
+        "AuthenticationPackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "Channel": "Security",
+        "EventID": 4625,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "FailureReason": "%%2313",
+        "Hostname": "WORKSTATION5.theshire.local",
+        "IpAddress": "-",
+        "IpPort": "-",
+        "LogonProcessName": "Advapi  ",
+        "LogonType": "2",
+        "ProcessId": "0x1d60",
+        "ProcessName": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006d",
+        "SubStatus": "0xc000006a",
+        "SubjectDomainName": "THESHIRE",
+        "SubjectLogonId": "0x9cc0b6",
+        "SubjectUserName": "pgustavo",
+        "SubjectUserSid": "S-1-5-21-2323213074-4052461197-1785501644-1104",
+        "TargetDomainName": "theshire.local",
+        "TargetUserName": "mscott",
+        "TargetUserSid": "S-1-0-0",
+        "WorkstationName": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:796",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.217000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-cc108c80c6820e63",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.219Z",
+        "AuthenticationPackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "Channel": "Security",
+        "EventID": 4625,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "FailureReason": "%%2313",
+        "Hostname": "WORKSTATION5.theshire.local",
+        "IpAddress": "-",
+        "IpPort": "-",
+        "LogonProcessName": "Advapi  ",
+        "LogonType": "2",
+        "ProcessId": "0x1d60",
+        "ProcessName": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006d",
+        "SubStatus": "0xc000006a",
+        "SubjectDomainName": "THESHIRE",
+        "SubjectLogonId": "0x9cc0b6",
+        "SubjectUserName": "pgustavo",
+        "SubjectUserSid": "S-1-5-21-2323213074-4052461197-1785501644-1104",
+        "TargetDomainName": "theshire.local",
+        "TargetUserName": "pbeesly",
+        "TargetUserSid": "S-1-0-0",
+        "WorkstationName": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:798",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.219000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-31b713bada8e7fc4",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.222Z",
+        "AuthenticationPackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "Channel": "Security",
+        "EventID": 4625,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "FailureReason": "%%2313",
+        "Hostname": "WORKSTATION5.theshire.local",
+        "IpAddress": "-",
+        "IpPort": "-",
+        "LogonProcessName": "Advapi  ",
+        "LogonType": "2",
+        "ProcessId": "0x1d60",
+        "ProcessName": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006d",
+        "SubStatus": "0xc000006a",
+        "SubjectDomainName": "THESHIRE",
+        "SubjectLogonId": "0x9cc0b6",
+        "SubjectUserName": "pgustavo",
+        "SubjectUserSid": "S-1-5-21-2323213074-4052461197-1785501644-1104",
+        "TargetDomainName": "theshire.local",
+        "TargetUserName": "nxlogsvc",
+        "TargetUserSid": "S-1-0-0",
+        "WorkstationName": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:803",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.222000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-f5aa2bce1653a3a8",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.357Z",
+        "Channel": "Security",
+        "EventID": 4776,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "Hostname": "MORDORDC.theshire.local",
+        "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006a",
+        "TargetUserName": "lrodriguez",
+        "Workstation": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:1020",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.357000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-345dc51eaf51b2c2",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.368Z",
+        "Channel": "Security",
+        "EventID": 4776,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "Hostname": "MORDORDC.theshire.local",
+        "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006a",
+        "TargetUserName": "pgustavo",
+        "Workstation": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:1046",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.368000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-eb380129994cf773",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.370Z",
+        "Channel": "Security",
+        "EventID": 4776,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "Hostname": "MORDORDC.theshire.local",
+        "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006a",
+        "TargetUserName": "sysmonsvc",
+        "Workstation": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:1048",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.370000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-972a76b5b2ebca66",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.371Z",
+        "Channel": "Security",
+        "EventID": 4776,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "Hostname": "MORDORDC.theshire.local",
+        "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006a",
+        "TargetUserName": "sbeavers",
+        "Workstation": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:1051",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.371000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-2769787511b48b49",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.381Z",
+        "Channel": "Security",
+        "EventID": 4776,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "Hostname": "MORDORDC.theshire.local",
+        "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006a",
+        "TargetUserName": "mscott",
+        "Workstation": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:1072",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.381000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-97bd65eedb8e19c0",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.381Z",
+        "Channel": "Security",
+        "EventID": 4776,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "Hostname": "MORDORDC.theshire.local",
+        "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006a",
+        "TargetUserName": "pbeesly",
+        "Workstation": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:1074",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.381000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-d40d7df41c2d11e1",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.382Z",
+        "Channel": "Security",
+        "EventID": 4776,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_FAILURE",
+        "Hostname": "MORDORDC.theshire.local",
+        "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0xc000006a",
+        "TargetUserName": "nxlogsvc",
+        "Workstation": "WORKSTATION5"
+      },
+      "raw_record_ref": "jsonl:line:1077",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.382000Z",
+      "why_relevant": "Authentication failure"
+    },
+    {
+      "evidence_id": "auth-3c58d128f012f416",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.403Z",
+        "Channel": "Security",
+        "EventID": 4769,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:53",
+        "EventType": "AUDIT_SUCCESS",
+        "Hostname": "MORDORDC.theshire.local",
+        "IpAddress": "::ffff:172.18.39.5",
+        "IpPort": "58185",
+        "LogonGuid": "{86b60f6e-e4be-aa24-9046-80a53ce4f6b5}",
+        "ServiceName": "sysmonsvc",
+        "ServiceSid": "S-1-5-21-2323213074-4052461197-1785501644-1110",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0x0",
+        "TargetDomainName": "THESHIRE.LOCAL",
+        "TargetUserName": "pgustavo@THESHIRE.LOCAL",
+        "TicketEncryptionType": "0x17",
+        "TicketOptions": "0x40810000"
+      },
+      "raw_record_ref": "jsonl:line:1125",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.403000Z",
+      "why_relevant": "Service ticket hypothesis"
+    },
+    {
+      "evidence_id": "auth-d9f14ff3b8c1d10d",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.412Z",
+        "Channel": "Security",
+        "EventID": 4769,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:54",
+        "EventType": "AUDIT_SUCCESS",
+        "Hostname": "MORDORDC.theshire.local",
+        "IpAddress": "::ffff:172.18.39.5",
+        "IpPort": "58186",
+        "LogonGuid": "{4202b534-da88-1860-c87b-9bab7261eecf}",
+        "ServiceName": "nxlogsvc",
+        "ServiceSid": "S-1-5-21-2323213074-4052461197-1785501644-1115",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0x0",
+        "TargetDomainName": "THESHIRE.LOCAL",
+        "TargetUserName": "pgustavo@THESHIRE.LOCAL",
+        "TicketEncryptionType": "0x17",
+        "TicketOptions": "0x40810000"
+      },
+      "raw_record_ref": "jsonl:line:1136",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.412000Z",
+      "why_relevant": "Service ticket hypothesis"
+    },
+    {
+      "evidence_id": "auth-41d5c2e4498f4e3c",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.414Z",
+        "Channel": "Security",
+        "EventID": 4769,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:54",
+        "EventType": "AUDIT_SUCCESS",
+        "Hostname": "MORDORDC.theshire.local",
+        "IpAddress": "::ffff:172.18.39.5",
+        "IpPort": "58187",
+        "LogonGuid": "{4202b534-da88-1860-c87b-9bab7261eecf}",
+        "ServiceName": "defensesvc",
+        "ServiceSid": "S-1-5-21-2323213074-4052461197-1785501644-1116",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0x0",
+        "TargetDomainName": "THESHIRE.LOCAL",
+        "TargetUserName": "pgustavo@THESHIRE.LOCAL",
+        "TicketEncryptionType": "0x17",
+        "TicketOptions": "0x40810000"
+      },
+      "raw_record_ref": "jsonl:line:1140",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.414000Z",
+      "why_relevant": "Service ticket hypothesis"
+    },
+    {
+      "evidence_id": "auth-a6a0d8229c200854",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.417Z",
+        "Channel": "Security",
+        "EventID": 4769,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:54",
+        "EventType": "AUDIT_SUCCESS",
+        "Hostname": "MORDORDC.theshire.local",
+        "IpAddress": "::ffff:172.18.39.5",
+        "IpPort": "58188",
+        "LogonGuid": "{4202b534-da88-1860-c87b-9bab7261eecf}",
+        "ServiceName": "otrsvc",
+        "ServiceSid": "S-1-5-21-2323213074-4052461197-1785501644-1117",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0x0",
+        "TargetDomainName": "THESHIRE.LOCAL",
+        "TargetUserName": "pgustavo@THESHIRE.LOCAL",
+        "TicketEncryptionType": "0x17",
+        "TicketOptions": "0x40810000"
+      },
+      "raw_record_ref": "jsonl:line:1144",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.417000Z",
+      "why_relevant": "Service ticket hypothesis"
+    },
+    {
+      "evidence_id": "auth-c51dbac1a68a97a6",
+      "original_fields": {
+        "@timestamp": "2020-10-22T08:29:55.419Z",
+        "Channel": "Security",
+        "EventID": 4769,
+        "EventReceivedTime": "2020-10-22 04:29:55",
+        "EventTime": "2020-10-22 04:29:54",
+        "EventType": "AUDIT_SUCCESS",
+        "Hostname": "MORDORDC.theshire.local",
+        "IpAddress": "::ffff:172.18.39.5",
+        "IpPort": "58189",
+        "LogonGuid": "{4202b534-da88-1860-c87b-9bab7261eecf}",
+        "ServiceName": "mordorsvc",
+        "ServiceSid": "S-1-5-21-2323213074-4052461197-1785501644-1118",
+        "SourceName": "Microsoft-Windows-Security-Auditing",
+        "Status": "0x0",
+        "TargetDomainName": "THESHIRE.LOCAL",
+        "TargetUserName": "pgustavo@THESHIRE.LOCAL",
+        "TicketEncryptionType": "0x17",
+        "TicketOptions": "0x40810000"
+      },
+      "raw_record_ref": "jsonl:line:1148",
+      "source_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "status": "observed",
+      "timestamp": "2020-10-22T08:29:55.419000Z",
+      "why_relevant": "Service ticket hypothesis"
+    }
+  ],
+  "expected_relationships": [
+    {
+      "attempt_id": "attempt-708294f78948db67",
+      "observation_ids": [
+        "auth-828c9b3fd2b7209e",
+        "auth-f5aa2bce1653a3a8"
+      ],
+      "relationship": "two_views_of_authentication_attempt",
+      "status": "inferred"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "observation_ids": [
+        "auth-f2f0f62b5b95e5a6",
+        "auth-345dc51eaf51b2c2"
+      ],
+      "relationship": "two_views_of_authentication_attempt",
+      "status": "inferred"
+    },
+    {
+      "attempt_id": "attempt-c65c47e5fa6c0377",
+      "observation_ids": [
+        "auth-8a9fdccd3c675cbe",
+        "auth-eb380129994cf773"
+      ],
+      "relationship": "two_views_of_authentication_attempt",
+      "status": "inferred"
+    },
+    {
+      "attempt_id": "attempt-2882bb6fd5a6b107",
+      "observation_ids": [
+        "auth-cc44c45f8f4d1384",
+        "auth-972a76b5b2ebca66"
+      ],
+      "relationship": "two_views_of_authentication_attempt",
+      "status": "inferred"
+    },
+    {
+      "attempt_id": "attempt-7c675a9633c38577",
+      "observation_ids": [
+        "auth-17640e1136ac66de",
+        "auth-2769787511b48b49"
+      ],
+      "relationship": "two_views_of_authentication_attempt",
+      "status": "inferred"
+    },
+    {
+      "attempt_id": "attempt-d106d55730e6a156",
+      "observation_ids": [
+        "auth-cc108c80c6820e63",
+        "auth-97bd65eedb8e19c0"
+      ],
+      "relationship": "two_views_of_authentication_attempt",
+      "status": "inferred"
+    },
+    {
+      "attempt_id": "attempt-a8a7cfbab07bd923",
+      "observation_ids": [
+        "auth-31b713bada8e7fc4",
+        "auth-d40d7df41c2d11e1"
+      ],
+      "relationship": "two_views_of_authentication_attempt",
+      "status": "inferred"
+    }
+  ],
+  "expected_summary": "Toàn bộ 25993 raw/canonical records đã được đối chiếu; 14 failure observations, 7 correlated attempts, 1 suspected spraying cluster(s), 5 RC4 rule matches. Không xác nhận compromise.",
+  "input_provenance": [
+    {
+      "path": "C:\\Users\\Admin\\Downloads\\threat-hunting-main\\threat-hunting-main\\data\\raw\\mordor\\burte_force\\purplesharp_ad_playbook_II\\purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "sha256": "d86d22f0c02ab851564bb5e0c90c220e9df0319f5948bfc90dfa605b4511d4f0"
+    },
+    {
+      "path": "C:\\Users\\Admin\\Downloads\\threat-hunting-main\\threat-hunting-main\\outputs\\rebuild\\20261112_v1\\canonical\\files\\purplesharp_ad_playbook_i_2020_10_22042947--d86d22f0c02a\\canonical_events.jsonl",
+      "sha256": "72b954c1bed401f77d666151abcdd5487c71473773de2128019e556c6a1b9305"
+    }
+  ],
+  "investigation_questions": [
+    "Nguồn nào thử những tài khoản nào, trong bao lâu?",
+    "4625/4776 có đếm trùng không?",
+    "Có đăng nhập thành công cùng tên tài khoản trước/sau lỗi không; liên kết nào còn thiếu?",
+    "RC4 ticket request hỗ trợ giả thuyết nào và chưa chứng minh điều gì?"
+  ],
+  "mitre_techniques": [
+    {
+      "evidence_support": "supported_suspicion",
+      "external_id": "T1110.003",
+      "modified": "2025-10-24T17:48:53.996Z",
+      "name": "Password Spraying",
+      "resolution": "active_object_resolved_not_telemetry_confirmation",
+      "source_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+      "status": "candidate",
+      "stix_id": "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c",
+      "support_ids": [
+        "spray-candidate-6000d7d4035d8a5e"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1110/003",
+      "version": "1.8"
+    },
+    {
+      "evidence_support": "rc4_ticket_hypothesis",
+      "external_id": "T1558.003",
+      "modified": "2025-10-24T17:49:36.038Z",
+      "name": "Kerberoasting",
+      "resolution": "active_object_resolved_not_telemetry_confirmation",
+      "source_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+      "status": "candidate",
+      "stix_id": "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee",
+      "support_ids": [
+        "auth-3c58d128f012f416",
+        "auth-d9f14ff3b8c1d10d",
+        "auth-41d5c2e4498f4e3c",
+        "auth-a6a0d8229c200854",
+        "auth-c51dbac1a68a97a6"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1558/003",
+      "version": "1.3"
+    }
+  ],
+  "observed_entities": {
+    "failed_accounts": [
+      "lrodriguez",
+      "mscott",
+      "nxlogsvc",
+      "pbeesly",
+      "pgustavo",
+      "sbeavers",
+      "sysmonsvc"
+    ],
+    "hosts": [
+      "MORDORDC.theshire.local",
+      "WORKSTATION5.theshire.local",
+      "WORKSTATION6.theshire.local",
+      "WORKSTATION7.theshire.local"
+    ]
+  },
+  "review_notes": [
+    "Offline evidence draft; not the runtime GT v3 schema and not integrated into consumers.",
+    "Use existing canonical timestamp unchanged. Preserve timezone-naive EventTime and @timestamp differences; no timezone correction.",
+    "Launch /t is intent only; failure clustering and ticket evidence are evaluated independently.",
+    "One failed attempt per account does not establish repeated brute force against a single account. Password sameness is not logged.",
+    "Successful logon is observed, but abnormality/causality/compromise requires historical and session context."
+  ],
+  "review_status": "pending_human_review",
+  "scenario_id": "purplesharp-ad",
+  "scenario_name": "3.3.1 Kịch bản brute force và đăng nhập bất thường",
+  "schema_version": "authentication-ground-truth-draft/v1",
+  "sigma_rules": [
+    {
+      "backend": "offline_explicit_subset_not_production_sigma_backend",
+      "matches": [
+        {
+          "interpretation": "RC4 service-ticket rule hypothesis, not proof of cracking, password recovery or successful compromise.",
+          "matching_fields": {
+            "EventID": 4769,
+            "ServiceName": "sysmonsvc",
+            "TicketEncryptionType": "0x17",
+            "TicketOptions": "0x40810000"
+          },
+          "observation_id": "auth-3c58d128f012f416",
+          "raw_record_ref": "jsonl:line:1125",
+          "status": "candidate",
+          "timestamp": "2020-10-22T08:29:55.403000Z"
+        },
+        {
+          "interpretation": "RC4 service-ticket rule hypothesis, not proof of cracking, password recovery or successful compromise.",
+          "matching_fields": {
+            "EventID": 4769,
+            "ServiceName": "nxlogsvc",
+            "TicketEncryptionType": "0x17",
+            "TicketOptions": "0x40810000"
+          },
+          "observation_id": "auth-d9f14ff3b8c1d10d",
+          "raw_record_ref": "jsonl:line:1136",
+          "status": "candidate",
+          "timestamp": "2020-10-22T08:29:55.412000Z"
+        },
+        {
+          "interpretation": "RC4 service-ticket rule hypothesis, not proof of cracking, password recovery or successful compromise.",
+          "matching_fields": {
+            "EventID": 4769,
+            "ServiceName": "defensesvc",
+            "TicketEncryptionType": "0x17",
+            "TicketOptions": "0x40810000"
+          },
+          "observation_id": "auth-41d5c2e4498f4e3c",
+          "raw_record_ref": "jsonl:line:1140",
+          "status": "candidate",
+          "timestamp": "2020-10-22T08:29:55.414000Z"
+        },
+        {
+          "interpretation": "RC4 service-ticket rule hypothesis, not proof of cracking, password recovery or successful compromise.",
+          "matching_fields": {
+            "EventID": 4769,
+            "ServiceName": "otrsvc",
+            "TicketEncryptionType": "0x17",
+            "TicketOptions": "0x40810000"
+          },
+          "observation_id": "auth-a6a0d8229c200854",
+          "raw_record_ref": "jsonl:line:1144",
+          "status": "candidate",
+          "timestamp": "2020-10-22T08:29:55.417000Z"
+        },
+        {
+          "interpretation": "RC4 service-ticket rule hypothesis, not proof of cracking, password recovery or successful compromise.",
+          "matching_fields": {
+            "EventID": 4769,
+            "ServiceName": "mordorsvc",
+            "TicketEncryptionType": "0x17",
+            "TicketOptions": "0x40810000"
+          },
+          "observation_id": "auth-c51dbac1a68a97a6",
+          "raw_record_ref": "jsonl:line:1148",
+          "status": "candidate",
+          "timestamp": "2020-10-22T08:29:55.419000Z"
+        }
+      ],
+      "metadata": {
+        "author": "Florian Roth (Nextron Systems)",
+        "date": "2017-02-06",
+        "description": "Detects service ticket requests using RC4 encryption type",
+        "detection": {
+          "condition": "selection and not reduction",
+          "reduction": {
+            "ServiceName|endswith": "$"
+          },
+          "selection": {
+            "EventID": 4769,
+            "TicketEncryptionType": "0x17",
+            "TicketOptions": "0x40810000"
+          }
+        },
+        "falsepositives": [
+          "Service accounts used on legacy systems (e.g. NetApp)",
+          "Windows Domains with DFL 2003 and legacy systems"
+        ],
+        "id": "496a0e47-0a33-4dca-b009-9e6ca3591f39",
+        "level": "medium",
+        "logsource": {
+          "product": "windows",
+          "service": "security"
+        },
+        "modified": "2022-06-19",
+        "references": [
+          "https://adsecurity.org/?p=3458",
+          "https://www.trimarcsecurity.com/single-post/TrimarcResearch/Detecting-Kerberoasting-Activity"
+        ],
+        "status": "test",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1558.003"
+        ],
+        "title": "Suspicious Kerberos RC4 Ticket Encryption"
+      },
+      "observation_count_examined": 203,
+      "review_status": "pending_human_review",
+      "rule_filename": "win_security_susp_rc4_kerberos.yml",
+      "rule_sha256": "6b95365726dfb2744695f0402f9784dc015f027f53543b4db4d0f60527b9b2b8",
+      "schema_version": "security-sigma-reference-evaluation/v1",
+      "unsupported_fields": []
+    },
+    {
+      "filename": "win_security_password_spray_correlation.yml",
+      "origin": "project_derived",
+      "sha256": "8e84606bfdbccfadb3968516b630781076449015da195d6ed72dc0c057a763aa",
+      "status": "candidate"
+    }
+  ],
+  "source_log_file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+  "time_window": {
+    "end": "2020-10-22T08:30:42.832000Z",
+    "start": "2020-10-22T08:29:48.785000Z"
+  }
+}

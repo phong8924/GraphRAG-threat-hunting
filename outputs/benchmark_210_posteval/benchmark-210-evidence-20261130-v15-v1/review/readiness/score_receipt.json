@@ -1,0 +1,13 @@
+{
+  "protocol": "benchmark-210-v15-claim-entailment/v1",
+  "source_run_id": "benchmark-210-evidence-20261130-v15",
+  "provider_http_attempts": 0,
+  "pairs": 420,
+  "semantic_pair_submissions": 0,
+  "verified_claim_decisions": 0,
+  "whole_system_questions_per_branch": 210,
+  "paired_question_count": 196,
+  "semantic_scores_pending": true,
+  "no_response_f1_zeros": 14,
+  "missing_exact_context_pairs": 0
+}

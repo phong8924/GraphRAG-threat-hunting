@@ -1,0 +1,44 @@
+{
+  "schema_version": "benchmark-210-evaluation-manifest/v1",
+  "run_id": "benchmark-210-evidence-20261130-v15",
+  "created_utc": "2026-11-30T09:45:09Z",
+  "frozen_inputs": {
+    "question_file": "Cau_hoi_thuc_nghiem_210.jsonl",
+    "question_count": 210,
+    "question_sha256": "c36a4f3eeaacf77c81aaa73918dd427c79c16dd95dac51d64c1664dc20664036",
+    "answer_workbook": "Mau_xay_dung_210_cau_hoi.xlsx",
+    "answer_workbook_sha256": "164d3b0b8eb984ad50ebe485491e4465e7250eb54a3fbb6d9630ffa08406e6b8",
+    "answer_workbook_read_for_hash_only": true
+  },
+  "evaluation_boundary": {
+    "workbook_runtime_access": "none",
+    "workbook_use": "reference answers for post-generation scoring only",
+    "scoring_may_begin_after": "all live generation pairs have terminal outcomes and results are exported",
+    "generation_branches": ["rag", "graphrag"]
+  },
+  "metrics": [
+    {
+      "metric_id": "answer_f1",
+      "ragchecker_metric": "f1",
+      "comparison": "generated answer versus the workbook reference answer",
+      "unit": "question_id and branch"
+    },
+    {
+      "metric_id": "retrieved_context_claim_recall",
+      "ragchecker_metric": "claim_recall",
+      "comparison": "claims supported by the branch's retrieved context versus claims in the workbook reference answer",
+      "unit": "question_id and branch"
+    },
+    {
+      "metric_id": "answer_faithfulness",
+      "ragchecker_metric": "faithfulness",
+      "comparison": "claims in the generated answer supported by that same pair's final retrieved context",
+      "unit": "question_id and branch"
+    }
+  ],
+  "scorer_readiness": {
+    "ragchecker_package_installed": false,
+    "scores_calculated": false,
+    "note": "Metric protocol is frozen here. The RAGChecker scorer must be available and version-pinned before post-generation scoring."
+  }
+}

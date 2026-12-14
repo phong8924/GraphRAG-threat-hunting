@@ -10,6 +10,7 @@ interface Props {
   selectedNodeId?: string;
   theme?: 'dark' | 'light';
   fitSignal?: number;
+  animateLayout?: boolean;
 }
 
 function buildGraphStyles(isLight: boolean): any[] {
@@ -133,6 +134,7 @@ export const CytoscapeGraph: React.FC<Props> = ({
   selectedNodeId,
   theme = 'dark',
   fitSignal = 0,
+  animateLayout = true,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
@@ -166,7 +168,7 @@ export const CytoscapeGraph: React.FC<Props> = ({
         style: buildGraphStyles(isLight),
         layout: {
           name: 'cose',
-          animate: true,
+          animate: animateLayout,
           animationDuration: 350,
           nodeRepulsion: () => 400000,
           nodeOverlap: 20,
@@ -203,7 +205,7 @@ export const CytoscapeGraph: React.FC<Props> = ({
         cyRef.current = null;
       }
     };
-  }, [elements]);
+  }, [elements, animateLayout]);
 
   // Update colors in-place on theme toggle without destroying node positions
   useEffect(() => {

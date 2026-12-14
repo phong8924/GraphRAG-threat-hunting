@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { CytoscapeGraph } from './components/CytoscapeGraph';
 import { ChatPanel } from './components/ChatPanel';
 import { EvidenceSidebar } from './components/EvidenceSidebar';
+import { SavedBenchmarkAnswer } from './components/SavedBenchmarkAnswer';
 import { PaneDivider } from './components/PaneDivider';
 import { COLUMN_MINIMUMS, DEFAULT_COLUMNS, DEFAULT_SETTINGS_RATIO, DIVIDER_SIZE, MIN_LAYOUT_WIDTH, columnPixels, resizeColumns } from './splitLayout';
 import { usePaneSize } from './usePaneSize';
@@ -66,6 +67,7 @@ export const App: React.FC = () => {
   const [configuration, setConfiguration] = useState<ExperimentalConfiguration | null>(null);
   const [experimentalResponse, setExperimentalResponse] = useState<ExperimentalResponse | null>(null);
   const [experimentalQuery, setExperimentalQuery] = useState('');
+  const [savedQuestionId, setSavedQuestionId] = useState<string | null>(initialParams.savedCaseId);
   const [liveEnabled, setLiveEnabled] = useState(false);
   const epoch = useRef(0);
   const inFlight = useRef(false);
@@ -75,6 +77,7 @@ export const App: React.FC = () => {
   const sourceReviewMode = mode === 'experimental' && configuration?.runtime_mode === 'offline_source_review' &&
     configuration.mode === 'experimental_offline_demo' && configuration.generation_disabled === true && configuration.maximum_llm_requests === 0;
   const savedStudyViewer = mode === 'experimental' && configuration?.saved_study_viewer === true;
+  const benchmarkViewer = savedStudyViewer && configuration?.benchmark_v15_viewer === true;
   const displayedGraph = useMemo(() => mode === 'experimental' ? experimentalGraph(experimentalResponse) : graphElements,
     [mode, experimentalResponse, graphElements]);
 
@@ -118,6 +121,10 @@ export const App: React.FC = () => {
     setIsLoading(true);
     setSelectedNode(null);
     setErrorMessage(null);
+    setExperimentalResponse(null);
+    setGraphElements([]);
+    setEvidenceItems([]);
+    setSavedQuestionId(caseId);
     const matchedPreset = (presets || []).find(p => p.case_id === caseId);
     if (matchedPreset) {
       setSelectedScenario(matchedPreset.scenario_id);
@@ -127,9 +134,15 @@ export const App: React.FC = () => {
     try {
       const response = await experimentalApi<ExperimentalResponse>(
         `saved?case_id=${encodeURIComponent(caseId)}&branch=${encodeURIComponent(targetBranch)}`,
-        { signal: controller.signal },
+        { signal: controller.signal, cache: 'no-store' },
       );
       if (token !== epoch.current) return;
+      if (response.configuration?.benchmark_v15_viewer === true || response.benchmark_v15) {
+        if (!matchedPreset || response.benchmark_v15?.question_id !== caseId || response.benchmark_v15.branch !== targetBranch) {
+          throw new Error('Lượt đã lưu không khớp mã câu hoặc nhánh đã chọn.');
+        }
+        assertCurrentRequest(response, { query: matchedPreset.query, scenario_id: matchedPreset.scenario_id, branch: targetBranch });
+      }
       setSelectedScenario(response.request.scenario_id);
       setBranch(response.request.branch as ExperimentalBranch);
       setExperimentalQuery(response.request.query);
@@ -236,6 +249,15 @@ export const App: React.FC = () => {
         .then(data => {
           if (!active || bootToken !== epoch.current) return;
           setConfiguration(data);
+          if (data.benchmark_v15_viewer) {
+            if (!initialParams.savedCaseId || !initialParams.savedBranch ||
+                !data.presets.some(p => p.case_id === initialParams.savedCaseId)) {
+              window.location.replace('/results');
+              return;
+            }
+            void loadSavedStudyCase(initialParams.savedCaseId, initialParams.savedBranch, data.presets);
+            return;
+          }
           // 1. Explicit ?view=saved-mshta on live profile
           if (savedView) {
             if (data.current_source_profile && !data.saved_study_viewer) {
@@ -250,7 +272,7 @@ export const App: React.FC = () => {
             void loadSavedStudyCase(initialParams.savedCaseId, targetBranch, data.presets);
             return;
           }
-          // 3. Saved 24-row study viewer or current live profile: load recent / saved via GET only
+          // 3. Current live profile: load recent / saved via GET only
           if ((data.current_source_profile || data.saved_study_viewer) && data.load_latest_on_open) {
             const token = epoch.current;
             if (!data.saved_study_viewer) {
@@ -466,7 +488,7 @@ export const App: React.FC = () => {
             </div>
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-soc-success bg-emerald-500/15 border border-emerald-500/35 px-2 py-0.5 rounded-full font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{sourceReviewMode ? 'Demo dữ liệu thật' : savedStudyViewer ? '24 kết quả đã lưu' : mode === 'experimental' ? 'Experimental' : 'Legacy'}</span>
+              <span>{sourceReviewMode ? 'Demo dữ liệu thật' : benchmarkViewer ? 'Benchmark v15' : mode === 'experimental' ? 'Experimental' : 'Legacy'}</span>
             </div>
           </div>
 
@@ -482,11 +504,11 @@ export const App: React.FC = () => {
             ) : (
               <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-soc-muted">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                <span>{sourceReviewMode ? 'Phân tích offline · không gọi LLM' : `Backend: ${mode === 'experimental' ? '/experimental-api' : '127.0.0.1:8000'}`}</span>
+                <span>{sourceReviewMode ? 'Phân tích offline · không gọi LLM' : benchmarkViewer ? 'Kết quả đã lưu' : `Backend: ${mode === 'experimental' ? '/experimental-api' : '127.0.0.1:8000'}`}</span>
               </div>
             )}
 
-            <button
+            {!benchmarkViewer && <button
               type="button"
               aria-label={sourceReviewMode ? 'Mở lại demo của kịch bản đang chọn' : mode === 'experimental' ? 'Xóa kết quả hiện tại' : 'Tải lại toàn cảnh đồ thị'}
               onClick={() => {
@@ -501,7 +523,7 @@ export const App: React.FC = () => {
             >
               <RefreshIcon className="w-3 h-3 text-soc-accent" />
               <span className="hidden sm:inline">{sourceReviewMode ? 'Mở lại demo' : mode === 'experimental' ? 'Xóa kết quả' : 'Toàn cảnh'}</span>
-            </button>
+            </button>}
 
             {/* Theme Toggle Button */}
             <button
@@ -582,12 +604,15 @@ export const App: React.FC = () => {
                 onSelectNode={(nodeData) => setSelectedNode(nodeData)}
                 selectedNodeId={selectedNode?.id}
                 theme={theme}
+                animateLayout={!benchmarkViewer}
               />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center text-soc-muted border rounded-2xl glass-card">
                 {isLoading && <div className="animate-spin text-soc-accent mb-2">⏳</div>}
                 <p className="text-xs font-mono text-center px-5 leading-relaxed" data-testid="graph-empty">{
-                  mode === 'legacy'
+                  benchmarkViewer
+                    ? (isLoading ? 'Đang đọc đồ thị của lượt này…' : 'Lượt này không có nút hoặc cạnh đã lưu.')
+                    : mode === 'legacy'
                     ? (isLoading ? 'Đang nạp đồ thị tri thức...' : errorMessage ? 'Không nạp được đồ thị từ backend Legacy.' : 'Chưa có phần tử đồ thị cho truy vấn / kịch bản này.')
                     : experimentalResponse?.graph_availability?.status === 'unavailable' ? experimentalResponse.graph_availability.message
                     : isLoading ? 'Đang xử lý câu hỏi mới; graph cũ đã được xóa.'
@@ -613,7 +638,9 @@ export const App: React.FC = () => {
             hidden={isNarrowViewport && mobilePane !== 'chat'}
             className="h-full min-h-0 overflow-hidden min-w-0"
           >
-            <ChatPanel
+            {benchmarkViewer ? <SavedBenchmarkAnswer questionId={savedQuestionId} question={experimentalQuery}
+              branch={branch} presets={configuration?.presets || []} response={experimentalResponse} isLoading={isLoading}
+              onSelect={(qid, target) => void loadSavedStudyCase(qid, target)} /> : <ChatPanel
               key={mode === 'legacy' ? selectedScenario : 'experimental'}
               scenarios={scenarios}
               selectedScenario={selectedScenario}
@@ -690,7 +717,7 @@ export const App: React.FC = () => {
                 onHunt: query => handleExperimental(query),
                 onReplay: preset => handleExperimental(preset.query, preset),
               } : undefined}
-            />
+            />}
           </section>
         </main>
         </div>

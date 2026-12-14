@@ -1,0 +1,200 @@
+{
+  "ambiguous_observations": [],
+  "attempts": [
+    {
+      "attempt_id": "attempt-708294f78948db67",
+      "correlation_basis": "mutually_unique_account_workstation_failure_code_within_tolerance",
+      "limitations": [
+        "4776 target domain absent; pairing is inferred, not a shared attempt ID"
+      ],
+      "observation_ids": [
+        "auth-828c9b3fd2b7209e",
+        "auth-f5aa2bce1653a3a8"
+      ],
+      "raw_record_refs": [
+        "jsonl:line:788",
+        "jsonl:line:1020"
+      ],
+      "source_context": {
+        "caller_pid": "0x1d60",
+        "caller_process": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "domain": "theshire.local",
+        "endpoint_host": "WORKSTATION5.theshire.local",
+        "kind": "workstation",
+        "value": "WORKSTATION5"
+      },
+      "status": "inferred",
+      "target_account": "lrodriguez",
+      "target_domain": "theshire.local",
+      "timestamp": "2020-10-22T08:29:55.210000Z"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "correlation_basis": "mutually_unique_account_workstation_failure_code_within_tolerance",
+      "limitations": [
+        "4776 target domain absent; pairing is inferred, not a shared attempt ID"
+      ],
+      "observation_ids": [
+        "auth-f2f0f62b5b95e5a6",
+        "auth-345dc51eaf51b2c2"
+      ],
+      "raw_record_refs": [
+        "jsonl:line:790",
+        "jsonl:line:1046"
+      ],
+      "source_context": {
+        "caller_pid": "0x1d60",
+        "caller_process": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "domain": "theshire.local",
+        "endpoint_host": "WORKSTATION5.theshire.local",
+        "kind": "workstation",
+        "value": "WORKSTATION5"
+      },
+      "status": "inferred",
+      "target_account": "pgustavo",
+      "target_domain": "theshire.local",
+      "timestamp": "2020-10-22T08:29:55.211000Z"
+    },
+    {
+      "attempt_id": "attempt-c65c47e5fa6c0377",
+      "correlation_basis": "mutually_unique_account_workstation_failure_code_within_tolerance",
+      "limitations": [
+        "4776 target domain absent; pairing is inferred, not a shared attempt ID"
+      ],
+      "observation_ids": [
+        "auth-8a9fdccd3c675cbe",
+        "auth-eb380129994cf773"
+      ],
+      "raw_record_refs": [
+        "jsonl:line:792",
+        "jsonl:line:1048"
+      ],
+      "source_context": {
+        "caller_pid": "0x1d60",
+        "caller_process": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "domain": "theshire.local",
+        "endpoint_host": "WORKSTATION5.theshire.local",
+        "kind": "workstation",
+        "value": "WORKSTATION5"
+      },
+      "status": "inferred",
+      "target_account": "sysmonsvc",
+      "target_domain": "theshire.local",
+      "timestamp": "2020-10-22T08:29:55.214000Z"
+    },
+    {
+      "attempt_id": "attempt-2882bb6fd5a6b107",
+      "correlation_basis": "mutually_unique_account_workstation_failure_code_within_tolerance",
+      "limitations": [
+        "4776 target domain absent; pairing is inferred, not a shared attempt ID"
+      ],
+      "observation_ids": [
+        "auth-cc44c45f8f4d1384",
+        "auth-972a76b5b2ebca66"
+      ],
+      "raw_record_refs": [
+        "jsonl:line:794",
+        "jsonl:line:1051"
+      ],
+      "source_context": {
+        "caller_pid": "0x1d60",
+        "caller_process": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "domain": "theshire.local",
+        "endpoint_host": "WORKSTATION5.theshire.local",
+        "kind": "workstation",
+        "value": "WORKSTATION5"
+      },
+      "status": "inferred",
+      "target_account": "sbeavers",
+      "target_domain": "theshire.local",
+      "timestamp": "2020-10-22T08:29:55.215000Z"
+    },
+    {
+      "attempt_id": "attempt-7c675a9633c38577",
+      "correlation_basis": "mutually_unique_account_workstation_failure_code_within_tolerance",
+      "limitations": [
+        "4776 target domain absent; pairing is inferred, not a shared attempt ID"
+      ],
+      "observation_ids": [
+        "auth-17640e1136ac66de",
+        "auth-2769787511b48b49"
+      ],
+      "raw_record_refs": [
+        "jsonl:line:796",
+        "jsonl:line:1072"
+      ],
+      "source_context": {
+        "caller_pid": "0x1d60",
+        "caller_process": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "domain": "theshire.local",
+        "endpoint_host": "WORKSTATION5.theshire.local",
+        "kind": "workstation",
+        "value": "WORKSTATION5"
+      },
+      "status": "inferred",
+      "target_account": "mscott",
+      "target_domain": "theshire.local",
+      "timestamp": "2020-10-22T08:29:55.217000Z"
+    },
+    {
+      "attempt_id": "attempt-d106d55730e6a156",
+      "correlation_basis": "mutually_unique_account_workstation_failure_code_within_tolerance",
+      "limitations": [
+        "4776 target domain absent; pairing is inferred, not a shared attempt ID"
+      ],
+      "observation_ids": [
+        "auth-cc108c80c6820e63",
+        "auth-97bd65eedb8e19c0"
+      ],
+      "raw_record_refs": [
+        "jsonl:line:798",
+        "jsonl:line:1074"
+      ],
+      "source_context": {
+        "caller_pid": "0x1d60",
+        "caller_process": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "domain": "theshire.local",
+        "endpoint_host": "WORKSTATION5.theshire.local",
+        "kind": "workstation",
+        "value": "WORKSTATION5"
+      },
+      "status": "inferred",
+      "target_account": "pbeesly",
+      "target_domain": "theshire.local",
+      "timestamp": "2020-10-22T08:29:55.219000Z"
+    },
+    {
+      "attempt_id": "attempt-a8a7cfbab07bd923",
+      "correlation_basis": "mutually_unique_account_workstation_failure_code_within_tolerance",
+      "limitations": [
+        "4776 target domain absent; pairing is inferred, not a shared attempt ID"
+      ],
+      "observation_ids": [
+        "auth-31b713bada8e7fc4",
+        "auth-d40d7df41c2d11e1"
+      ],
+      "raw_record_refs": [
+        "jsonl:line:803",
+        "jsonl:line:1077"
+      ],
+      "source_context": {
+        "caller_pid": "0x1d60",
+        "caller_process": "C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe",
+        "domain": "theshire.local",
+        "endpoint_host": "WORKSTATION5.theshire.local",
+        "kind": "workstation",
+        "value": "WORKSTATION5"
+      },
+      "status": "inferred",
+      "target_account": "nxlogsvc",
+      "target_domain": "theshire.local",
+      "timestamp": "2020-10-22T08:29:55.222000Z"
+    }
+  ],
+  "countable_attempts": 7,
+  "failure_observations": 14,
+  "paired_attempts": 7,
+  "review_status": "pending_human_review",
+  "schema_version": "authentication-correlation/v1",
+  "tolerance_seconds": 1.0
+}

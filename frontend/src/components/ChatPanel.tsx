@@ -253,7 +253,7 @@ export const ChatPanel: React.FC<Props> = ({
         </div>
         {savedStudyViewer && <div className="flex flex-wrap items-center gap-2">
           <a href="/results" className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-semibold text-soc-accent hover:opacity-85 transition">
-            Bảng tổng hợp 24 kết quả (/results)
+            Danh mục kết quả benchmark
           </a>
         </div>}
         {experimental?.configuration?.current_source_profile && !savedStudyViewer && <div className="flex flex-wrap items-center gap-2">

@@ -1,0 +1,703 @@
+{
+  "abnormal_login_verdict": "not_established_without_baseline",
+  "brute_force_per_account": "Repeated guessing against one account is not established by a single failed observation per account in the correlated group.",
+  "missing_context": [
+    "Historical per-account source/time/device baseline",
+    "Shared failed/successful authentication attempt identifier",
+    "Business context / approved activity"
+  ],
+  "privileged_logon_context_links": [
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-ad797195a738b92f",
+      "raw_record_refs": [
+        "jsonl:line:240",
+        "jsonl:line:237"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-e42b3ed182cd47b9"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-739761672ad6eb39",
+      "raw_record_refs": [
+        "jsonl:line:311",
+        "jsonl:line:308"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-c12cda7d145cec9e"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-c8cba0ca415d3840",
+      "raw_record_refs": [
+        "jsonl:line:945",
+        "jsonl:line:944"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-bfbbdd4e9cfc6933"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-08211c36c8527713",
+      "raw_record_refs": [
+        "jsonl:line:961",
+        "jsonl:line:958"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-6073e69258e62737"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-4c37f0a1b63b8a97",
+      "raw_record_refs": [
+        "jsonl:line:1190",
+        "jsonl:line:1186"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-df708c50e7d17609"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-963025b083c48d82",
+      "raw_record_refs": [
+        "jsonl:line:1269",
+        "jsonl:line:1268"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-ed9f14ff8635e743"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-f68f77a45f61617b",
+      "raw_record_refs": [
+        "jsonl:line:1309",
+        "jsonl:line:1304"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-bb4613c8a5f9de5c"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-2e0cb9f507eae4e0",
+      "raw_record_refs": [
+        "jsonl:line:1310",
+        "jsonl:line:1305"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-11afa803074c7e12"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-dbc7046e59b9784a",
+      "raw_record_refs": [
+        "jsonl:line:2459",
+        "jsonl:line:2457"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-331babf335532fdf"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-be091482c9976822",
+      "raw_record_refs": [
+        "jsonl:line:2542",
+        "jsonl:line:2468"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-eaac988ae8efe1ac"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-3478cd3109bfc83e",
+      "raw_record_refs": [
+        "jsonl:line:3636",
+        "jsonl:line:3634"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-5780ba7d3aadbf8f"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-47912c3621fbdad6",
+      "raw_record_refs": [
+        "jsonl:line:3910",
+        "jsonl:line:3895"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-dc129bb47e2959cf"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-4490511af7945d3d",
+      "raw_record_refs": [
+        "jsonl:line:3968",
+        "jsonl:line:3958"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-cebfe3159545c70b"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-8193d676fac79a05",
+      "raw_record_refs": [
+        "jsonl:line:4034",
+        "jsonl:line:4032"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-22ccef3c75e158fd"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-a9a5271fc78fddfb",
+      "raw_record_refs": [
+        "jsonl:line:6057",
+        "jsonl:line:6053"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-5cfcb58812c7beca"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-3d2e4ccf1d2c3c2b",
+      "raw_record_refs": [
+        "jsonl:line:6694",
+        "jsonl:line:6691"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-56d39a70f1b79bed"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-67cf391c195b03de",
+      "raw_record_refs": [
+        "jsonl:line:7373",
+        "jsonl:line:7372"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-8b812346f510ea36"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-de1f42635841914b",
+      "raw_record_refs": [
+        "jsonl:line:7407",
+        "jsonl:line:7406"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-16a13266bdc81c05"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-97b1161be0361471",
+      "raw_record_refs": [
+        "jsonl:line:8382",
+        "jsonl:line:8381"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-19b263a7e4f29734"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-112dfe9ebb4a22eb",
+      "raw_record_refs": [
+        "jsonl:line:8390",
+        "jsonl:line:8389"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-2c70380b045953ca"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-e4ed32f9692be398",
+      "raw_record_refs": [
+        "jsonl:line:8396",
+        "jsonl:line:8395"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-133a0379eade1c06"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-cac690f10bf53f7e",
+      "raw_record_refs": [
+        "jsonl:line:8402",
+        "jsonl:line:8401"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-178555dd93adb167"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-47761e4b28c03781",
+      "raw_record_refs": [
+        "jsonl:line:8405",
+        "jsonl:line:8404"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-c132d289b2cb2942"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-57e8badf483bfff7",
+      "raw_record_refs": [
+        "jsonl:line:8411",
+        "jsonl:line:8410"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-b13ecfdf461d5d86"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-a994dd05fd311fb7",
+      "raw_record_refs": [
+        "jsonl:line:8414",
+        "jsonl:line:8413"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-d717a5cb36e3e9c0"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-e4b140177a0f734c",
+      "raw_record_refs": [
+        "jsonl:line:8452",
+        "jsonl:line:8451"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-29383bca294cfe48"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-3c53a11982333b01",
+      "raw_record_refs": [
+        "jsonl:line:8455",
+        "jsonl:line:8454"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-8f46990682bc1841"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-e4145a72aee89ebf",
+      "raw_record_refs": [
+        "jsonl:line:8466",
+        "jsonl:line:8465"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-26ace53858c69a36"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-667960f556c37423",
+      "raw_record_refs": [
+        "jsonl:line:8469",
+        "jsonl:line:8468"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-bedec4f0f6b95af7"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-f0dd3955ae3e8840",
+      "raw_record_refs": [
+        "jsonl:line:8472",
+        "jsonl:line:8471"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-28df5eef62ab54a2"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-661190702b7e7c50",
+      "raw_record_refs": [
+        "jsonl:line:8475",
+        "jsonl:line:8474"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-dccc6093b22c4dfa"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-6dc95b767def75bd",
+      "raw_record_refs": [
+        "jsonl:line:8489",
+        "jsonl:line:8488"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-15ea010cf28b89bf"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-5bccec9c2885491d",
+      "raw_record_refs": [
+        "jsonl:line:8656",
+        "jsonl:line:8655"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-e3370accc27a0000"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-060b6125323b8cf7",
+      "raw_record_refs": [
+        "jsonl:line:8742",
+        "jsonl:line:8738"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-36ff63c503197413"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-f04a45784e02ea30",
+      "raw_record_refs": [
+        "jsonl:line:8754",
+        "jsonl:line:8750"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-8f909012343c7444"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-afe61982238afa94",
+      "raw_record_refs": [
+        "jsonl:line:8765",
+        "jsonl:line:8761"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-d448eced59906068"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-91cfc9399917677b",
+      "raw_record_refs": [
+        "jsonl:line:8777",
+        "jsonl:line:8774"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-e1d859e57d30c029"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-0169aac92e8ec104",
+      "raw_record_refs": [
+        "jsonl:line:8789",
+        "jsonl:line:8785"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-00a2c03336d23353"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-1a8af4bea08f4542",
+      "raw_record_refs": [
+        "jsonl:line:8802",
+        "jsonl:line:8797"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-ec89a35631a9a020"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-d98483c88bb3213c",
+      "raw_record_refs": [
+        "jsonl:line:8814",
+        "jsonl:line:8811"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-5151d2c5afc8c0f6"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-7fb2f0d4af82d52f",
+      "raw_record_refs": [
+        "jsonl:line:8826",
+        "jsonl:line:8822"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-74457bd4d3e692fe"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-fdbc7180374cfd8e",
+      "raw_record_refs": [
+        "jsonl:line:8839",
+        "jsonl:line:8834"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-a893be0514b69a0f"
+    },
+    {
+      "basis": "same_host_account_logon_id_within_one_second",
+      "limitation": "Special privileges are session context, not proof of unusual or malicious logon.",
+      "privilege_observation_id": "auth-ce169f5be5277a5c",
+      "raw_record_refs": [
+        "jsonl:line:22596",
+        "jsonl:line:22594"
+      ],
+      "status": "inferred",
+      "success_observation_id": "auth-915d9da2d58df541"
+    }
+  ],
+  "review_status": "pending_human_review",
+  "same_name_temporal_candidates": [
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": -1.303,
+      "direction": "before_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-e42b3ed182cd47b9",
+      "success_ref": "jsonl:line:240"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": -1.271,
+      "direction": "before_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-c12cda7d145cec9e",
+      "success_ref": "jsonl:line:311"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 0.104,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-bfbbdd4e9cfc6933",
+      "success_ref": "jsonl:line:945"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 0.118,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-6073e69258e62737",
+      "success_ref": "jsonl:line:961"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 0.239,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-df708c50e7d17609",
+      "success_ref": "jsonl:line:1190"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 0.296,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-ed9f14ff8635e743",
+      "success_ref": "jsonl:line:1269"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 0.321,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-bb4613c8a5f9de5c",
+      "success_ref": "jsonl:line:1309"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 0.321,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-11afa803074c7e12",
+      "success_ref": "jsonl:line:1310"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 2.05,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-331babf335532fdf",
+      "success_ref": "jsonl:line:2459"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 2.1,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-eaac988ae8efe1ac",
+      "success_ref": "jsonl:line:2542"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 3.804,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-5780ba7d3aadbf8f",
+      "success_ref": "jsonl:line:3636"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 4.442,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-dc129bb47e2959cf",
+      "success_ref": "jsonl:line:3910"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 4.532,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-cebfe3159545c70b",
+      "success_ref": "jsonl:line:3968"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 4.613,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-22ccef3c75e158fd",
+      "success_ref": "jsonl:line:4034"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 11.641,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-5cfcb58812c7beca",
+      "success_ref": "jsonl:line:6057"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 11.903,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-56d39a70f1b79bed",
+      "success_ref": "jsonl:line:6694"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 12.411,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-8b812346f510ea36",
+      "success_ref": "jsonl:line:7373"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 12.412,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-16a13266bdc81c05",
+      "success_ref": "jsonl:line:7407"
+    },
+    {
+      "attempt_id": "attempt-8ae24dc39875f280",
+      "basis": "same_account_name_and_time_only",
+      "delta_seconds": 12.952,
+      "direction": "after_failure",
+      "limitation": "Domain, source, target, logon type/session may differ; not proof a failed password later succeeded or an account was compromised.",
+      "status": "candidate",
+      "success_observation_id": "auth-15ea010cf28b89bf",
+      "success_ref": "jsonl:line:8489"
+    }
+  ],
+  "schema_version": "logon-investigation/v1",
+  "success_count": 49,
+  "successes_by_account": {
+    "ANONYMOUS LOGON": 3,
+    "MORDORDC$": 24,
+    "WEC$": 1,
+    "WORKSTATION6$": 1,
+    "WORKSTATION7$": 1,
+    "pgustavo": 19
+  },
+  "successes_by_host": {
+    "MORDORDC.theshire.local": 39,
+    "WORKSTATION6.theshire.local": 5,
+    "WORKSTATION7.theshire.local": 5
+  },
+  "successes_by_logon_type": {
+    "3": 49
+  },
+  "successes_by_source_ip": {
+    "172.18.38.6": 2,
+    "172.18.39.5": 7,
+    "172.18.39.6": 2,
+    "172.18.39.7": 2,
+    "::1": 1,
+    "None": 35
+  }
+}

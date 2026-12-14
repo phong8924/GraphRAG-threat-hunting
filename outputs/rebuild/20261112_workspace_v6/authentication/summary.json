@@ -1,0 +1,40 @@
+{
+  "ambiguous": 0,
+  "attempts": 7,
+  "auth_ids": {
+    "4624": 49,
+    "4625": 7,
+    "4627": 49,
+    "4634": 31,
+    "4648": 0,
+    "4672": 43,
+    "4740": 0,
+    "4768": 0,
+    "4769": 17,
+    "4771": 0,
+    "4776": 7,
+    "4778": 0,
+    "4779": 0
+  },
+  "pairs": 7,
+  "rc4_matches": 5,
+  "records": 25993,
+  "spraying_clusters": 1,
+  "success_by_account": {
+    "ANONYMOUS LOGON": 3,
+    "MORDORDC$": 24,
+    "WEC$": 1,
+    "WORKSTATION6$": 1,
+    "WORKSTATION7$": 1,
+    "pgustavo": 19
+  },
+  "success_by_type": {
+    "3": 49
+  },
+  "successes": 49,
+  "temporal_candidates": 19,
+  "temporal_directions": {
+    "after_failure": 17,
+    "before_failure": 2
+  }
+}

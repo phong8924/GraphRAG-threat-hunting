@@ -20,6 +20,15 @@ export interface ExperimentalResponse {
   revalidation?: Record<string, any> | null;
   source_review?: Record<string, any> | null;
   graph_availability?: { status: 'available' | 'unavailable'; message: string };
+  actual_answer?: string | null;
+  benchmark_v15?: {
+    question_id: string;
+    question_type: string;
+    branch: string;
+    context_scope: 'sent_to_llm' | 'preflight_only';
+    stopped_before_llm: boolean;
+    validator_status: string | null;
+  };
   presentation?: SourcePresentation;
   generation_evidence?: { created_utc: string; model_output_sha256: string | null; new_llm_response: boolean; benchmark_result: false };
 }

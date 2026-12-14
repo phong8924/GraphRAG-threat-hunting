@@ -1,0 +1,7 @@
+﻿scenario,scenario_name,branch,questions,responses,validator_passed,validator_failed,stopped_before_llm,macro_answer_f1
+PS,MSHTA–PowerShell,rag,70,70,56,14,0,0.6076190476190476
+PS,MSHTA–PowerShell,graphrag,70,70,66,4,0,0.7271428571428571
+AUTH,Password spraying / AD,rag,70,70,62,8,0,0.7714285714285715
+AUTH,Password spraying / AD,graphrag,70,56,48,8,14,0.6666666666666666
+NET,Regsvr32–C2,rag,70,70,46,24,0,0.6580952380952381
+NET,Regsvr32–C2,graphrag,70,70,53,17,0,0.7942857142857143

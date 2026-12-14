@@ -18,8 +18,8 @@ SCHEMA = "interactive-runtime-manifest/v2"
 ADAPTERS = (*base.ADAPTER_FILES, "scripts/current_interactive_runtime.py",
             "scripts/pin_current_interactive.py", "scripts/serve_current_interactive_ui.py",
             "scripts/build_current_live_consumers.py", "START_DASHBOARD_LIVE.cmd",
-            "scripts/serve_saved_study_results.py", "scripts/pin_saved_study_viewer.py",
-            "configs/saved_study_viewer_v1.json", "START_RESULTS_DEEPSEEK.cmd",
+            "scripts/serve_saved_study_results.py", "scripts/export_benchmark_210_viewer.py",
+            "configs/evaluation/benchmark_210_v15_viewer_v2.json", "START_RESULTS_DEEPSEEK.cmd",
             "scripts/prepare_embedding.py", "scripts/verify_portable.py")
 PACKAGES = ("PyYAML", "sentence-transformers", "python-dotenv", "fastapi", "uvicorn", "pydantic", "httpx",
             "numpy", "torch", "transformers", "huggingface-hub", "scikit-learn", "scipy")

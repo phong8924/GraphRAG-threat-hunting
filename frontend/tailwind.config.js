@@ -2,22 +2,30 @@
 export default {
   content: [
     "./index.html",
+    "./experimental.html",
+    "./qa.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+      },
       colors: {
         soc: {
-          dark: '#0B0F19',
-          card: '#111827',
-          border: '#1F2937',
-          accent: '#06B6D4',
-          danger: '#EF4444',
-          warning: '#F59E0B',
-          success: '#10B981',
-          text: '#F3F4F6',
-          muted: '#9CA3AF',
+          dark: 'var(--bg-app)',
+          card: 'var(--bg-glass-card)',
+          subtle: 'var(--bg-subtle)',
+          input: 'var(--bg-input)',
+          border: 'var(--border-glass)',
+          accent: 'var(--accent-cyan)',
+          danger: 'var(--status-rose)',
+          warning: 'var(--status-amber)',
+          success: 'var(--status-emerald)',
+          text: 'var(--text-main)',
+          muted: 'var(--text-muted)',
         }
       }
     },

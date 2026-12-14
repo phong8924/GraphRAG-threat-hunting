@@ -1,0 +1,125 @@
+{
+  "schema_version": "benchmark-v15-public-evaluation/v1",
+  "answer_f1_scope": "actual_answer.direct_answer",
+  "averaging": "macro_per_question",
+  "no_response_answer_f1": 0,
+  "all_questions": {
+    "question_count": 210,
+    "pair_count": 420,
+    "response_count": 406,
+    "branches": {
+      "rag": {
+        "questions": 210,
+        "responses": 210,
+        "validator_passed": 164,
+        "validator_failed": 46,
+        "stopped_before_llm": 0,
+        "macro_answer_f1": 0.679047619047619
+      },
+      "graphrag": {
+        "questions": 210,
+        "responses": 196,
+        "validator_passed": 167,
+        "validator_failed": 29,
+        "stopped_before_llm": 14,
+        "macro_answer_f1": 0.7293650793650793
+      }
+    }
+  },
+  "paired_responses": {
+    "question_count": 196,
+    "higher_f1_counts": {
+      "rag": 8,
+      "graphrag": 45,
+      "tie": 143
+    },
+    "macro_answer_f1": {
+      "rag": 0.6673469387755102,
+      "graphrag": 0.7814625850340136
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "PS",
+      "scenario_name": "MSHTA–PowerShell",
+      "branch": "rag",
+      "questions": 70,
+      "responses": 70,
+      "validator_passed": 56,
+      "validator_failed": 14,
+      "stopped_before_llm": 0,
+      "macro_answer_f1": 0.6076190476190476
+    },
+    {
+      "scenario": "PS",
+      "scenario_name": "MSHTA–PowerShell",
+      "branch": "graphrag",
+      "questions": 70,
+      "responses": 70,
+      "validator_passed": 66,
+      "validator_failed": 4,
+      "stopped_before_llm": 0,
+      "macro_answer_f1": 0.7271428571428571
+    },
+    {
+      "scenario": "AUTH",
+      "scenario_name": "Password spraying / AD",
+      "branch": "rag",
+      "questions": 70,
+      "responses": 70,
+      "validator_passed": 62,
+      "validator_failed": 8,
+      "stopped_before_llm": 0,
+      "macro_answer_f1": 0.7714285714285715
+    },
+    {
+      "scenario": "AUTH",
+      "scenario_name": "Password spraying / AD",
+      "branch": "graphrag",
+      "questions": 70,
+      "responses": 56,
+      "validator_passed": 48,
+      "validator_failed": 8,
+      "stopped_before_llm": 14,
+      "macro_answer_f1": 0.6666666666666666
+    },
+    {
+      "scenario": "NET",
+      "scenario_name": "Regsvr32–C2",
+      "branch": "rag",
+      "questions": 70,
+      "responses": 70,
+      "validator_passed": 46,
+      "validator_failed": 24,
+      "stopped_before_llm": 0,
+      "macro_answer_f1": 0.6580952380952381
+    },
+    {
+      "scenario": "NET",
+      "scenario_name": "Regsvr32–C2",
+      "branch": "graphrag",
+      "questions": 70,
+      "responses": 70,
+      "validator_passed": 53,
+      "validator_failed": 17,
+      "stopped_before_llm": 0,
+      "macro_answer_f1": 0.7942857142857143
+    }
+  ],
+  "context_sample": {
+    "question_count": 21,
+    "pair_count": 42,
+    "branches": {
+      "rag": {
+        "question_count": 21,
+        "macro_claim_recall": 0.8095238095238095,
+        "macro_faithfulness": 0.9523809523809523
+      },
+      "graphrag": {
+        "question_count": 21,
+        "macro_claim_recall": 0.8809523809523809,
+        "macro_faithfulness": 0.9563492063492064
+      }
+    }
+  }
+}

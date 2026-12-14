@@ -1,0 +1,60 @@
+{
+  "branches": {
+    "graphrag": {
+      "actual_cost_unreported_attempts": 198,
+      "actual_cost_usd": null,
+      "answers_received": 196,
+      "api_errors": 0,
+      "errors_total": 29,
+      "estimate_unavailable_attempts": 2,
+      "estimated_cost_usd_peak_rate": null,
+      "estimated_cost_usd_peak_rate_known_sum": 2.99461729,
+      "finished_pairs": 210,
+      "http_attempts": 198,
+      "missing_pairs": 0,
+      "planned_pairs": 210,
+      "provider_reported_cost_known_sum_usd": null,
+      "refused_insufficient_evidence": 14,
+      "technical_errors": 0,
+      "token_usage": {
+        "completion_tokens": 181231,
+        "prompt_tokens": 11153661,
+        "total_tokens": 11334892
+      },
+      "unsettled_cost_usd": null,
+      "unsettled_http_attempts": 2,
+      "validation_failures": 29
+    },
+    "rag": {
+      "actual_cost_unreported_attempts": 211,
+      "actual_cost_usd": null,
+      "answers_received": 210,
+      "api_errors": 0,
+      "errors_total": 46,
+      "estimate_unavailable_attempts": 1,
+      "estimated_cost_usd_peak_rate": null,
+      "estimated_cost_usd_peak_rate_known_sum": 1.4921153,
+      "finished_pairs": 210,
+      "http_attempts": 211,
+      "missing_pairs": 0,
+      "planned_pairs": 210,
+      "provider_reported_cost_known_sum_usd": null,
+      "refused_insufficient_evidence": 0,
+      "technical_errors": 0,
+      "token_usage": {
+        "completion_tokens": 184454,
+        "prompt_tokens": 4709814,
+        "total_tokens": 4894268
+      },
+      "unsettled_cost_usd": null,
+      "unsettled_http_attempts": 0,
+      "validation_failures": 46
+    }
+  },
+  "completed_result_rows": 420,
+  "http_attempts": 409,
+  "planned_pairs": 420,
+  "run_id": "benchmark-210-evidence-20261130-v15",
+  "schema_version": "benchmark-210-live-summary/v1",
+  "stop_reason": "complete"
+}

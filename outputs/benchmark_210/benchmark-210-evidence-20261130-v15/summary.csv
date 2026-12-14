@@ -1,0 +1,3 @@
+branch,planned_pairs,finished_pairs,answers_received,refused_insufficient_evidence,api_errors,validation_failures,technical_errors,errors_total,missing_pairs,http_attempts,prompt_tokens,completion_tokens,total_tokens,actual_cost_usd,provider_reported_cost_known_sum_usd,actual_cost_unreported_attempts,estimated_cost_usd_peak_rate,estimated_cost_usd_peak_rate_known_sum,estimate_unavailable_attempts,unsettled_cost_usd,unsettled_http_attempts
+rag,210,210,210,0,0,46,0,46,0,211,4709814,184454,4894268,,,211,,1.4921153,1,,0
+graphrag,210,210,196,14,0,29,0,29,0,198,11153661,181231,11334892,,,198,,2.99461729,2,,2

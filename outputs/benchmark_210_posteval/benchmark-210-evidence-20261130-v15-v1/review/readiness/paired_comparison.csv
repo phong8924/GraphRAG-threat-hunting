@@ -1,0 +1,4 @@
+﻿cohort,branch,questions,responses,stops,validator_passed,validator_failed,answer_f1_n_applicable,answer_f1_n_scored_or_fixed,answer_f1_macro_mean,retrieved_context_claim_recall_n_applicable,retrieved_context_claim_recall_n_scored_or_fixed,retrieved_context_claim_recall_macro_mean,answer_faithfulness_n_applicable,answer_faithfulness_n_scored_or_fixed,answer_faithfulness_macro_mean
+paired_responded,rag,196,196,0,151,45,196,0,,196,0,,196,0,
+paired_responded,graphrag,196,196,0,167,29,196,0,,196,0,,196,0,
+paired_responded,graphrag_minus_rag,196,,,,,196,0,,196,0,,196,0,

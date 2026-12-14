@@ -1,0 +1,49 @@
+{
+  "collection_version": "19.1",
+  "manifest_sha256": "508b4f5773e790394765b891b6cf9064c7a4bda86b211d8386af7385ebd9ef53",
+  "schema_version": "offline-knowledge-resolution/v1",
+  "source_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "tag": "v19.1",
+  "techniques": [
+    {
+      "external_id": "T1110.003",
+      "modified": "2025-10-24T17:48:53.996Z",
+      "name": "Password Spraying",
+      "resolution": "active_object_resolved_not_telemetry_confirmation",
+      "status": "candidate",
+      "stix_id": "attack-pattern--692074ae-bb62-4a5e-a735-02cb6bde458c",
+      "url": "https://attack.mitre.org/techniques/T1110/003",
+      "version": "1.8"
+    },
+    {
+      "external_id": "T1558.003",
+      "modified": "2025-10-24T17:49:36.038Z",
+      "name": "Kerberoasting",
+      "resolution": "active_object_resolved_not_telemetry_confirmation",
+      "status": "candidate",
+      "stix_id": "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee",
+      "url": "https://attack.mitre.org/techniques/T1558/003",
+      "version": "1.3"
+    },
+    {
+      "external_id": "T1218.005",
+      "modified": "2026-05-12T15:12:00.676Z",
+      "name": "Mshta",
+      "resolution": "active_object_resolved_not_telemetry_confirmation",
+      "status": "candidate",
+      "stix_id": "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade",
+      "url": "https://attack.mitre.org/techniques/T1218/005",
+      "version": "3.0"
+    },
+    {
+      "external_id": "T1218.010",
+      "modified": "2026-05-12T15:12:00.709Z",
+      "name": "Regsvr32",
+      "resolution": "active_object_resolved_not_telemetry_confirmation",
+      "status": "candidate",
+      "stix_id": "attack-pattern--b97f1d35-4249-4486-a6b5-ee60ccf24fab",
+      "url": "https://attack.mitre.org/techniques/T1218/010",
+      "version": "3.0"
+    }
+  ]
+}

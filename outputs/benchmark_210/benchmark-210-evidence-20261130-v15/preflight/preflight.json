@@ -1,0 +1,284 @@
+{
+  "all_pairs_prepared_by_live_runner": true,
+  "bindings": {
+    "dependency_spec_sha256": "8ed5b9160e335ad71d809d33d422e88dc4fa7f25f5424b1a74fcba6a5793f929",
+    "environment": {
+      "PyYAML": "6.0.3",
+      "fastapi": "0.141.1",
+      "httpx": "0.28.1",
+      "huggingface-hub": "1.7.1",
+      "numpy": "2.3.4",
+      "pydantic": "2.12.5",
+      "python-dotenv": "1.2.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "sentence-transformers": "6.1.0",
+      "torch": "2.12.0",
+      "transformers": "5.17.0",
+      "uvicorn": "0.49.0"
+    },
+    "gate_policy_sha256": "2ecc9dab286ce4f41b43382f618cfe4ded9396bb9c22cc6ac179d76a5450e7b1",
+    "raw_logs": [
+      {
+        "bytes": 1673900,
+        "path": "data/raw/mordor/powershell/cmd_mshta_vbscript_execute_psh/cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json",
+        "sha256": "25aa24b5f631f19ac23f64db116c23e632295fb5f59040e966fa47e7758b2a32"
+      },
+      {
+        "bytes": 5349638,
+        "path": "data/raw/mordor/c2_network/empire_launcher_sct_regsvr32/empire_launcher_sct_regsvr32_2020-07-21232741.json",
+        "sha256": "8b619d07ad79713ae96234344c4ba9618eae7119c360ee008b5e0c2cfe4954d7"
+      },
+      {
+        "bytes": 39654430,
+        "path": "data/raw/mordor/burte_force/purplesharp_ad_playbook_II/purplesharp_ad_playbook_I_2020-10-22042947.json",
+        "sha256": "d86d22f0c02ab851564bb5e0c90c220e9df0319f5948bfc90dfa605b4511d4f0"
+      }
+    ],
+    "runtime_artifacts": {
+      "mshta-powershell": {
+        "corpus_path": {
+          "path": "outputs/integrated/20261112_live_v1/consumers/mshta-powershell/retrieval_corpus.json",
+          "sha256": "081a4cb129fa20fe9818e90979c6a323680989f508f1e64f006fe8dfed951692"
+        },
+        "graph_path": {
+          "path": "outputs/integrated/20261112_live_v1/consumers/mshta-powershell/knowledge_graph.json",
+          "sha256": "af1bc7c773b1df500aa0f88875c2a12f496e469cb3490c55e2e7071f91555280"
+        },
+        "gt_path": {
+          "path": "outputs/integrated/20261112_live_v1/consumers/mshta-powershell/scenario_ground_truth.json",
+          "sha256": "7492ac551d3ca6b3d0f9d752f864b951722e5dd1c0037ebeb95aac149195f4c3"
+        },
+        "index_path": {
+          "path": "outputs/integrated/20261112_live_v1/consumers/mshta-powershell/vector_index_e5.json",
+          "sha256": "e27f495ffe80e21018a5f4064347ede9ea262f79ac673cd7b23fee1aa5a4953d"
+        }
+      },
+      "purplesharp-ad": {
+        "corpus_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/purplesharp-ad/retrieval_corpus.json",
+          "sha256": "89285b6e0cab18fe9272c49b762105339db697959d462ae2838e38d5a44bd1ea"
+        },
+        "graph_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/purplesharp-ad/knowledge_graph.json",
+          "sha256": "8885e4fe312d5037a5aab4b15a6801bf19f29d57c2f22ab5dfae1d776e8e1658"
+        },
+        "gt_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/purplesharp-ad/scenario_ground_truth.json",
+          "sha256": "9ddd403d2778a5416f3e394b997c5fb1b65e2ec1cb50926960023d0f782e2997"
+        },
+        "index_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/purplesharp-ad/vector_index_e5.json",
+          "sha256": "307f7e7e27c992c8788c3f8f04e78e63f332620a202c80cb54e6d3afae64d5ff"
+        }
+      },
+      "regsvr32-c2": {
+        "corpus_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/regsvr32-c2/retrieval_corpus.json",
+          "sha256": "9ac6b1dbf6d2d6f792182f2257702ead87997063ad9fd69ec3d2ed1a240b73f8"
+        },
+        "graph_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/regsvr32-c2/knowledge_graph.json",
+          "sha256": "465237c489e92f599436b65ab8f1699978d5fbab832e56379191283a7fee3575"
+        },
+        "gt_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/regsvr32-c2/scenario_ground_truth.json",
+          "sha256": "ca034cbd2c158f6d4f97651da8556d1cba36e38a7d957a4fb8eafab27d2aa09c"
+        },
+        "index_path": {
+          "path": "outputs/integrated/20261102_cti_portable_v7/consumers/regsvr32-c2/vector_index_e5.json",
+          "sha256": "6c3931e077938d22f7037066abc1e6cdc5bcf05fa3d73baa3f3de9e0d3a34d90"
+        }
+      }
+    },
+    "runtime_artifacts_config_sha256": "5738afec8453f6c30962d9568ac401fd0a66c1b7f6cb44b93f912147d7d3c1a9",
+    "shared_code_sha256": {
+      "configs/evaluation/experimental_comparison.json": "ae5dfcec84610344a3e92ef57fb38a5277788cdf6d5cdd8c2c0e696e2f0edc29",
+      "scripts/evaluate_rag_graphrag.py": "529fdb2b5737baab4633138d929e3519aa981c18f64e99016be2e23f8dc88797",
+      "scripts/run_final_experiment.py": "8c462bfe88f4c26f3d474d4cbbcafd8483cb8a81cbf499c0c95c571214330a63",
+      "src/threat_hunting/__init__.py": "8226d03d5772e2bbd55bddbf6d1e1d88f6bab726a587bca4e283785fc609e5c4",
+      "src/threat_hunting/atomic_fs.py": "b5c24ad00df560bf8c8435d6deb96c007eb02ed7284007d51888e735324a12f0",
+      "src/threat_hunting/cti/__init__.py": "a0fa02f985133ef3d5a563f9a7f1f5ac3852ef07beb71b91b6e6ecb2c0b371fd",
+      "src/threat_hunting/cti/ingestion.py": "e799d35ae57d8ccbd0b14c5399feec7843e7e7166ec28d814210a4714d645f65",
+      "src/threat_hunting/discovery.py": "dd030232457b3daa166076d192e6d0c84937f1d2078427743e7e4f7067d54ebc",
+      "src/threat_hunting/evaluation/__init__.py": "a0fbbe17d673f35a61eadf65adf552dc9d6db483b463b506229b78df84736e43",
+      "src/threat_hunting/evaluation/calibration_config.py": "f871e996edfa1f85fa3a6feaa9111ea1e5ae9e65c91d5a639a11312a48b3df4e",
+      "src/threat_hunting/evaluation/calibration_schema.py": "fc071f2494f6914c373fc28844dfe4853c775923b6feed299e58fba9cb8eb107",
+      "src/threat_hunting/evaluation/diagnostics_schema.py": "453c6c4d8f34f81ec80e8e34bdc2488dd6b803cd13c45a9b01f873178b6b4a35",
+      "src/threat_hunting/evaluation/embedding_model_selection.py": "1cf38433abbabb317e3f3017460b2cf716430b589dd6cc74dbc6721564e00e9b",
+      "src/threat_hunting/evaluation/embedding_model_selection_schema.py": "9d96be62b869fa93240d410ef21af6cd694971300860634fefe89025f33b404b",
+      "src/threat_hunting/evaluation/embedding_retrieval_comparison.py": "c660e2573fda60cf5cb21f8c026c49c61a60cf0a2a970d39aa62fe6a85b7a707",
+      "src/threat_hunting/evaluation/embedding_retrieval_comparison_schema.py": "431844a7e85f280dc2422270bd969d117bc0aa2699e4be3984bf1ced21646391",
+      "src/threat_hunting/evaluation/embedding_retrieval_runner.py": "549368668465850df38a70cf6fa773fcc885b3062b788867a54f754e682988b3",
+      "src/threat_hunting/evaluation/evidence_contract.py": "13d5bd05d7dc84c94df28ae63eda6df3628d87ef3b43989183fd9b799044f35a",
+      "src/threat_hunting/evaluation/evidence_contract_v2.py": "641dce3d181fc268bf185c1dd4d32b460599a60a1381aa87b3bd98256b3ea25b",
+      "src/threat_hunting/evaluation/experimental_comparison.py": "d2e73b668b1a41baea6a4843a6581a4dbcd87e8dfb2a785c51d742961f135690",
+      "src/threat_hunting/evaluation/experimental_recovery.py": "76c47cfbb294e101d0ab7e09ff76f79c66d03d204427526a0319bf2f6cf3e30a",
+      "src/threat_hunting/evaluation/final_experiment.py": "0da1eede929369de900e16f685113e6411283c732c18cb12001df800dcd450b9",
+      "src/threat_hunting/evaluation/relevance_calibration.py": "d89126635205121565a2eab66346d4567abf84c73babd67d22d9d2565bd1ad0f",
+      "src/threat_hunting/evaluation/relevance_dataset.py": "33a07c4a5f3312096f4646e0c4f674ce80531ecf45b1634635306c4ac7a7281c",
+      "src/threat_hunting/evaluation/relevance_diagnostics.py": "a99866614ae176a43e476c6f72780ed5647853ca7fe2234f7eaa99b8f38fdb3e",
+      "src/threat_hunting/evaluation/retrieval_judgments.py": "1d3327612c7171bbd0d4e24d0e50c655e26efa78470be01bd7b822372a0cc30c",
+      "src/threat_hunting/evaluation/review_package.py": "3244f91d687775d7e8c0a6e97961e569397b28bdf2ed427cfa20b7b15b54f300",
+      "src/threat_hunting/evaluation/two_stage_calibration.py": "4a55341fc8b07d715d958aa7a370471fd70ea3c8afde45f1f33f1d57b6e2c5df",
+      "src/threat_hunting/evaluation/two_stage_review.py": "11e545435e165ddf6b0b368b95a23559b4752dddde57e071aafa9370d4342084",
+      "src/threat_hunting/evidence/__init__.py": "71e67672e1262f9550a6f5b20d785e95de41ffe6b0cb24fe316bb7d37158cdb8",
+      "src/threat_hunting/evidence/authentication.py": "f3a38f1f9129ba8e39bf2f0f76d74035f186bd4af3fea7d3ba7106a526f0c7fc",
+      "src/threat_hunting/evidence/integrated.py": "8ff1f6a40e88de5533d829d73c9a554f0f489c0106c899bb1e1d0b1860b7bc74",
+      "src/threat_hunting/evidence/mshta_powershell.py": "7b78d892770c1880c600bc53fd490b200749633d9057bfc1589a6749124ee14d",
+      "src/threat_hunting/evidence/pcap_inventory.py": "3863684324a737f63116dd3cf9e642d55dcf67a54a3c955996f83c835a7560b4",
+      "src/threat_hunting/evidence/process_network.py": "38545217a475394511f5e2d353b9e235b28f25e7983b412cceea550ae96762d9",
+      "src/threat_hunting/evidence/purplesharp_ad.py": "c28122a99ba17a98f0b886980ed1606894dceaca3e5d02572b647c388a5882a6",
+      "src/threat_hunting/evidence/regsvr32_c2.py": "20631e06e925af5c1763e4cd291ca11be38d39e7979867607743113364a5c1e2",
+      "src/threat_hunting/evidence/schema.py": "3c45df6011102df2080769d1ff999320761b9afdb022cd0624eed6d745a0e828",
+      "src/threat_hunting/evidence/slice_provenance.py": "2570a8531faff3e71528fe4d7fa40f84591ff69612cd9a50f8d81ba01406b428",
+      "src/threat_hunting/graph/__init__.py": "2d8f834ed850574a2fcf567247eb247fb1547224b6e208a198a915c5e072eae7",
+      "src/threat_hunting/graph/builder.py": "afb5947e6623230978e772d09171e91b1d9d4617a9421e2987a06a871471d6b4",
+      "src/threat_hunting/graph/schema.py": "c711c77a3cef757ccc4a75f526e0b6508ce262e69c0655eefd7423598bbcd3a3",
+      "src/threat_hunting/graph/traversal.py": "0623ac79b8e2462cf3e92fd600b2bb71578db33f51a55b215288956619460bf8",
+      "src/threat_hunting/graphrag/__init__.py": "226a4fbf1ef54e3e43160aa86bab22208983711c4943f790cd65e604fe8a111c",
+      "src/threat_hunting/graphrag/gate_signals.py": "b17750c158c399d9b1441c39204c208476927636a83f257b6c4d6b7484439272",
+      "src/threat_hunting/graphrag/orchestrator.py": "733e3aa7505df89777cb90b2655d7abd707ff3cef40a6407f0a059be27b69a67",
+      "src/threat_hunting/graphrag/query_context.py": "2e4e8e312e6f31b0088b91b464924a2104f54ef2b282bd4ac7d321527f904789",
+      "src/threat_hunting/graphrag/query_context_v2.py": "940ccfadac127ddbba3b9e7865d7b8d54280bb136fd486cfddbabb11fa9c4e54",
+      "src/threat_hunting/graphrag/query_gate.py": "c5834cdca7c81885b679ad0fffd7011f158da5db4eb431cfac34e1cd9933a709",
+      "src/threat_hunting/graphrag/query_policy.py": "f9bcdc030a46bc5da19b4ed19b8d661e9f9a2e2c8a7366347021bfb5661e1cf0",
+      "src/threat_hunting/graphrag/query_requirements.py": "39459905e44a0b1d4de725b2b17dc6b25df596d1d52025109a5c80b555e5c97a",
+      "src/threat_hunting/graphrag/query_requirements_v2.py": "8153e66126e85896e0b6f68f08b6a3dad1086f64c3db0647216eb87da798b65e",
+      "src/threat_hunting/graphrag/query_scope.py": "42484eb1e5659b278802a972c8e6f4338c739efd09279c8b63e4a944bee66115",
+      "src/threat_hunting/graphrag/query_support.py": "020564555df7aff4d45970f427353277813ca9458fc8ca0ab96e93e2472e0ffc",
+      "src/threat_hunting/graphrag/query_support_v2.py": "0e6ee4bc67cdf160072f6bb9c0bdffee81eeee92f9335120ebe6d3417a910d69",
+      "src/threat_hunting/graphrag/relevance.py": "400b46505a0e0c855fcc3a7fc98dfcefa246c55e1e077b1fd42fb9bf00c429dd",
+      "src/threat_hunting/graphrag/seed_mapping.py": "3e677a7d5820942246c5d17420f0642b4ebd816e6c1ab314ce08178624128a6e",
+      "src/threat_hunting/graphrag/two_stage_gate.py": "3ef2af319061c254d4cb14bdd113b4222cda39ab59d49f8bb0c6a3ec94e38eac",
+      "src/threat_hunting/ground_truth/__init__.py": "4de85156d968f1f0312ad6df8d4cd2350e2c5c2aee2d1a65885c11aecec40db6",
+      "src/threat_hunting/ground_truth/approval.py": "bc19eff75d09a9d0d9a9203a3bbec6ca889915f9e7ebafdbf56e506e8b078917",
+      "src/threat_hunting/ground_truth/approval_update.py": "e5821e7dc58ed4dbd35e66d54c3225d2df43b74379515895a49669bceb3f9c65",
+      "src/threat_hunting/ground_truth/builder.py": "04f838bd4e655763921f63d90c58409ca1525fda1f7265178a7f64ed3c7109d9",
+      "src/threat_hunting/ground_truth/review_artifacts.py": "8d0574a03f434707e9e3623c6febf42277f58f9b9d618ce6de138bb58faaa414",
+      "src/threat_hunting/ground_truth/schema.py": "9ec8742bfd28a7ad567331f69570f69686d9829b23404008af9c2a8a7fa0d48c",
+      "src/threat_hunting/llm/__init__.py": "3024d1a423ad84c44f958becd39a2daffbe70cc2942cb8c5313c8d655b8ec336",
+      "src/threat_hunting/llm/auth_binding.py": "16399a42be5739eb7cb21d7c43e978f5543677163fa6c8632d62e2fb66902cd9",
+      "src/threat_hunting/llm/client.py": "8466096613d4ba8ca86d46a1df1f81d976a5654c4a0e10e05420ea62c900be94",
+      "src/threat_hunting/llm/config.py": "d77fcd6acec4615fa826ade302fb6c0f31e893dd3a46eeb7902007bf7742ea11",
+      "src/threat_hunting/llm/error_diagnostics.py": "be7debfa6bad319fc1b65771b64b652e358b56e9d47e69dba30401455d9a538d",
+      "src/threat_hunting/llm/generation_contract.py": "753599876f611a31c20d85ba7fd1e96fe24c36d1807cbbcae39e3edb53e5a4f0",
+      "src/threat_hunting/llm/generation_contract_v3.py": "0dd68357f6a688903d92976b5fed88aca919d923d73de4f88b8b8cbdc1bf73e7",
+      "src/threat_hunting/llm/guardrail.py": "cac9ddb5a9b86e083aae712728f52cb6985c643791c2a2d00f0272f13f3891b9",
+      "src/threat_hunting/llm/predicate_negation.py": "d164d59c9e44e5569b19944a2e7e0e4f6a581325bfe3b663dece12b2b10df7b3",
+      "src/threat_hunting/llm/prompt.py": "429480a317a2f4c50f6fd35d9f11cbeb35f30673ff469386f5fb3896e89db36b",
+      "src/threat_hunting/llm/schema.py": "7527233204fffec28366efbcee5c0fce043b4b0295837ee38a4ed2f7dbf0e05b",
+      "src/threat_hunting/mitre/__init__.py": "835600633438435795eb9cb9b71fe5755408df24ca5413c12acab79ec3eea32e",
+      "src/threat_hunting/mitre/loader.py": "22be852bcf46cb410a3736cdae752c1053f386f542d61d3cc686237c9394e916",
+      "src/threat_hunting/mitre/resolver.py": "48c9b162fa3176edc781e76f059cfe577487771446bf3bc1a8343083aa7b0c4e",
+      "src/threat_hunting/mordor/__init__.py": "4ee235c8b37d934ab20b4dd33ec13511e4aef052331c7733c066e1ba496ff478",
+      "src/threat_hunting/mordor/format_detection.py": "e0bff891394cd72ae3a3f1029332a3e3d7cb503a79bd8e47befb68e3373242cf",
+      "src/threat_hunting/mordor/inspection.py": "ba7bcd21f434feef88285f8de1987917a774ddfeae0f6d5fa3bc03f14c03ec7d",
+      "src/threat_hunting/mordor/parser.py": "1e3ae25bd997f11589132e42a934b8a4c3d34c07f8fa3bddb968074ef002254e",
+      "src/threat_hunting/normalization_reporting.py": "e9290117077dc4f95dde8c3574b7710ea651ba08f11bf7bb90abd0083802600d",
+      "src/threat_hunting/normalization_writer.py": "0f44d1c62048500e52f29ab6ae40de68813ba67a74a80c2f9cad135d61919c66",
+      "src/threat_hunting/normalizer.py": "bb4dc88fdae2607b4ac3b3958a875c331bd282ca62dc5e550ccb10a41e099973",
+      "src/threat_hunting/reporting.py": "95c139918008978cdb703af88737649351f0fe73b5f5c64416e21e00ae22f82a",
+      "src/threat_hunting/retrieval/__init__.py": "bbda12a1bd4e6f5ba91980e9a8365b3b275606f9623e4e66911143a57f04d94a",
+      "src/threat_hunting/retrieval/builder.py": "5c3a8d5e536b01a96fbfb6410089ac41aaeb6130309186c7e1857e6df0fc32ff",
+      "src/threat_hunting/retrieval/context_packing.py": "acae7ed965eee34c04776402e28a252387d7deab45989e9a0df02b50a82fc16b",
+      "src/threat_hunting/retrieval/embedding_backend.py": "9a42d5bda47434a4d016da65cd33a8fbfcb7d6e2a1b31a89ab62aedf721798a7",
+      "src/threat_hunting/retrieval/hybrid.py": "1f1ac3c7a31d7d47865fc157c8a4a8f091a1067a134a37e37f19c9859764de15",
+      "src/threat_hunting/retrieval/lexical.py": "1a7f030d548ef930133721d4fa1f8e93a9955c0dcab7b169037925f4da2c33e4",
+      "src/threat_hunting/retrieval/reproducibility.py": "2a003843f1efe135e06891d8c2e62e4cd23e96ba3fc383abf933a62ee66694a3",
+      "src/threat_hunting/retrieval/schema.py": "1440a286f10d71e14c360e129fe279650df3c25569311a4cdba9a2f16f5b44cf",
+      "src/threat_hunting/retrieval/vector_builder.py": "e42c3a82f84b6d7e38d9c8175b4e9feb0cd49db6282c011504e7c34787615a30",
+      "src/threat_hunting/retrieval/vector_schema.py": "a3907b467077b4d1933f99ef8c2173339a024eb6f9b91bffeffca32694eb7bb9",
+      "src/threat_hunting/retrieval/vector_search.py": "178be064ca505ef23e03a5c55373e1daff00b5a4732f1e2a5aa1408732c80314",
+      "src/threat_hunting/run_spec.py": "721e0ff290632d155ca1ceafaec5ba017a6ebe0e0ad11e5b00b4af545871e17c",
+      "src/threat_hunting/schemas/__init__.py": "a15dc197e93ee15b3fa258243e764d90679993a576ec08f4c34cab98cad1872a",
+      "src/threat_hunting/schemas/canonical_event.py": "5186956cbdc8b9d0f800137b734cc9c2d4be9e805b9cb15f4e570d29e6afdad6",
+      "src/threat_hunting/schemas/canonical_mapping.py": "970139908f3d0e4c052b468bc6a49e3b8e5edb1964cb2aa5b1188e31227da042",
+      "src/threat_hunting/server/__init__.py": "a6324c5ff355bcf48bde184573558ce758aaee278a20c00fe6c37e47a3bc8444",
+      "src/threat_hunting/server/app.py": "3a838c19addeec723e03e292c13f4f242cb0c8b72651294e756a73902262d70c",
+      "src/threat_hunting/server/experimental.py": "4503287871a2e11100ac8a082af13b16586af87000ab6e27f800698bfa68872a",
+      "src/threat_hunting/server/models.py": "d0630b5a7f1ec5f4d4c22f095d1c1410ee9f719537292c8c46c32308594848e5",
+      "src/threat_hunting/server/replay.py": "9b4dbe0d4cef90bcb53b7058271a17eac33312d1714c78f5ae13116312df65fe",
+      "src/threat_hunting/sigma/__init__.py": "9e38d71b33e3b0d77016042bedeb0202ac39cbad321575c4af368ee6e806e7ff",
+      "src/threat_hunting/sigma/evaluator.py": "20117826d9668219911276b6f8156374e2d2a5ec4d484cb9b7b9588d7cdd6279",
+      "src/threat_hunting/sigma/loader.py": "9636eb4ec404b36665bd631a9c8790551465ce64e1c3ad9e8087a6cf36073b94",
+      "src/threat_hunting/sigma/process_offline.py": "aef97cbedef43edc51091c5d424b6695146c42420c42f800bd440a549342a3f7",
+      "src/threat_hunting/sigma/review.py": "cde623d573a6370ce4970202e87eebade2feba11593df022f6f745810ec5330e",
+      "src/threat_hunting/sigma/security_offline.py": "15b090941b3a950de1c97f5de51496f3c075d3ce5c184c1835e44ef597271390"
+    },
+    "source_config": "configs/interactive/dashboard_live_v12.json",
+    "source_config_sha256": "c8b8ca5efab0e69131699062fc91042320b83b3ddce3212ef82621655ea134ac",
+    "source_interactive_generation_preflight_certified": false,
+    "source_interactive_manifest_is_batch_execution_dependency": true,
+    "source_manifest": "configs/interactive/runtime_manifest_live_v11.json",
+    "source_manifest_sha256": "3807dd025cf20f482a8dba5f7c9992bb05dd2362982303a8647552e31e02f4f6",
+    "v20_release_registry_consulted": false
+  },
+  "config_sha256": "3e822c3b28449507fadf96f584c6646bd3d6ddb984b2ae2e6dc1c74c616451a7",
+  "created_utc": "2026-11-30T08:48:33.989517+00:00",
+  "current_machine_model_matches_manifest": false,
+  "eligible_pairs": 406,
+  "errors": [],
+  "evidence_contract_storage": "hash_receipt_only; full projection and messages remained in memory",
+  "expected_pair_set_matches": true,
+  "model": {
+    "automatic_retry": false,
+    "base_url": "https://api.deepseek.com",
+    "max_tokens": 16384,
+    "maximum_http_attempts_per_generation": 1,
+    "model_name": "deepseek-flash",
+    "provider": "generic_openai",
+    "temperature": 0.0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "timeout_seconds": 180.0,
+    "validator_policy": {
+      "authentication_binding": "supplied event/provider/field/value/reference; no dataset value whitelist",
+      "checks": [
+        "numeric_duration_expression",
+        "unrequested_network_topic",
+        "auth_status_event_binding",
+        "auth_status_views_merged"
+      ],
+      "clause_split": "sentence|contrast|subject-comma|independent-and-va",
+      "lookahead_bounds": [
+        1,
+        400
+      ],
+      "lookbehind_bounds": [
+        1,
+        400
+      ],
+      "negation_binding": "topic-specific evidential/use predicate; unrelated negators do not govern the topic",
+      "negation_scope": "clause-local",
+      "network_lookahead": 80,
+      "network_lookbehind": 120,
+      "policy_id": "source-meaning-validator/v3.2",
+      "source_contract": "source-meaning/v2/v3",
+      "unverified_scope": "all prose outside the finite EN/VI predicate and Status/SubStatus grammar"
+    }
+  },
+  "model_settings_source": "pinned_source_manifest_for_offline_preflight",
+  "pin_sha256": "35a8c2586e546b6283828a8dbde940d665fe2ec51bf9eebc5159b330beab4ef2",
+  "planned_pairs": 420,
+  "projected_initial_api_requests": 406,
+  "projected_maximum_api_attempts_with_retries": 1218,
+  "provider_http_attempts": 0,
+  "question_sha256": "c36a4f3eeaacf77c81aaa73918dd427c79c16dd95dac51d64c1664dc20664036",
+  "run_id": "benchmark-210-evidence-20261130-v15",
+  "runtime_errors": 0,
+  "schema_version": "benchmark-210-live-preflight/v1",
+  "status": "passed",
+  "system_refusals": 14,
+  "unique_pairs": 420,
+  "v20_preflight_or_release_pin_used": false,
+  "validator_smoke": {
+    "branch": "rag",
+    "provider_http_attempts": 0,
+    "question_id": "PS-001",
+    "scope": "isolated_mock_validator_only",
+    "status": "passed",
+    "validation_status": "passed"
+  }
+}

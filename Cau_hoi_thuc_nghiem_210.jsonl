@@ -1,0 +1,210 @@
+{"question_id":"PS-001","scenario_id":"mshta-powershell","question":"Trong bản ghi Sysmon tạo mshta.exe trên WORKSTATION5, tiến trình cha có tên và PID nào?"}
+{"question_id":"PS-002","scenario_id":"mshta-powershell","question":"Để phân biệt phiên bản mshta.exe này khi PID bị dùng lại, cần lấy trường nào và giá trị cụ thể nào ở Sysmon?"}
+{"question_id":"PS-003","scenario_id":"mshta-powershell","question":"PID thập phân của tiến trình chạy truy vấn dịch vụ Sysmon trên WORKSTATION5 là bao nhiêu?"}
+{"question_id":"PS-004","scenario_id":"mshta-powershell","question":"Tài khoản nào được ghi trực tiếp ở trường User khi PowerShell khởi chạy?"}
+{"question_id":"PS-005","scenario_id":"mshta-powershell","question":"Log tạo mshta.exe ghi nhận mức toàn vẹn của tiến trình là gì?"}
+{"question_id":"PS-006","scenario_id":"mshta-powershell","question":"Phiên Terminal Services nào được gắn với tiến trình PowerShell trong sự kiện tạo tiến trình?"}
+{"question_id":"PS-007","scenario_id":"mshta-powershell","question":"Thư mục làm việc của PowerShell lúc khởi tạo trên WORKSTATION5 là gì?"}
+{"question_id":"PS-008","scenario_id":"mshta-powershell","question":"Trong bản ghi Security tạo mshta.exe, NewProcessId được ghi ở dạng gốc nào?"}
+{"question_id":"PS-009","scenario_id":"mshta-powershell","question":"Dòng lệnh được ghi khi PowerShell khởi tạo đang truy vấn dịch vụ nào?"}
+{"question_id":"PS-010","scenario_id":"mshta-powershell","question":"Tham số nào trong dòng lệnh cho biết PowerShell được yêu cầu giữ phiên mở?"}
+{"question_id":"PS-011","scenario_id":"mshta-powershell","question":"Dấu TimeCreated của Sysmon lúc mshta.exe được tạo trên WORKSTATION5 là lúc nào?"}
+{"question_id":"PS-012","scenario_id":"mshta-powershell","question":"Nguồn Security ghi thời điểm tạo PowerShell lúc nào theo UTC?"}
+{"question_id":"PS-013","scenario_id":"mshta-powershell","question":"Tiến trình conhost.exe phát sinh sau PowerShell có PID thập phân nào?"}
+{"question_id":"PS-014","scenario_id":"mshta-powershell","question":"Sysmon ghi nhận mshta.exe kết thúc bằng Event ID nào?"}
+{"question_id":"PS-015","scenario_id":"mshta-powershell","question":"Sự kiện xóa nhật ký trong kênh Security được ghi với mã nào và trên máy nào?"}
+{"question_id":"PS-016","scenario_id":"mshta-powershell","question":"Tiến trình nào ghi tệp Prefetch mang tên MSHTA trong lần thu thập này?"}
+{"question_id":"PS-017","scenario_id":"mshta-powershell","question":"Bản ghi xóa tệp thử chính sách PowerShell có đuôi .ps1 chỉ ra tiến trình nào?"}
+{"question_id":"PS-018","scenario_id":"mshta-powershell","question":"Trong phạm vi điều tra cốt lõi, hai loại nhật ký nào quan sát việc tạo tiến trình?"}
+{"question_id":"PS-019","scenario_id":"mshta-powershell","question":"Nếu bắt đầu từ cmd.exe và theo đúng hai cạnh tạo tiến trình, đường đi qua các PID nào?"}
+{"question_id":"PS-020","scenario_id":"mshta-powershell","question":"Vì sao 0x2ae4 ở Security và 10980 ở Sysmon có thể xác định cùng tiến trình trong lần tạo MSHTA?"}
+{"question_id":"PS-021","scenario_id":"mshta-powershell","question":"Hai bản ghi tạo PowerShell có chênh nhau bao nhiêu theo TimeCreated của hai nhà cung cấp?"}
+{"question_id":"PS-022","scenario_id":"mshta-powershell","question":"Khoảng cách TimeCreated giữa hai nguồn khi ghi nhận mshta.exe là bao nhiêu?"}
+{"question_id":"PS-023","scenario_id":"mshta-powershell","question":"Riêng trên kênh Security, hai lần tạo tiến trình chính cách nhau bao lâu?"}
+{"question_id":"PS-024","scenario_id":"mshta-powershell","question":"Trường GUID nào nối trực tiếp bản ghi tạo MSHTA với bản ghi tạo PowerShell con?"}
+{"question_id":"PS-025","scenario_id":"mshta-powershell","question":"Từ bản ghi tạo conhost.exe, hãy lần ngược hai thế hệ tổ tiên và ghi PID tương ứng."}
+{"question_id":"PS-026","scenario_id":"mshta-powershell","question":"Hai nguồn có ghi việc tạo conhost.exe thành hai tiến trình độc lập không? Hãy kiểm tra qua PID và tiến trình cha."}
+{"question_id":"PS-027","scenario_id":"mshta-powershell","question":"Có thể nối bản ghi khởi tạo và bản ghi kết thúc mshta.exe bằng định danh nào trên cùng máy?"}
+{"question_id":"PS-028","scenario_id":"mshta-powershell","question":"Theo TimeCreated, PowerShell đã khởi chạy trước hay sau khi MSHTA kết thúc? Chênh bao nhiêu?"}
+{"question_id":"PS-029","scenario_id":"mshta-powershell","question":"Sự kiện nào cho thấy tệp thử chính sách đuôi .ps1 được tạo rồi xóa bởi cùng một tiến trình?"}
+{"question_id":"PS-030","scenario_id":"mshta-powershell","question":"Tính theo UtcTime của Sysmon, tệp thử chính sách đuôi .psm1 tồn tại bao lâu giữa lần tạo và xóa ghi nhận được?"}
+{"question_id":"PS-031","scenario_id":"mshta-powershell","question":"Trong các tệp PowerShell tạo ở CustomDestinations, tệp nào cũng có sự kiện xóa ngay sau đó?"}
+{"question_id":"PS-032","scenario_id":"mshta-powershell","question":"Có thể gán sự kiện ghi tệp Prefetch cho chính tiến trình mshta.exe vừa khởi tạo không? Hãy đối chiếu PID."}
+{"question_id":"PS-033","scenario_id":"mshta-powershell","question":"Theo TimeCreated, sự kiện Security 1102 nằm trước hay sau sự kiện tạo MSHTA trên cùng kênh?"}
+{"question_id":"PS-034","scenario_id":"mshta-powershell","question":"Nếu mở rộng từ hai quan hệ cốt lõi ra toàn bộ sự kiện 4688 và Sysmon 1 trong tệp, có thêm quan hệ nào?"}
+{"question_id":"PS-035","scenario_id":"mshta-powershell","question":"Hai lần tạo chính có giữ nguyên thứ tự khi xem riêng TimeCreated và riêng UtcTime của Sysmon không?"}
+{"question_id":"PS-036","scenario_id":"mshta-powershell","question":"Tài khoản và LogonId ở hai lần tạo MSHTA và PowerShell có trùng nhau không?"}
+{"question_id":"PS-037","scenario_id":"mshta-powershell","question":"Ngoài PID, căn cứ nào ở bản ghi conhost nối được nó với đúng phiên bản powershell.exe vừa tạo?"}
+{"question_id":"PS-038","scenario_id":"mshta-powershell","question":"Nếu chỉ dùng UtcTime trên Sysmon, khoảng ghi nhận từ khi mshta.exe khởi tạo tới lúc kết thúc là bao nhiêu?"}
+{"question_id":"PS-039","scenario_id":"mshta-powershell","question":"Đọc tệp theo số dòng có làm các sự kiện System 104 trông như xảy ra muộn hơn cả chuỗi chính không? Đối chiếu TimeCreated với lúc tạo MSHTA."}
+{"question_id":"PS-040","scenario_id":"mshta-powershell","question":"Nếu áp dụng khuyến nghị của Red Canary về thu thập quan hệ tiến trình, tên tiến trình nào bổ sung được khi lần thêm một thế hệ từ cha của powershell.exe trên WORKSTATION5?"}
+{"question_id":"PS-041","scenario_id":"mshta-powershell","question":"Luật Sigma nào gắn với cạnh MSHTA tạo PowerShell và phải kiểm tra những vai trò tiến trình nào?"}
+{"question_id":"PS-042","scenario_id":"mshta-powershell","question":"Kết quả Sigma nào gắn với sự kiện khởi chạy mshta.exe từ cmd.exe trong hồ sơ đánh giá?"}
+{"question_id":"PS-043","scenario_id":"mshta-powershell","question":"Khi chuyển hai kết quả Sigma sang biên bản thẩm tra, trường dữ liệu nào được cả hai kết quả ghi là chưa ánh xạ?"}
+{"question_id":"PS-044","scenario_id":"mshta-powershell","question":"Bằng chứng cục bộ nào khiến kỹ thuật Mshta trong ATT&CK có cơ sở để đưa vào danh sách xem xét?"}
+{"question_id":"PS-045","scenario_id":"mshta-powershell","question":"Một thẻ luật gợi ý JavaScript. Ngôn ngữ nào thực sự xuất hiện trong dòng lệnh đang xét và điều đó ảnh hưởng gì tới T1059.007?"}
+{"question_id":"PS-046","scenario_id":"mshta-powershell","question":"Khi lập bảng ánh xạ, T1140 cần được xếp ở trạng thái nào trong hai nhóm bằng chứng đã duyệt?"}
+{"question_id":"PS-047","scenario_id":"mshta-powershell","question":"Trong nhận định của Red Canary về tiến trình con của MSHTA, ví dụ nào có bản ghi cục bộ tương ứng?"}
+{"question_id":"PS-048","scenario_id":"mshta-powershell","question":"Red Canary cũng đề cập cmd.exe như một tiến trình con có thể gặp. Trong chuỗi chính của tệp này, cmd.exe đứng ở phía nào của mshta.exe?"}
+{"question_id":"PS-049","scenario_id":"mshta-powershell","question":"Ngoài quan hệ cha–con, loại dữ liệu nào Red Canary khuyên thu cùng và giúp xác định mục đích truy vấn dịch vụ ở đây?"}
+{"question_id":"PS-050","scenario_id":"mshta-powershell","question":"Nếu chỉ đối chiếu cặp ParentImage và Image ở sự kiện PowerShell, cặp giá trị nào thỏa nhánh điều kiện tên ảnh của luật con đáng ngờ?"}
+{"question_id":"PS-051","scenario_id":"mshta-powershell","question":"Khi kiểm tra OriginalFileName ở tệp Sysmon gốc cho tiến trình con, giá trị nào có thể đối chiếu với luật dù bộ ánh xạ báo thiếu?"}
+{"question_id":"PS-052","scenario_id":"mshta-powershell","question":"Khi viết nhận xét về dấu hiệu MSHTA sinh PowerShell, phần nào thuộc lời nhà xuất bản và phần nào là kết luận riêng cho máy này?"}
+{"question_id":"PS-053","scenario_id":"mshta-powershell","question":"Trong phiếu rà soát T1218.005, trạng thái hỗ trợ bằng chứng và trạng thái duyệt của con người được ghi thế nào?"}
+{"question_id":"PS-054","scenario_id":"mshta-powershell","question":"Muốn kiểm tra độc lập hai phát hiện Sigma của kịch bản, cần mở hai cặp dòng nào tương ứng với từng luật?"}
+{"question_id":"PS-055","scenario_id":"mshta-powershell","question":"Nhận xét “khởi tạo tiến trình chưa cho biết trạng thái dịch vụ” nên được dẫn như kết luận từ đâu khi đối chiếu Red Canary?"}
+{"question_id":"PS-056","scenario_id":"mshta-powershell","question":"Hai nhận định “lệnh quan sát không hỗ trợ” và “chưa đánh giá” ứng với hai kỹ thuật nào trong hồ sơ này?"}
+{"question_id":"PS-057","scenario_id":"mshta-powershell","question":"Với truy vấn dịch vụ trong tiến trình PowerShell, có thể ghi gì về tên dịch vụ và trạng thái đang chạy của nó?"}
+{"question_id":"PS-058","scenario_id":"mshta-powershell","question":"Mã trả về của lệnh truy vấn dịch vụ là bao nhiêu theo hai bản ghi tạo PowerShell?"}
+{"question_id":"PS-059","scenario_id":"mshta-powershell","question":"Có thể thiết lập chắc chắn múi giờ của máy chỉ từ chênh lệch TimeCreated và UtcTime trong hai bản ghi Sysmon không?"}
+{"question_id":"PS-060","scenario_id":"mshta-powershell","question":"Thông tin xóa log và sự xuất hiện mshta.exe có đủ để gán việc xóa log cho tiến trình này không?"}
+{"question_id":"PS-061","scenario_id":"mshta-powershell","question":"Tệp tạm liên quan tới PowerShell bị xóa có phải là bằng chứng đủ để kết luận phá hoại dữ liệu người dùng không? Phần nào xác minh được?"}
+{"question_id":"PS-062","scenario_id":"mshta-powershell","question":"Có thể nêu tên chiến dịch hoặc nhóm đứng sau WORKSTATION5 chỉ nhờ mẫu MSHTA trong báo cáo Red Canary không?"}
+{"question_id":"PS-063","scenario_id":"mshta-powershell","question":"Bản ghi tạo PowerShell cho biết chính xác văn bản nào đã xuất hiện trên màn hình người dùng không?"}
+{"question_id":"PS-064","scenario_id":"mshta-powershell","question":"Khi chỉ xem hai nhóm bằng chứng cốt lõi, có thể loại conhost.exe khỏi toàn bộ tệp không?"}
+{"question_id":"PS-065","scenario_id":"mshta-powershell","question":"Bản ghi tạo tệp Prefetch có chứng minh người dùng đã chủ động nhấp mở MSHTA không?"}
+{"question_id":"PS-066","scenario_id":"mshta-powershell","question":"Từ tên tài khoản ghi cho hai tiến trình, có thể xác định người thật nào đang ngồi trước máy hay không?"}
+{"question_id":"PS-067","scenario_id":"mshta-powershell","question":"Hiệu hai mốc ghi nhận tạo tiến trình có đo được thời gian CPU mà PowerShell tiêu thụ không?"}
+{"question_id":"PS-068","scenario_id":"mshta-powershell","question":"Quan hệ MSHTA sinh PowerShell có đủ để xác nhận máy đã tải thành công nội dung từ một máy chủ bên ngoài không?"}
+{"question_id":"PS-069","scenario_id":"mshta-powershell","question":"Khi MSHTA chấm dứt, có thể đồng thời ghi PowerShell đã chấm dứt theo bản ghi đó không?"}
+{"question_id":"PS-070","scenario_id":"mshta-powershell","question":"Khi lập danh mục hiện vật, trường Hashes ở sự kiện tạo MSHTA có cung cấp sẵn SHA-256 của đoạn VBScript nội tuyến không? Hash trong bản ghi thuộc đối tượng nào?"}
+{"question_id":"AUTH-001","scenario_id":"purplesharp-ad","question":"Trong sự kiện 4625 đầu tiên của cụm thất bại, tài khoản thực hiện yêu cầu và tài khoản đích là ai?"}
+{"question_id":"AUTH-002","scenario_id":"purplesharp-ad","question":"Những bản ghi xác thực thất bại tại máy trạm có LogonType nào?"}
+{"question_id":"AUTH-003","scenario_id":"purplesharp-ad","question":"Chương trình nào được ghi ở trường tiến trình gọi trong sự kiện 4625 của lrodriguez?"}
+{"question_id":"AUTH-004","scenario_id":"purplesharp-ad","question":"Nhật ký 4776 của cụm thất bại được ghi trên máy nào và trường nào nêu máy trạm nguồn?"}
+{"question_id":"AUTH-005","scenario_id":"purplesharp-ad","question":"Trạng thái tổng quát và trạng thái chi tiết của nhóm 4625 được ghi ra sao?"}
+{"question_id":"AUTH-006","scenario_id":"purplesharp-ad","question":"Liệt kê các tài khoản đích khác nhau trong cụm lỗi 4625."}
+{"question_id":"AUTH-007","scenario_id":"purplesharp-ad","question":"Trong yêu cầu vé RC4 cho sysmonsvc, danh tính yêu cầu vé và tên dịch vụ nằm ở hai trường nào?"}
+{"question_id":"AUTH-008","scenario_id":"purplesharp-ad","question":"Địa chỉ khách xuất hiện trong các yêu cầu vé RC4 của pgustavo có dạng gốc nào?"}
+{"question_id":"AUTH-009","scenario_id":"purplesharp-ad","question":"Có bao nhiêu yêu cầu vé dịch vụ 4769 trên bộ PurpleSharp, và DC nào ghi chúng?"}
+{"question_id":"AUTH-010","scenario_id":"purplesharp-ad","question":"Trong bản ghi cho dịch vụ krbtgt lúc thu thập, TicketOptions có giá trị gì?"}
+{"question_id":"AUTH-011","scenario_id":"purplesharp-ad","question":"Những kiểu đăng nhập thành công nào xuất hiện theo trường LogonType trong tệp?"}
+{"question_id":"AUTH-012","scenario_id":"purplesharp-ad","question":"Tài khoản đích nào xuất hiện nhiều nhất trong các bản ghi đăng nhập thành công?"}
+{"question_id":"AUTH-013","scenario_id":"purplesharp-ad","question":"Có bao nhiêu bản ghi đăng nhập thành công mang tên ANONYMOUS LOGON?"}
+{"question_id":"AUTH-014","scenario_id":"purplesharp-ad","question":"Trên những máy nào có bản ghi 4624 và số lượng ở mỗi máy là bao nhiêu?"}
+{"question_id":"AUTH-015","scenario_id":"purplesharp-ad","question":"Trong nhóm thành công, bao nhiêu bản ghi không có địa chỉ IP nguồn sử dụng được?"}
+{"question_id":"AUTH-016","scenario_id":"purplesharp-ad","question":"Bản ghi đặc quyền 4672 ở dòng 1304 gắn với mã phiên và máy nào?"}
+{"question_id":"AUTH-017","scenario_id":"purplesharp-ad","question":"Gói xác thực nào được ghi ở phía máy trạm trong các lần thất bại?"}
+{"question_id":"AUTH-018","scenario_id":"purplesharp-ad","question":"Những tên dịch vụ đích nào xuất hiện trong các yêu cầu 4769 có kiểu mã hóa 0x17?"}
+{"question_id":"AUTH-019","scenario_id":"purplesharp-ad","question":"Với lần xác thực thất bại của lrodriguez từ WORKSTATION5, hai máy nào ghi nhận sự kiện và mã lỗi nào xuất hiện ở cả hai phía?"}
+{"question_id":"AUTH-020","scenario_id":"purplesharp-ad","question":"Vì sao số bản ghi thất bại ở hai nguồn lớn gấp đôi số lần thử được ghép?"}
+{"question_id":"AUTH-021","scenario_id":"purplesharp-ad","question":"Đối với lrodriguez, dấu @timestamp của DC nằm trước hay sau dấu của máy trạm, và lệch bao nhiêu?"}
+{"question_id":"AUTH-022","scenario_id":"purplesharp-ad","question":"Tài khoản nào nằm ở hai đầu khoảng thời gian của bảy quan sát 4625, và khoảng này dài bao nhiêu?"}
+{"question_id":"AUTH-023","scenario_id":"purplesharp-ad","question":"Trong lần thất bại của sysmonsvc, trường nào ở hai nguồn thể hiện cùng máy trạm dù khác tên trường?"}
+{"question_id":"AUTH-024","scenario_id":"purplesharp-ad","question":"Nếu một bản tóm tắt gán miền của tài khoản mscott trực tiếp cho cả 4625 và 4776, chi tiết nào phải sửa?"}
+{"question_id":"AUTH-025","scenario_id":"purplesharp-ad","question":"Trong bảng tương quan, tỷ lệ lần thử ghép được trên tổng số lần thử được đếm là bao nhiêu, và có nhóm mơ hồ nào bị ép ghép không?"}
+{"question_id":"AUTH-026","scenario_id":"purplesharp-ad","question":"Trong các bản ghi 4769, tỷ lệ dùng 0x17 so với toàn bộ số yêu cầu vé là bao nhiêu?"}
+{"question_id":"AUTH-027","scenario_id":"purplesharp-ad","question":"Hai giá trị TicketEncryptionType trong tệp được phân bố như thế nào?"}
+{"question_id":"AUTH-028","scenario_id":"purplesharp-ad","question":"Những tên tài khoản dịch vụ nào vừa bị thử xác thực thất bại vừa là ServiceName trong nhóm vé RC4?"}
+{"question_id":"AUTH-029","scenario_id":"purplesharp-ad","question":"Trong các yêu cầu 4769, nhận diện cặp giá trị cùng xuất hiện ở cả năm yêu cầu RC4 nhưng riêng TicketOptions cũng có thể thấy ở yêu cầu khác."}
+{"question_id":"AUTH-030","scenario_id":"purplesharp-ad","question":"Trong tập tên tài khoản thất bại và tập tên đăng nhập thành công, tên người dùng nào xuất hiện ở cả hai?"}
+{"question_id":"AUTH-031","scenario_id":"purplesharp-ad","question":"Kiểu đăng nhập của các 4624 và 4625 có giống nhau trong bộ này không?"}
+{"question_id":"AUTH-032","scenario_id":"purplesharp-ad","question":"Trong các tài khoản của 49 lần đăng nhập thành công, có bao nhiêu quan sát thuộc tên kết thúc bằng dấu $?"}
+{"question_id":"AUTH-033","scenario_id":"purplesharp-ad","question":"So với tổng số 4624, hai máy trạm WORKSTATION6 và WORKSTATION7 cộng lại chiếm bao nhiêu quan sát?"}
+{"question_id":"AUTH-034","scenario_id":"purplesharp-ad","question":"Trên WORKSTATION7, bản ghi 4672 ở dòng 1268 có thể liên hệ với đăng nhập nào ở dòng kế tiếp và qua khóa gì?"}
+{"question_id":"AUTH-035","scenario_id":"purplesharp-ad","question":"Hai đăng nhập của pgustavo từ 172.18.39.5 trên WORKSTATION7 và WORKSTATION6 có chung mã phiên không?"}
+{"question_id":"AUTH-036","scenario_id":"purplesharp-ad","question":"Trong số các bản ghi thành công, tổng số có IP nguồn sử dụng được là bao nhiêu và có bao nhiêu từ 172.18.39.5?"}
+{"question_id":"AUTH-037","scenario_id":"purplesharp-ad","question":"Trên DC, số lần đăng nhập Kerberos và NTLM chênh nhau bao nhiêu trong các sự kiện 4624?"}
+{"question_id":"AUTH-038","scenario_id":"purplesharp-ad","question":"So yêu cầu vé cho sysmonsvc, nxlogsvc và WEC$ của pgustavo: trường nào giống nhau và trường mã hóa nào khác?"}
+{"question_id":"AUTH-039","scenario_id":"purplesharp-ad","question":"Tên pgustavo xuất hiện với vai trò nào ở cặp xác thực thất bại và với vai trò nào ở yêu cầu vé sysmonsvc?"}
+{"question_id":"AUTH-040","scenario_id":"purplesharp-ad","question":"Luật SigmaHQ nào cung cấp đầu mối cần kiểm tra cho nhóm yêu cầu vé RC4?"}
+{"question_id":"AUTH-041","scenario_id":"purplesharp-ad","question":"Vì sao chỉ biết TicketOptions bằng 0x40810000 chưa đủ để đánh dấu cả yêu cầu sysmonsvc và WEC$ theo luật RC4?"}
+{"question_id":"AUTH-042","scenario_id":"purplesharp-ad","question":"Áp điều kiện của luật RC4 cho nhóm 4769, những dòng nào cần được xem lại?"}
+{"question_id":"AUTH-043","scenario_id":"purplesharp-ad","question":"Luật tương quan do dự án xây dựng đếm bản ghi hay đếm số tài khoản đích khác nhau? Đối chiếu ngưỡng với cụm quan sát."}
+{"question_id":"AUTH-044","scenario_id":"purplesharp-ad","question":"Nếu đầu vào của luật đã là từng lần xác thực sau ghép, vì sao không nên đưa thêm lần nữa các bản ghi 4776 của cùng cặp?"}
+{"question_id":"AUTH-045","scenario_id":"purplesharp-ad","question":"Bằng chứng nào hỗ trợ ánh xạ ứng viên T1110.003 cho cụm lỗi này?"}
+{"question_id":"AUTH-046","scenario_id":"purplesharp-ad","question":"Khi gắn T1558.003 với các vé RC4, đâu là hành vi đã quan sát và đâu là giả thuyết?"}
+{"question_id":"AUTH-047","scenario_id":"purplesharp-ad","question":"Đặc điểm phân bố theo tài khoản trong báo cáo Microsoft nào tương ứng với cụm cục bộ?"}
+{"question_id":"AUTH-048","scenario_id":"purplesharp-ad","question":"Khoảng thời gian nào trong dữ liệu làm cho việc đối chiếu với tần suất theo ngày của báo cáo Microsoft bị hạn chế?"}
+{"question_id":"AUTH-049","scenario_id":"purplesharp-ad","question":"Tỷ lệ khoảng 80% được nhắc trong tài liệu tham chiếu có thể đưa vào cột thống kê của bộ PurpleSharp không? Vì sao?"}
+{"question_id":"AUTH-050","scenario_id":"purplesharp-ad","question":"Trong hai kết quả phát hiện của kịch bản xác thực, kết quả nào dùng luật ngoài và kết quả nào do dự án tự tương quan?"}
+{"question_id":"AUTH-051","scenario_id":"purplesharp-ad","question":"Phải dẫn nhóm log nào cho từng ứng viên Password Spraying và Kerberoasting?"}
+{"question_id":"AUTH-052","scenario_id":"purplesharp-ad","question":"Nếu cần truy vết phiên bản luật trong phiếu rà soát, mã rule ID nào ứng với phát hiện RC4 của dòng 1125?"}
+{"question_id":"AUTH-053","scenario_id":"purplesharp-ad","question":"Vì sao bảy dấu thời gian thuộc nhiều tài khoản ở WORKSTATION5 có thể đặt vào cùng một cửa sổ của luật cục bộ?"}
+{"question_id":"AUTH-054","scenario_id":"purplesharp-ad","question":"Yêu cầu vé krbtgt có được xem là ứng viên của luật RC4 chỉ vì cũng là Event ID 4769 không?"}
+{"question_id":"AUTH-055","scenario_id":"purplesharp-ad","question":"Trong phần so sánh với CovertNetwork-1658, nhận định cụm cục bộ giống ở cách phân bố đối tượng do ai đưa ra?"}
+{"question_id":"AUTH-056","scenario_id":"purplesharp-ad","question":"Nếu biểu mẫu có hai ô “có dấu hiệu T1110.003” và “đã chiếm tài khoản”, nên điền ra sao?"}
+{"question_id":"AUTH-057","scenario_id":"purplesharp-ad","question":"Có xác định được chuỗi mật khẩu đã nhập ở cả bảy lần thử không?"}
+{"question_id":"AUTH-058","scenario_id":"purplesharp-ad","question":"Có thể điền cả tên máy trạm và IP nguồn từ chính các 4625 của cụm không?"}
+{"question_id":"AUTH-059","scenario_id":"purplesharp-ad","question":"Có đủ căn cứ để gán các máy trong tệp cho Storm-0940 hoặc CovertNetwork-1658 không?"}
+{"question_id":"AUTH-060","scenario_id":"purplesharp-ad","question":"Một đăng nhập loại 3 trong tệp này có đủ để kết luận bất thường với tài khoản cụ thể không?"}
+{"question_id":"AUTH-061","scenario_id":"purplesharp-ad","question":"Có xác nhận mật khẩu của pgustavo đã bị đoán trúng vì tên này xuất hiện trong cả 4625 và 4624 không?"}
+{"question_id":"AUTH-062","scenario_id":"purplesharp-ad","question":"Có thể báo số mật khẩu dịch vụ đã bẻ khóa thành công từ năm yêu cầu vé RC4 không?"}
+{"question_id":"AUTH-063","scenario_id":"purplesharp-ad","question":"Yêu cầu 4769 cho sysmonsvc cho phép phân biệt việc cấp vé thành công và việc truy cập thành công dịch vụ đích không?"}
+{"question_id":"AUTH-064","scenario_id":"purplesharp-ad","question":"Việc phiên đăng nhập nhận đặc quyền trong 4672 có chứng minh người dùng đã sử dụng một đặc quyền cụ thể không?"}
+{"question_id":"AUTH-065","scenario_id":"purplesharp-ad","question":"Có thể suy ra một tài khoản cụ thể bị thử lặp liên tục từ cụm bảy tài khoản này không?"}
+{"question_id":"AUTH-066","scenario_id":"purplesharp-ad","question":"Với cặp bản ghi cuối liên quan nxlogsvc, có mã giao dịch dùng chung để chứng minh ghép tuyệt đối không?"}
+{"question_id":"AUTH-067","scenario_id":"purplesharp-ad","question":"Có thể coi 12 ms là thời lượng vật lý chính xác của toàn bộ hoạt động trên mạng không?"}
+{"question_id":"AUTH-068","scenario_id":"purplesharp-ad","question":"Có thể xác định người thật nào ngồi trước WORKSTATION5 chỉ nhờ SubjectUserName và tên tiến trình gọi không?"}
+{"question_id":"AUTH-069","scenario_id":"purplesharp-ad","question":"Địa chỉ khách trong yêu cầu vé có thể bổ sung cho trường IP trống trong lần xác thực thất bại của lrodriguez không?"}
+{"question_id":"AUTH-070","scenario_id":"purplesharp-ad","question":"Tệp log có đủ để xác định các đăng nhập đã được chủ hệ thống phê duyệt về mặt nghiệp vụ không?"}
+{"question_id":"NET-001","scenario_id":"regsvr32-c2","question":"Trên máy nào Sysmon ghi nhận việc tạo regsvr32.exe trong chuỗi đang xét, và tiến trình này có PID nào?"}
+{"question_id":"NET-002","scenario_id":"regsvr32-c2","question":"Tiến trình nào được khai báo là cha trực tiếp của regsvr32.exe? Cho biết PID của cha."}
+{"question_id":"NET-003","scenario_id":"regsvr32-c2","question":"Định danh ProcessGuid của PowerShell do Regsvr32 tạo là gì?"}
+{"question_id":"NET-004","scenario_id":"regsvr32-c2","question":"Conhost.exe trong cây điều tra mang PID nào và có cha là tiến trình nào?"}
+{"question_id":"NET-005","scenario_id":"regsvr32-c2","question":"Giao thức vận chuyển và hướng khởi tạo ghi trong bản ghi mạng của Regsvr32 là gì?"}
+{"question_id":"NET-006","scenario_id":"regsvr32-c2","question":"Cặp địa chỉ và cổng nguồn cục bộ nào được dùng khi Regsvr32 kết nối đến 10.10.10.5?"}
+{"question_id":"NET-007","scenario_id":"regsvr32-c2","question":"PowerShell con kết nối đến endpoint nào trong chuỗi đã ghép?"}
+{"question_id":"NET-008","scenario_id":"regsvr32-c2","question":"Ngữ cảnh tài khoản ghi trong Sysmon khi Regsvr32 được tạo là gì?"}
+{"question_id":"NET-009","scenario_id":"regsvr32-c2","question":"Security 4688 biểu diễn PID mới của Regsvr32 bằng giá trị thập lục phân nào?"}
+{"question_id":"NET-010","scenario_id":"regsvr32-c2","question":"Theo @timestamp, lần đầu PowerShell con được ghi nhận kết nối đến cổng 80 là lúc nào?"}
+{"question_id":"NET-011","scenario_id":"regsvr32-c2","question":"Hồ sơ kết nối của PowerShell con ghi đầy đủ đường dẫn ảnh thực thi nào, gồm cả thư mục phiên bản?"}
+{"question_id":"NET-012","scenario_id":"regsvr32-c2","question":"Cổng nguồn ở lần ghi nhận cuối cùng của PowerShell con đến cổng 80 là bao nhiêu?"}
+{"question_id":"NET-013","scenario_id":"regsvr32-c2","question":"Trong quan sát kết nối của backgroundTaskHost.exe ở cuối tệp, cổng đích là bao nhiêu?"}
+{"question_id":"NET-014","scenario_id":"regsvr32-c2","question":"Mức toàn vẹn của tiến trình Regsvr32 lúc được tạo là gì?"}
+{"question_id":"NET-015","scenario_id":"regsvr32-c2","question":"Giá trị RecordNumber của nhật ký Sysmon cho kết nối Regsvr32 là bao nhiêu?"}
+{"question_id":"NET-016","scenario_id":"regsvr32-c2","question":"Trường NewProcessId trong bản ghi Security tạo PowerShell con có giá trị nào?"}
+{"question_id":"NET-017","scenario_id":"regsvr32-c2","question":"Tệp Empire Regsvr32 chứa bao nhiêu sự kiện Sysmon 3 nếu tính mọi tiến trình?"}
+{"question_id":"NET-018","scenario_id":"regsvr32-c2","question":"Trong bản ghi mạng LSASS của DC có cổng đích 62654, giao thức và cờ khởi tạo mang giá trị nào?"}
+{"question_id":"NET-019","scenario_id":"regsvr32-c2","question":"Có hai tiến trình cùng mang tên PowerShell ở hai phía của Regsvr32. Làm sao phân biệt vai trò và PID của chúng?"}
+{"question_id":"NET-020","scenario_id":"regsvr32-c2","question":"Hai nguồn ghi Regsvr32 với PID 9384 và 0x24a8. Có nên đếm hai lần khởi tạo không?"}
+{"question_id":"NET-021","scenario_id":"regsvr32-c2","question":"Khi PowerShell con khởi tạo, @timestamp của Security và Sysmon chênh bao nhiêu?"}
+{"question_id":"NET-022","scenario_id":"regsvr32-c2","question":"Bản ghi Security của conhost và bản ghi Sysmon tương ứng thống nhất PID ra sao?"}
+{"question_id":"NET-023","scenario_id":"regsvr32-c2","question":"Từ Regsvr32, mất mấy cạnh tạo tiến trình để đến conhost.exe và đi qua PID nào?"}
+{"question_id":"NET-024","scenario_id":"regsvr32-c2","question":"Bằng chứng nào nối kết nối tới cổng 8444 với đúng lần tạo Regsvr32 trên WORKSTATION5?"}
+{"question_id":"NET-025","scenario_id":"regsvr32-c2","question":"Căn cứ nào loại PowerShell cha PID 8648 khỏi việc sở hữu kết nối đầu tiên tới cổng 80?"}
+{"question_id":"NET-026","scenario_id":"regsvr32-c2","question":"Chín quan sát của PowerShell con phân bố trên bao nhiêu cặp địa chỉ–cổng đích?"}
+{"question_id":"NET-027","scenario_id":"regsvr32-c2","question":"Hai tiến trình trong cây cùng liên lạc địa chỉ nào và khác nhau ở cổng đích nào?"}
+{"question_id":"NET-028","scenario_id":"regsvr32-c2","question":"Chuỗi quan sát mạng của PowerShell con kéo dài bao lâu tính bằng @timestamp đầu và cuối?"}
+{"question_id":"NET-029","scenario_id":"regsvr32-c2","question":"Theo @timestamp, từ kết nối của Regsvr32 tới lần đầu PowerShell con kết nối là bao lâu?"}
+{"question_id":"NET-030","scenario_id":"regsvr32-c2","question":"So bằng @timestamp, kết nối Regsvr32 xuất hiện sau bản ghi tạo Sysmon của nó bao nhiêu?"}
+{"question_id":"NET-031","scenario_id":"regsvr32-c2","question":"Theo @timestamp của ba sự kiện Sysmon 1, thứ tự khởi tạo các tiến trình trong nhánh con là gì?"}
+{"question_id":"NET-032","scenario_id":"regsvr32-c2","question":"Tiến trình nào giải thích kết nối cổng 443 ở dòng 2355, và căn cứ nào tách nó khỏi hai tiến trình nghi vấn chính?"}
+{"question_id":"NET-033","scenario_id":"regsvr32-c2","question":"Nếu bỏ các kết nối nền và chưa phân giải ra khỏi 25 quan sát Sysmon 3, còn bao nhiêu quan sát gắn với cây đang xét?"}
+{"question_id":"NET-034","scenario_id":"regsvr32-c2","question":"Hai quan sát đầu của PowerShell con có cùng đích nhưng có dùng cùng cổng nguồn không?"}
+{"question_id":"NET-035","scenario_id":"regsvr32-c2","question":"Hai kết nối đầu của PowerShell cách nhau bao nhiêu theo UtcTime và theo @timestamp? Vì sao phải nêu rõ trường?"}
+{"question_id":"NET-036","scenario_id":"regsvr32-c2","question":"Làm sao kiểm tra conhost.exe thực sự là con của đúng PowerShell PID 9076 trên máy này?"}
+{"question_id":"NET-037","scenario_id":"regsvr32-c2","question":"Cùng máy và hai dòng sát nhau có đủ để ghép kết nối tới 5985 và kết nối tới 8444 vào cùng tiến trình không?"}
+{"question_id":"NET-038","scenario_id":"regsvr32-c2","question":"Trên MORDORDC, hai quan sát mạng liền nhau ở dòng 1205–1206 thuộc cùng ảnh và giao thức không?"}
+{"question_id":"NET-039","scenario_id":"regsvr32-c2","question":"Sáu quan sát tạo tiến trình của hai nhà cung cấp trong cây Regsvr32 rút gọn thành mấy lần tạo và những tiến trình nào?"}
+{"question_id":"NET-040","scenario_id":"regsvr32-c2","question":"Trong ba luật Regsvr32, luật nào gắn với mẫu địa chỉ IP trong tham số dòng lệnh?"}
+{"question_id":"NET-041","scenario_id":"regsvr32-c2","question":"Cạnh nào trong cây cung cấp bằng chứng cho luật Potentially Suspicious Child Process Of Regsvr32?"}
+{"question_id":"NET-042","scenario_id":"regsvr32-c2","question":"Với luật phát hiện trình thông dịch sinh Regsvr32, tên cha và con trong sự kiện thực tế là gì?"}
+{"question_id":"NET-043","scenario_id":"regsvr32-c2","question":"Ba kết quả Sigma của kịch bản phân bố lên bao nhiêu nhóm tạo tiến trình khác nhau?"}
+{"question_id":"NET-044","scenario_id":"regsvr32-c2","question":"Căn cứ nào hỗ trợ đưa T1218.010 vào danh sách rà soát trước khi phân tích mạng?"}
+{"question_id":"NET-045","scenario_id":"regsvr32-c2","question":"Uptycs mô tả loại dữ liệu quan hệ nào có ích cho điều tra, và cặp sự kiện cục bộ nào minh họa nó?"}
+{"question_id":"NET-046","scenario_id":"regsvr32-c2","question":"Đặc điểm nào của tạo tiến trình cục bộ có thể đối chiếu với phần Uptycs mô tả COM scriptlet?"}
+{"question_id":"NET-047","scenario_id":"regsvr32-c2","question":"Tiêu đề báo cáo Uptycs đề cập tài liệu Office. Cha trực tiếp của Regsvr32 trong log cục bộ có phải một ứng dụng Office không?"}
+{"question_id":"NET-048","scenario_id":"regsvr32-c2","question":"Ý “cần đối chiếu host, GUID và đích kết nối tại máy” trong các đoạn CTI là trích dẫn nhà xuất bản hay diễn giải áp dụng cho dự án?"}
+{"question_id":"NET-049","scenario_id":"regsvr32-c2","question":"Ghi một endpoint mạng trong cùng phiếu với T1218.010 có đủ để nâng trạng thái kỹ thuật thành đã xác nhận C2 không?"}
+{"question_id":"NET-050","scenario_id":"regsvr32-c2","question":"Muốn kiểm tra một mặt là luật mẫu IP, mặt khác là kết nối thực tế, phải dẫn hai loại bản ghi nào?"}
+{"question_id":"NET-051","scenario_id":"regsvr32-c2","question":"Khi đối chiếu luật tiến trình con với dữ liệu gốc, giá trị nào thuộc ParentImage và giá trị nào thuộc Image?"}
+{"question_id":"NET-052","scenario_id":"regsvr32-c2","question":"Vì sao việc PowerShell con tạo conhost không tự tạo thêm một lần khớp điều kiện cha là Regsvr32?"}
+{"question_id":"NET-053","scenario_id":"regsvr32-c2","question":"Trạng thái candidate của các kết quả Sigma nên được hiểu thế nào khi có lựa chọn hoặc điều kiện loại trừ chưa phân giải?"}
+{"question_id":"NET-054","scenario_id":"regsvr32-c2","question":"Trong đánh giá Regsvr32, “được hành vi quan sát hỗ trợ” và “cần người rà soát” có mâu thuẫn không?"}
+{"question_id":"NET-055","scenario_id":"regsvr32-c2","question":"Khi đối chiếu ví dụ scriptlet của Uptycs, tài liệu này có thể cung cấp nội dung phản hồi HTTP của lần kết nối trên WORKSTATION5 không?"}
+{"question_id":"NET-056","scenario_id":"regsvr32-c2","question":"Nếu bảng tổng hợp nhóm kết quả theo rule ID, hai ID nào cùng trỏ tới nhóm bằng chứng tạo Regsvr32?"}
+{"question_id":"NET-057","scenario_id":"regsvr32-c2","question":"Khi ghi nhận kết nối của regsvr32.exe đến 10.10.10.5, có thể điền giá trị nào cho hai trường “cổng đích” và “số byte đã gửi” từ bản ghi Sysmon của kết nối này?"}
+{"question_id":"NET-058","scenario_id":"regsvr32-c2","question":"Từ bản ghi Sysmon của Regsvr32, có thể điền mã trạng thái HTTP mà máy chủ trả về không?"}
+{"question_id":"NET-059","scenario_id":"regsvr32-c2","question":"Có thể kết luận chín quan sát đến cổng 80 tương ứng với chín yêu cầu HTTP hoàn tất không?"}
+{"question_id":"NET-060","scenario_id":"regsvr32-c2","question":"Có thể điền những trường nào về PowerShell cha: PID và thời điểm nó được tạo trong lần thu này?"}
+{"question_id":"NET-061","scenario_id":"regsvr32-c2","question":"Có thể gán toàn bộ 14 quan sát chưa phân giải cho PowerShell con để hoàn tất sơ đồ không?"}
+{"question_id":"NET-062","scenario_id":"regsvr32-c2","question":"Có thể dùng khoảng đầu–cuối của các quan sát PowerShell để xác định tuổi thọ của một phiên TCP duy nhất không?"}
+{"question_id":"NET-063","scenario_id":"regsvr32-c2","question":"Tệp log này cho biết ai là chủ sở hữu hoặc người điều khiển địa chỉ 10.10.10.5 không?"}
+{"question_id":"NET-064","scenario_id":"regsvr32-c2","question":"Có thể cho biết tiến trình dùng cổng 443 ở dòng 2355 và khẳng định nó gửi loại tài liệu nào không?"}
+{"question_id":"NET-065","scenario_id":"regsvr32-c2","question":"Chỉ vì conhost.exe thuộc cây con, có thể quy nó là tiến trình thực hiện các kết nối 8444 hoặc 80 không?"}
+{"question_id":"NET-066","scenario_id":"regsvr32-c2","question":"Việc giống mẫu kỹ thuật nêu trong báo cáo Uptycs có xác định cùng một chiến dịch trên máy cục bộ không?"}
+{"question_id":"NET-067","scenario_id":"regsvr32-c2","question":"Có thể khôi phục nội dung scriptlet đã nhận chỉ từ tên tài nguyên trong dòng lệnh và bản ghi kết nối không?"}
+{"question_id":"NET-068","scenario_id":"regsvr32-c2","question":"Có thể tự dịch toàn bộ timestamp một số giờ cố định để làm mọi quan sát trong cây khớp nhau không?"}
+{"question_id":"NET-069","scenario_id":"regsvr32-c2","question":"Có thể xác định dữ liệu ở kết nối cổng 80 đã được mã hóa hay chưa chỉ từ số cổng không?"}
+{"question_id":"NET-070","scenario_id":"regsvr32-c2","question":"Dữ liệu tạo hai tiến trình cho biết ngữ cảnh tài khoản, nhưng có xác định ai trực tiếp thao tác bàn phím không?"}

@@ -15,7 +15,7 @@ def main() -> None:
     from threat_hunting.evaluation import experimental_comparison as p
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/interactive/dashboard_live_v12.json")
-    parser.add_argument("--output", type=Path, default=ROOT / "configs/interactive/runtime_manifest_live_repo_20261123_v1.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "configs/interactive/runtime_manifest_live_repo_20261214_v2.json")
     parser.add_argument("--model-manifest", type=Path,
                         help="Reuse safe provider/model settings from an existing manifest; never read .env")
     args = parser.parse_args()

@@ -1,0 +1,119 @@
+{
+  "schema_version": "benchmark-210-live-config/v1",
+  "run_id": "benchmark-210-evidence-20261130-v15",
+  "question_file": "Cau_hoi_thuc_nghiem_210.jsonl",
+  "question_sha256": "c36a4f3eeaacf77c81aaa73918dd427c79c16dd95dac51d64c1664dc20664036",
+  "raw_log_inputs": [
+    {
+      "path": "data/raw/mordor/powershell/cmd_mshta_vbscript_execute_psh/cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json",
+      "sha256": "25aa24b5f631f19ac23f64db116c23e632295fb5f59040e966fa47e7758b2a32"
+    },
+    {
+      "path": "data/raw/mordor/c2_network/empire_launcher_sct_regsvr32/empire_launcher_sct_regsvr32_2020-07-21232741.json",
+      "sha256": "8b619d07ad79713ae96234344c4ba9618eae7119c360ee008b5e0c2cfe4954d7"
+    },
+    {
+      "path": "data/raw/mordor/burte_force/purplesharp_ad_playbook_II/purplesharp_ad_playbook_I_2020-10-22042947.json",
+      "sha256": "d86d22f0c02ab851564bb5e0c90c220e9df0319f5948bfc90dfa605b4511d4f0"
+    }
+  ],
+  "expected_question_count": 210,
+  "expected_scenario_counts": {
+    "mshta-powershell": 70,
+    "purplesharp-ad": 70,
+    "regsvr32-c2": 70
+  },
+  "scenario_order": [
+    "mshta-powershell",
+    "purplesharp-ad",
+    "regsvr32-c2"
+  ],
+  "branches": ["rag", "graphrag"],
+  "branch_order": ["rag", "graphrag"],
+  "planned_question_branch_pairs": 420,
+  "source_config": "configs/interactive/dashboard_live_v12.json",
+  "source_manifest": "configs/interactive/runtime_manifest_live_v11.json",
+  "inherited_parameters": {
+    "runtime_artifacts": "configs/runtime_artifacts_current.json",
+    "gate_policy": "configs/gate/two_stage_production_policy.json",
+    "gate_contract": "source-evidence-contract/v2",
+    "generation_contract": "source-meaning/v3",
+    "validator_policy_id": "source-meaning-validator/v3.2",
+    "retrieval": {
+      "top_k": 5,
+      "candidate_k": 20
+    },
+    "graph_expansion": {
+      "direction": "both",
+      "max_depth": 2,
+      "max_nodes": 100,
+      "max_edges": 200
+    },
+    "maximum_context_utf8_bytes": 278528,
+    "maximum_messages_utf8_bytes": 294912
+  },
+  "execution_policy": {
+    "workers": 1,
+    "minimum_seconds_between_http_starts": 60,
+    "retryable_http_statuses": [500, 502, 503, 504],
+    "maximum_retries_per_generation": 2,
+    "stop_http_statuses": [401, 402, 403, 429],
+    "stop_on_quota_or_balance_diagnostic": true,
+    "sdk_http_attempts_per_generation": 1,
+    "maximum_http_attempts": 1260,
+    "maximum_http_attempts_basis": "420 planned pairs * (1 initial attempt + 2 configured transient retries)",
+    "usd_limit": null,
+    "usd_limit_basis": "No local USD cap; the user waived the prior USD 5 cap on 2026-11-29. Stop on provider quota or insufficient-balance response."
+  },
+  "cost_accounting": {
+    "track_provider_usage_and_actual_cost": true,
+    "usd_limit": null,
+    "limit_override": "User instruction on 2026-11-29: do not enforce the prompt's USD 5 cap; stop on provider insufficient-balance or exhausted-quota responses.",
+    "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "pricing_snapshot_date": "2026-11-29",
+    "deepseek_flash_usd_per_million_tokens": {
+      "input_cache_hit_off_peak": 0.003,
+      "input_cache_hit_peak": 0.006,
+      "input_cache_miss_off_peak": 0.15,
+      "input_cache_miss_peak": 0.3,
+      "output_off_peak": 0.6,
+      "output_peak": 1.2
+    },
+    "cost_fields": {
+      "provider_reported": "actual_cost_usd",
+      "usage_based_estimate": "estimated_cost_usd",
+      "unknown_after_ambiguous_transport": "unsettled_cost_usd"
+    }
+  },
+  "output_directory": "outputs/benchmark_210/benchmark-210-evidence-20261130-v15",
+  "preflight_directory": "outputs/benchmark_210/benchmark-210-evidence-20261130-v15/preflight",
+  "simulated_results_directory": "outputs/benchmark_210/benchmark-210-20261129-v3/offline_simulation",
+  "answer_workbook_access": "none",
+  "benchmark_version": {
+    "baseline_run_id": "benchmark-210-remediation-20261130-v14",
+    "policy_module": "scripts/benchmark_210_evidence_policy_v15.py",
+    "policy_id": "source-traceable-content-and-topical-relevance/v1",
+    "answer_prompt_id": "shared-source-grounded-partial-answer/v1",
+    "non_blocking_diagnostics": [
+      "unsupported_query_contract",
+      "missing_requested_field",
+      "insufficient_counting_witnesses",
+      "unproven_relationship",
+      "missing_answerability_witness"
+    ],
+    "graph_reduction_candidates": [
+      {"max_nodes": 50, "max_edges": 100},
+      {"max_nodes": 32, "max_edges": 48},
+      {"max_nodes": 24, "max_edges": 36},
+      {"max_nodes": 20, "max_edges": 30},
+      {"max_nodes": 16, "max_edges": 24},
+      {"max_nodes": 12, "max_edges": 18},
+      {"max_nodes": 8, "max_edges": 12},
+      {"max_nodes": 4, "max_edges": 6}
+    ],
+    "graph_reduction_preserves_retrieval_hits": true,
+    "graph_reduction_preserves_source_references": true,
+    "graph_reduction_preserves_source_observations": true,
+    "same_context_and_message_byte_limits_for_both_branches": true
+  }
+}

@@ -15,7 +15,7 @@ for name in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/interactive/dashboard_live_v12.json")
-    parser.add_argument("--manifest", type=Path, default=ROOT / "configs/interactive/runtime_manifest_live_repo_20261123_v1.json")
+    parser.add_argument("--manifest", type=Path, default=ROOT / "configs/interactive/runtime_manifest_live_repo_20261214_v2.json")
     parser.add_argument("--port", type=int, default=8034)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--max-requests", type=int, default=0)

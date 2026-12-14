@@ -1,9 +1,8 @@
-"""Verify this checkout's saved viewer and Live launcher with no model or LLM calls."""
+"""Verify the published viewer and Live startup without an LLM request."""
 from __future__ import annotations
 
 import argparse
 from collections import Counter
-from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -17,57 +16,61 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 
 def forbidden(*args, **kwargs):
-    raise AssertionError("Verification must not load credentials, E5, retrieval or an LLM")
+    raise AssertionError("Verification must not load real credentials or call an LLM")
 
 
 def check_saved() -> dict:
     from fastapi.testclient import TestClient
     from scripts import serve_saved_study_results as viewer
-    from threat_hunting.llm.config import LLMConfig
     from threat_hunting.llm.client import LLMClient
-    assert viewer.ROOT.resolve() == ROOT
-    inventory = json.loads(viewer.INVENTORY_PATH.read_text(encoding="utf-8"))["files_sha256"]
-    for relative, expected in inventory.items():
-        assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == expected, relative
-    rows = viewer.verify_study_integrity()[2]["rows"]
+    from threat_hunting.llm.config import LLMConfig
+
+    questions = [json.loads(line) for line in (ROOT / "Cau_hoi_thuc_nghiem_210.jsonl").read_text(
+        encoding="utf-8-sig").splitlines() if line.strip()]
+    assert len(questions) == len({row["question_id"] for row in questions}) == 210
+    assert Counter(row["scenario_id"] for row in questions) == {
+        scenario: 70 for scenario, _ in viewer.SCENARIOS.values()
+    }
     counts = Counter()
     with (patch.object(LLMClient, "generate", side_effect=forbidden),
-          patch.object(LLMConfig, "from_env", side_effect=forbidden),
-          patch.object(viewer.p, "prepare_branch", side_effect=forbidden),
-          patch.object(viewer.p, "SentenceTransformerEmbeddingBackend", side_effect=forbidden)):
-        with TestClient(viewer.create_saved_study_app()) as client:
+          patch.object(LLMConfig, "from_env", side_effect=forbidden)):
+        data = viewer.SavedBenchmark.load()
+        with TestClient(viewer.create_saved_study_app(data)) as client:
             catalog = client.get("/results")
             assert catalog.status_code == 200
-            html = catalog.text
-            assert html.count("<table>") == 1 and html.count("<tr>") == 25
-            assert "262144" not in html and "278528" not in html
-            assert html.count("278.528 byte") == 1
-            assert "Source review: needs_revision" in html
-            for row in rows:
-                cid, branch = row["case_id"], row["branch"]
-                assert client.get(f"/?saved={cid}&branch={branch}").status_code == 200
-                response = client.get("/experimental-api/saved", params={"case_id": cid, "branch": branch})
-                assert response.status_code == 200, f"{cid}/{branch}: {response.status_code}"
-                payload = response.json()
-                counts[payload["outcome"]] += 1
-                assert payload["provenance"]["new_api_calls_for_view"] == 0
-                if row.get("response_path"):
-                    original = json.loads((ROOT / row["response_path"]).read_text(encoding="utf-8"))
-                    for field in ("report", "validation", "diagnostic", "generation_evidence"):
-                        assert payload.get(field) == original.get(field), (cid, branch, field)
-                if (cid, branch) == ("AUTH-DIRECT", "graphrag"):
-                    assert payload["source_review"]["separate_review_status"] == "needs_revision"
+            assert catalog.text.count('class="question-row"') == 210 and catalog.text.count('>70 câu<') == 3
+            assert "24 kết quả" not in catalog.text and "/study/" not in catalog.text
+            config = client.get("/experimental-api/config").json()
+            assert len(config["presets"]) == 210 and config["maximum_llm_requests"] == 0
+            for question in questions:
+                qid = question["question_id"]
+                for branch in viewer.BRANCHES:
+                    response = client.get("/experimental-api/saved", params={"case_id": qid, "branch": branch})
+                    assert response.status_code == 200, (qid, branch)
+                    payload = response.json()
+                    row = data.rows[qid, branch]
+                    assert payload["request"] == {
+                        "query": question["question"], "scenario_id": question["scenario_id"], "branch": branch
+                    }
+                    assert payload["actual_answer"] == row.get("actual_answer")
+                    assert payload["provenance"]["llm_http_attempts"] == 0
+                    counts[branch, payload["outcome"]] += 1
+            assert client.get("/view/PS-001/graphrag").status_code == 200
+            assert client.get("/view/AUTH-DIRECT/rag", follow_redirects=False).headers["location"] == "/results"
             assert client.post("/experimental-api/hunt", json={}).status_code == 409
-    assert counts == {"accepted_draft": 16, "validation_failed": 1, "abstain": 7}
-    for path in (ROOT / "frontend/dist/assets").glob("*.js"):
-        assert "Sinh l\u00fac" not in path.read_text(encoding="utf-8")
+    assert counts == {
+        ("rag", "answered"): 164, ("rag", "validation_failed"): 46,
+        ("graphrag", "answered"): 167, ("graphrag", "validation_failed"): 29,
+        ("graphrag", "abstain_insufficient_evidence"): 14,
+    }
     assert "sentence_transformers" not in sys.modules and "torch" not in sys.modules
-    return {"saved_rows": dict(counts), "saved_links": 24, "saved_inventory_hashes": len(inventory), "e5_loaded": False}
+    return {"saved_questions": 210, "saved_pairs": sum(counts.values()), "original_responses": 406,
+            "stopped_before_llm": 14, "validator_failed": 75, "e5_loaded_for_viewer": False}
 
 
 def check_live_launcher() -> dict:
-    from threat_hunting.llm.config import LLMConfig
     from threat_hunting.llm.client import LLMClient
+    from threat_hunting.llm.config import LLMConfig
     text = (ROOT / "START_DASHBOARD_LIVE.cmd").read_text(encoding="utf-8")
     config = re.search(r"--config ([^ ]+)", text).group(1).replace("\\", "/")
     manifest = re.search(r"--manifest ([^ ]+)", text).group(1).replace("\\", "/")
@@ -95,13 +98,15 @@ def main() -> None:
     if not args.saved_only:
         for entry in json.loads((ROOT / "packaging/inputs.json").read_text(encoding="utf-8"))["inputs"]:
             path = ROOT / entry["path"]
-            assert path.stat().st_size == entry["size_bytes"] and hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], entry["filename"]
+            with path.open("rb") as handle:
+                digest = hashlib.file_digest(handle, "sha256").hexdigest()
+            assert path.stat().st_size == entry["size_bytes"] and digest == entry["sha256"], entry["filename"]
         result.update(check_live_launcher(), original_inputs=10)
     for name, module in tuple(sys.modules.items()):
         if name == "threat_hunting" or name.startswith(("threat_hunting.", "scripts.")):
             if file := getattr(module, "__file__", None):
                 assert Path(file).resolve().is_relative_to(ROOT), f"Wrong checkout imported: {name}"
-    result.update(checkout=str(ROOT), new_llm_calls=0, all_project_imports_local=True)
+    result.update(new_llm_calls=0, all_project_imports_local=True)
     print(json.dumps(result, ensure_ascii=True))
 
 

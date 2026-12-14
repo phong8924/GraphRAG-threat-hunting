@@ -61,17 +61,23 @@ export const EvidenceSidebar: React.FC<Props> = ({ selectedNode, evidenceItems, 
         </div> : experimental?.response?.outcome === 'abstain' && experimental.response.provenance.mode === 'offline_source_review' ?
         <div className="rounded-xl border p-4 space-y-2 glass-card"><p className="font-semibold text-soc-accent">Bắt đầu từ một kịch bản demo</p>
           <p className="text-[11px] text-soc-muted leading-relaxed">Bấm Demo MSHTA, Xác thực AD hoặc Regsvr32 ở cột bên phải. Bằng chứng có trích dẫn sẽ xuất hiện tại đây.</p></div> : experimental ? <div className="space-y-3 select-text" data-testid="experimental-evidence">
-          <p className="text-soc-muted text-[10px]">Evidence từ response hiện tại · không phải toàn bộ scenario.</p>
-          {!experimental.response && <p className="text-soc-muted">Gửi câu hỏi để xem bằng chứng của lượt này.</p>}
+          <p className="text-soc-muted text-[10px]">Bằng chứng theo từng lượt.</p>
+          {!experimental.response && <p className="text-soc-muted">Chưa có bằng chứng của lượt đang chọn.</p>}
           {experimental.response && <>
+            {experimental.response.benchmark_v15?.context_scope === 'preflight_only' &&
+              <p className="text-soc-warning text-xs" data-testid="benchmark-preflight-evidence">
+                Bằng chứng preflight · chưa gửi cho LLM.
+              </p>}
             <p className="text-soc-accent font-medium break-words">{experimental.response.request.query}</p>
             <p className="text-[10px] break-all text-soc-muted">{experimental.response.provenance.mode} · {experimental.response.request.branch.toUpperCase()}</p>
             {experimental.response.outcome === 'abstain' && <p className="text-soc-warning font-medium">Query abstain. Context truy xuất dưới đây chưa đủ để tạo câu trả lời.</p>}
             {selectedNode && <ExperimentalDetails title={`Thực thể đã chọn: ${selectedNode.label}`} value={selectedNode} />}
-            {!(experimental.response.evidence_contract?.units || []).length && <p className="text-soc-muted">Response này không có evidence units.</p>}
+            {!(experimental.response.evidence_contract?.units || []).length &&
+              <p className="text-soc-muted" data-testid="evidence-empty">Lượt này không có đoạn bằng chứng đã lưu.</p>}
             {(experimental.response.evidence_contract?.units || []).map((unit: any, index: number) => <div
               key={`${unit.origin.kind}-${unit.origin.item_id}-${index}`} className="glass-card border rounded-xl p-3 space-y-2" data-testid="evidence-unit">
               <p className="font-mono text-[10px] text-soc-accent break-all">{unit.origin.kind} · {unit.origin.item_id}</p>
+              {unit.title && <p className="text-xs font-semibold">{unit.title}</p>}
               <p className="text-[10px] text-soc-muted">{sourceStatus(unit.status)} · {unit.source.json_pointer || 'Không có pointer'}</p>
               <p className="font-semibold text-soc-warning">{unit.evidence_layer === 'cti_context' ? 'CTI report · bối cảnh bên ngoài' : unit.evidence_layer === 'inferred_correlation' ? 'Correlation · inferred' : unit.evidence_layer || 'Nguồn từ context'}</p>
               {unit.evidence_layer === 'cti_context' && (() => {
